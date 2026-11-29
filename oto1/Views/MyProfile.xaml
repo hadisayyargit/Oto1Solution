@@ -9,7 +9,6 @@
 
         <ToolbarItem Text="نشانیهای من"               Order="Secondary" Priority="3" Clicked="mnuMyLocation_Clicked"/>
         <ToolbarItem Text="ماشینهای من"               Order="Secondary" Priority="4" Clicked="mnuMyCars_Clicked"/>
-        <ToolbarItem Text="تامین کنندگان برگزیده من"  Order="Secondary" Priority="5" />
         <ToolbarItem Text="اصلاح مشخصات من"            Order="Secondary" Priority="6" Clicked="mnuProfileEdit_Clicked"/>
         <ToolbarItem Text="تغییر گذرواژه"             Order="Secondary" Priority="7" Clicked="mnuPassword_Clicked"/>
         <ToolbarItem Text="کیف پول من"                Order="Secondary" Priority="8" Clicked="mnuWallet_Clicked"/>

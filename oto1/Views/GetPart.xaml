@@ -9,7 +9,7 @@
              Title="انتخاب قطعه/روانکار/باتری/لاستیک"  
              FlowDirection="RightToLeft">
 
-    <!-- استفاده از Grid اصلی برای تقسیم صفحه به دو بخش: محتوا و دکمه‌های ثابت -->
+
     <Grid RowDefinitions="*, Auto" Padding="5">
 
         <!-- بخش اول: محتوای اسکرول‌شونده -->
@@ -59,31 +59,31 @@
                 </Grid>
 
                 <Picker Title="نام سازنده:" Grid.Row="3" Grid.Column="0" x:Name="pickerManufacturer" ItemsSource="{Binding Manufacturers}" ItemDisplayBinding="{Binding PName}" SelectedIndexChanged="pickerManufacturer_SelectedIndexChanged" />
-                <Entry Placeholder="کد محصول:" Grid.Row="3" Grid.Column="1" x:Name="txtPartCode" />
+                <Entry Placeholder="کد محصول" Grid.Row="3" Grid.Column="1" x:Name="txtPartCode" />
 
-                <Entry Placeholder="نام محصول:" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" x:Name="txtPartName" />
-                <Entry Placeholder="ویژگی:" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" x:Name="txtAttribute" />
+                <Entry Placeholder="نام محصول" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" x:Name="txtPartName" PlaceholderColor="CadetBlue"/>
+                <Entry Placeholder="ویژگی" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" x:Name="txtAttribute" PlaceholderColor="Gray" />
 
                 <!-- Borderها (Battery, Tire, Lubricant) -->
                 <Border Grid.Row="6" Grid.ColumnSpan="2" IsVisible="False" x:Name="frameLubricant">
-                    <HorizontalStackLayout Padding="5">
-                        <Entry Placeholder="درجه گرانروی:" x:Name="txtViscosity" MaxLength="10" />
-                        <Entry Placeholder="سطح کارایی:" x:Name="txtPerformanceLevel" />
+                    <HorizontalStackLayout Padding="5" Margin="5" Spacing="5">
+                        <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity" MaxLength="10" PlaceholderColor="DimGrey" />
+                        <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel" PlaceholderColor="DarkGray" />
                     </HorizontalStackLayout>
                 </Border>
 
                 <Border Grid.Row="6" Grid.ColumnSpan="2" IsVisible="True" x:Name="frameBattery">
                     <HorizontalStackLayout Padding="5">
                         <Entry Placeholder="ولتاژ" x:Name="txtVoltage" WidthRequest="100" />
-                        <Entry Placeholder="آمپراژ:" x:Name="txtAmperage" />
+                        <Entry Placeholder="آمپراژ" x:Name="txtAmperage" />
                     </HorizontalStackLayout>
                 </Border>
 
                 <Border Grid.Row="6" Grid.ColumnSpan="2" IsVisible="False" x:Name="frameTire">
                     <HorizontalStackLayout Padding="5">
                         <Entry Placeholder="سال ساخت:" x:Name="txtTireYear" WidthRequest="80" />
-                        <Entry Placeholder="رینگ:" x:Name="txtTireRingSize" WidthRequest="80" />
-                        <Entry Placeholder="پهنا:" x:Name="txtTireWheels" />
+                        <Entry Placeholder="رینگ" x:Name="txtTireRingSize" WidthRequest="80" />
+                        <Entry Placeholder="پهنا" x:Name="txtTireWheels" />
                     </HorizontalStackLayout>
                 </Border>
 

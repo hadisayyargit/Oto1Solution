@@ -1,6 +1,7 @@
 ﻿using oto1;
 using oto1.Models;
 using oto1.Services;
+using System.Globalization;
 
 namespace oto1;
 
@@ -13,6 +14,13 @@ public partial class Orders : ContentPage
     public Orders()
     {
         InitializeComponent();
+        PersianCalendar pc1 = new PersianCalendar();
+
+        int year = pc1.GetYear(DateTime.Today);
+        int month = pc1.GetMonth(DateTime.Today);
+        int day = pc1.GetDayOfMonth(DateTime.Today);
+        dtPickerBegin.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
+        dtPickerEnd.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
     }
 
     protected override void OnAppearing()
@@ -60,7 +68,11 @@ public partial class Orders : ContentPage
         }
 
 
-        string servicestatusserie = ((byte)GlobalClass.enumServiceStatus.servicestatus_NoSelect).ToString();
+        string servicestatusserie = ((byte)GlobalClass.enumServiceStatus.servicestatus_Sending).ToString()
+                 + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Reject).ToString()
+                 + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Imperfect).ToString()
+                 + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Done).ToString()
+     ;
 
         try
         {
@@ -84,7 +96,7 @@ public partial class Orders : ContentPage
                     item.ThumbnailPhotoFile = "https://khordadnet.ir/mysites/oto1/assets/part/prt" + item.PartId.ToString() + ".png";
                 }
 
-                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName, req.CustomerName, req.Address, req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, req.CustomerThumbnailPhotoFile, myOrdersItems));
+                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName, req.CustomerName, req.Address, req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, req.CustomerThumbnailPhotoFile,req.ServicesDesc, myOrdersItems));
 
 
             }

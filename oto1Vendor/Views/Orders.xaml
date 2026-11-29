@@ -23,7 +23,7 @@
               CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd" 
               OnChangeDateCommand="{Binding OnChangeDateCommand}"    x:Name="dtPickerEnd" />
         
-            <Picker x:Name="pickerServiceStatus" Title="وضعیت سفارش:" ItemsSource="{Binding servicestatuslist}" ItemDisplayBinding="{Binding FName}" SelectedIndexChanged="pickerServiceStatus_SelectedIndexChanged" ></Picker>
+            <!--<Picker x:Name="pickerServiceStatus" Title="وضعیت سفارش:" ItemsSource="{Binding servicestatuslist}" ItemDisplayBinding="{Binding FName}" SelectedIndexChanged="pickerServiceStatus_SelectedIndexChanged" ></Picker>-->
 
 
             <ActivityIndicator x:Name="activityIndicator"  IsVisible="True"       IsRunning="False"     HeightRequest="20"     Color="Maroon" />
@@ -61,7 +61,8 @@
                             <Label Text="{Binding ServiceTypeName}"   Grid.Row="1" Grid.Column="0" ></Label>
                             <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}"    Grid.Row="1" Grid.Column="1" FontFamily="BYekan"></Label>
 
-                            <Label Text="{Binding ServiceStatusName}"     Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Blue"></Label>
+                            <Label Text="{Binding ServiceStatusName}"     Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Green"></Label>
+                            <Label Text="{Binding ServicesDesc}"     Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Blue"></Label>
 
                         </Grid>
                     </DataTemplate>

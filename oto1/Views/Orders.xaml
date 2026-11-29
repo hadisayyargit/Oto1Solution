@@ -39,11 +39,7 @@
                         <SwipeView>
 
                             <FlexLayout>
-                              
-                               
                                     <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="50" HeightRequest="50" ></Image>
-
-                            
                                 </FlexLayout>
                             </SwipeView>
                  
@@ -61,6 +57,7 @@
                             <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}"    Grid.Row="1" Grid.Column="1" FontFamily="BYekan"></Label>
 
                             <Label Text="{Binding ServiceStatusName}"     Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Red"></Label>
+                            <Label Text="{Binding ServicesDesc}"     Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Blue"></Label>
 
                         </Grid>
                     </DataTemplate>

@@ -60,6 +60,18 @@ public partial class SignInPage : ContentPage
 
                 GlobalClass.m_CurrentAddress = await MyServiceController.GetCurrentAddress(-1, -1, GlobalClass.m_PersonId);
 
+                CustomerServiceController myCustomerServiceController = new CustomerServiceController();
+
+                List<CustomerServiceItemViewModel> myOrdersItemsNew = await myCustomerServiceController.GetCustomerServiceItem(postmanid: GlobalClass.m_PersonId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Sending);
+                int partCount = myOrdersItemsNew
+                        .Select(x => x.PartId)
+                        .Distinct()
+                        .Count();
+
+                WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage($"basket:{partCount.ToString()}"));
+
+
+
                 myactivityIndicator.IsRunning = false;
                 myactivityIndicator.IsVisible = false;
                 await Navigation.PopAsync();

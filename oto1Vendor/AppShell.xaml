@@ -9,8 +9,8 @@
     FlowDirection="RightToLeft" >
 
     <Shell.ToolbarItems   >
-        <ToolbarItem IconImageSource="user1.png"   Order="Default" Priority="0"  x:Name="toolbaritemUser" Clicked="toolbaritemUser_Clicked" />
-        <ToolbarItem IconImageSource="Basket1.png" Order="Primary" Priority="1" x:Name="toolbaritemBasket" Clicked="toolbaritemBasket_Clicked"></ToolbarItem>
+        <ToolbarItem IconImageSource="user1.png"   Order="Default" Priority="0"  x:Name="toolbaritemUser"   Clicked="toolbaritemUser_Clicked" />
+        <ToolbarItem  Text="🛒 1"                  Order="Primary" Priority="1"  x:Name="toolbaritemBasket" Clicked="toolbaritemBasket_Clicked"/>
         <ToolbarItem Text="خروج"                   Order="Secondary" Priority="10" x:Name="toolbaritemLogoff" Clicked="toolbaritemLogoff_Clicked"   />
 
     </Shell.ToolbarItems>

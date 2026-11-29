@@ -1,10 +1,12 @@
-﻿using Microsoft.Maui.Maps;
+﻿using CommunityToolkit.Maui.Alerts;
 //using Map = Microsoft.Maui.Controls.Maps.Map;
 using Microsoft.Maui.Controls.Maps;
-using oto1.Services;
 using Microsoft.Maui.Controls.PlatformConfiguration;
-using System.Diagnostics;
+using Microsoft.Maui.Maps;
 using oto1.Models;
+using oto1.Services;
+using System.Diagnostics;
+using CommunityToolkit.Maui.Alerts;
 
 namespace oto1;
 
@@ -94,8 +96,11 @@ public partial class MapPage : ContentPage
         }
         catch (FeatureNotEnabledException)
         {
-            await DisplayAlert("پیام", "GPS خاموشه", "ok");
-            Debug.WriteLine("GPS is not enabled. Please turn on GPS.");
+            //await DisplayAlert("پیام", "GPS خاموشه", "ok");
+            //Debug.WriteLine("GPS is not enabled. Please turn on GPS.");
+
+            var toast = Toast.Make("GPS خاموشه", CommunityToolkit.Maui.Core.ToastDuration.Long, 12);
+            await toast.Show();
         }
 
 

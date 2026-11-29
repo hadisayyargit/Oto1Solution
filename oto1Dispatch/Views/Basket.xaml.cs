@@ -1,4 +1,5 @@
-﻿using Microsoft.Maui.Controls.Internals;
+﻿using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Maui.Controls.Internals;
 using oto1;
 using oto1.Models;
 using oto1.Services;
@@ -85,13 +86,21 @@ public partial class Basket : ContentPage
                     item.ThumbnailPhotoFile = "https://khordadnet.ir/mysites/oto1/assets/part/prt" + item.PartId.ToString() + ".png";
                 }
 
-                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName, req.CustomerName, req.Address, req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, req.CustomerThumbnailPhotoFile, myOrdersItems));
+                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName, req.CustomerName, req.Address, req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, req.CustomerThumbnailPhotoFile,req.ServicesDesc, myOrdersItems));
 
 
             }
         }
 
         collectionviewOrders.ItemsSource = myGroupServices;
+
+        List<CustomerServiceItemViewModel> myOrdersItemsNew = await myCustomerServiceController.GetCustomerServiceItem(postmanid: GlobalClass.m_PersonId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Sending);
+        int partCount = myOrdersItemsNew
+                .Select(x => x.PartId)
+                .Distinct()
+                .Count();
+
+        WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage($"basket:{partCount.ToString()}"));
 
         activityIndicator.IsRunning = false;
         activityIndicator.IsVisible = false;

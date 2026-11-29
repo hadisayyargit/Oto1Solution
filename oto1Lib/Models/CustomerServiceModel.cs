@@ -80,6 +80,9 @@ namespace oto1.Models
         public int? ShippingAmount { get; set; }
         public int? TotalAmount { get; set; }
         public string CustomerThumbnailPhotoFile  => ("https://khordadnet.ir/mysites/oto1/assets/customer/c"+CustomerId.ToString()+".png");
+        public string? ServicesDesc { get; set; }
+        public string? User_Name { get; set; }
+        public string? Host_Name { get; set; }
     }
     public class CustomerServiceItemViewModel : INotifyPropertyChanged
     {
@@ -197,9 +200,9 @@ namespace oto1.Models
         public int ItemCount { get; set; }
         public int? TotalAmount { get; set; }
         public string CustomerThumbnailPhotoFile { get; set; }
+        public string? ServicesDesc { get; set; }
 
-
-        public CustomerServiceGroupModel(long serviceid, DateTime ticketdatetime, string vendorname,string cutomername, string customeraddress, string servicetypename, string servicestatusname, int itemcount, int? totalamount, string customerthumbnailphotofile, List<CustomerServiceItemViewModel> customerserviceitemviewmodel) : base(customerserviceitemviewmodel)
+        public CustomerServiceGroupModel(long serviceid, DateTime ticketdatetime, string vendorname,string cutomername, string customeraddress, string servicetypename, string servicestatusname, int itemcount, int? totalamount, string customerthumbnailphotofile,string servicesdesc, List<CustomerServiceItemViewModel> customerserviceitemviewmodel) : base(customerserviceitemviewmodel)
         {
             ServiceId = serviceid;
             TicketDateTime = ticketdatetime;
@@ -212,6 +215,8 @@ namespace oto1.Models
             CustomerName = cutomername;
             CustomerAddress= customeraddress;
             CustomerThumbnailPhotoFile = customerthumbnailphotofile;
+            ServicesDesc=servicesdesc;
+
         }
     }
 }

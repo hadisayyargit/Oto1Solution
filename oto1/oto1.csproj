@@ -46,10 +46,7 @@
 		<AndroidSigningKeyAlias>oto1</AndroidSigningKeyAlias>
 		<AndroidSigningKeyPass>961016</AndroidSigningKeyPass>
 		<AndroidSigningStorePass>961016</AndroidSigningStorePass>
-
 	</PropertyGroup>
-
-
 
 	<ProjectExtensions>
 		<VisualStudio>
@@ -62,7 +59,9 @@
 		<!-- App Icon -->
 		<!--<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />-->
 		<!--<MauiIcon Include="Resources\AppIcon\oto1icon.png" />-->
-		<MauiIcon Include="Resources\AppIcon\oto1icon_red.png" Color="#FFFFFF" />
+		<!--<MauiIcon Include="Resources\AppIcon\oto1icon_red.png" Color="#FFFFFF" />-->
+		<MauiIcon Include="Resources\AppIcon\oto1icon_red.png" Color="#000000" />
+		<!--<MauiIcon Include="Resources\AppIcon\oto1icon_red.png"  />-->
 		<!-- Splash Screen -->
 		<!--<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="512,128" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" />-->
 		<!--<MauiSplashScreen Include="Resources\Splash\car1.gif" Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" /> -->

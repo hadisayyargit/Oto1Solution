@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.OrderItems"
              Title="اقلام سفارش">
-    <VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout>
         <!--<Label  x:Name="labelServiceId"
             Text="{Binding ServiceId}" 
             VerticalOptions="Center" 
@@ -43,4 +44,5 @@
                 </CollectionView.ItemTemplate>
         </CollectionView>
     </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

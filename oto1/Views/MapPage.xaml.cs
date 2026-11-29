@@ -7,7 +7,8 @@ using System.Diagnostics;
 using oto1.Models;
 using System.Threading.Tasks;
 using Microsoft.Maui.ApplicationModel;
-
+using CommunityToolkit.Maui.Alerts;
+using CommunityToolkit.Mvvm.Messaging;
 
 namespace oto1;
 
@@ -134,8 +135,11 @@ private async void InitmyMap()
         }
         catch (FeatureNotEnabledException)
         {
-            await DisplayAlert("پیام", "GPS خاموشه", "ok");
-            Debug.WriteLine("GPS is not enabled. Please turn on GPS.");
+            //await DisplayAlert("پیام", "GPS خاموشه", "ok");
+            //  Debug.WriteLine("GPS is not enabled. Please turn on GPS.");
+
+            var toast = Toast.Make("GPS خاموشه", CommunityToolkit.Maui.Core.ToastDuration.Long, 12);
+            await toast.Show();
         }
 
 

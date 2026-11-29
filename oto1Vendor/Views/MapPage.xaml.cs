@@ -6,10 +6,9 @@ using oto1.Models;
 using oto1.Services;
 using System.Diagnostics;
 using System.Threading;
+using CommunityToolkit.Maui.Alerts;
 
 namespace oto1;
-
-
 public partial class MapPage : ContentPage
 {
     public ServiceController MyServiceController { get; set; }
@@ -96,8 +95,8 @@ public partial class MapPage : ContentPage
         }
         catch (FeatureNotEnabledException)
         {
-            await DisplayAlert("پیام", "GPS خاموشه", "ok");
-            Debug.WriteLine("GPS is not enabled. Please turn on GPS.");
+            var toast = Toast.Make("GPS خاموشه", CommunityToolkit.Maui.Core.ToastDuration.Long, 12);
+            await toast.Show();
         }
 
 

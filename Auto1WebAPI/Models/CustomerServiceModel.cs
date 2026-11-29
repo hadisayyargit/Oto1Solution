@@ -28,7 +28,8 @@ namespace Auto1API.Models
         public int? TotalAmount { get; set; }
         public int? DeliveryCode { get;set; }
         public string? ServicesDesc { get; set; }
-        
+        public string? User_Name { get; set; }
+        public string? Host_Name { get; set; }
 
         [Column(TypeName = "timestamp")]
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
@@ -84,7 +85,9 @@ namespace Auto1API.Models
         public int? ShippingAmount { get; set; }
         public int? TotalAmount { get; set; }
         public int? DeliveryCode { get; set; }
-
+        public string? ServicesDesc { get; set; }
+        public string? User_Name { get; set; }
+        public string? Host_Name { get; set; }
     }
 
     public class CustomerServiceItemViewModel
@@ -93,7 +96,6 @@ namespace Auto1API.Models
 
         [Key]
         public long ServiceItemId { get; set; }
-
         public long CustomerId { get; set; }
         public byte ServiceType { get; set; }
         public byte ServiceStatus { get; set; }

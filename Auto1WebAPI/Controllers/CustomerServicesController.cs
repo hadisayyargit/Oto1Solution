@@ -14,13 +14,10 @@ namespace Auto1API.Controllers
     [Route("[action]")]
     public class CustomerServicesController : ControllerBase
     {
-
         public Auto1Context Auto1Context { get; set; }
         public CustomerServicesController(Auto1Context _auto1context)
         {
             this.Auto1Context = _auto1context;
-
-
         }
 
         [HttpGet(Name = "GetCustomerService")]
@@ -36,7 +33,6 @@ namespace Auto1API.Controllers
         [HttpGet(Name = "GetCustomerServiceItem")]
         public IEnumerable<CustomerServiceItemViewModel> GetCustomerServiceItem(long serviceid = -1, long customerid = -1, int manufacturerid = -1, int vendorid = -1, int postmanid = -1, string ticketdatetime="2000-1-1" , string servicedatetime= "2000-1-1", byte servicestatus = 255, int partid=-1)
         {
-     
             ///stored procedure 
             System.FormattableString s3 = $"sp_GetCustomerServiceItem @serviceid = {serviceid}, @customerid={customerid}, @manufacturerid={manufacturerid}, @vendorid={vendorid}, @postmanid={postmanid},@ticketdatetime={ticketdatetime},@servicedatetime={servicedatetime}, @partid={partid}, @servicestatus={servicestatus}";
 
@@ -51,7 +47,6 @@ namespace Auto1API.Controllers
             }
 
             return res;
-
         }
 
         // POST api/<CustomerServicesController>
@@ -93,7 +88,6 @@ namespace Auto1API.Controllers
                         this.Auto1Context.SaveChanges();
                     }
 
-
                     long serviceid = newcustomerservice.ServiceId; // Your Identity column ID
 
                     newserviceitem = new List<CustomerServiceItemModel>();
@@ -102,7 +96,6 @@ namespace Auto1API.Controllers
 
                     foreach (var item in newitems1)
                     {
-
                         item1 = new CustomerServiceItemModel();
                         item1.ServiceId = serviceid;
                         item1.Quantity = item.Quantity;

@@ -20,12 +20,23 @@ public partial class AppShell : Shell
 
         WeakReferenceMessenger.Default.Register<UserToolbarMessage>(this, (r, m) =>
         {
-            // از MainThread استفاده می‌کنیم تا UI حتماً به‌روز شود
+
             MainThread.BeginInvokeOnMainThread(() =>
             {
+                // 1. اگر پیام برای آپدیت پروفایل کاربر بود
                 if (m.Value == "updateUserToolbarItem")
                 {
                     updateUserToolbarItem(m.Value);
+                }
+                // 2. اگر پیام حاوی عدد یا متن برای سبد خرید بود (مثلاً هر چیزی که "updateBasket:" با آن شروع شود)
+                else if (m.Value.StartsWith("basket:"))
+                {
+                    string count = m.Value.Replace("basket:", "");
+                    if (count != "0" && count != "")
+                        toolbaritemBasket.Text = $"🛒 {count}";
+                    else
+                        toolbaritemBasket.Text = $"🛒";
+
                 }
             });
         });
@@ -118,6 +129,7 @@ public partial class AppShell : Shell
     {
         GlobalClass.m_UserId = "";
         toolbaritemUser.IconImageSource = "user1.png";
+        toolbaritemBasket.Text = $"🛒";
     }
 
     public void SwitchtoTab(string tabname)
@@ -138,6 +150,17 @@ public partial class AppShell : Shell
                 break;
 
         }
+    }
+    private void toolbaritemBasket_Clicked(object sender, EventArgs e)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            tabbarShell.CurrentItem = tabNewRequests;
+            var aa = this.CurrentPage;
+            // aa.CurrentPage = aa.Children[1];
+        });
+
+
     }
 
 }

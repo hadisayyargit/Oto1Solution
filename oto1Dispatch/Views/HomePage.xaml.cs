@@ -1,6 +1,8 @@
 ﻿namespace oto1;
-using oto1.Services;
+using CommunityToolkit.Mvvm.Messaging;
 using oto1.Models;
+using oto1.Services;
+
 public partial class HomePage : ContentPage
 {
     public ServiceController MyServiceController { get; set; }
@@ -10,7 +12,7 @@ public partial class HomePage : ContentPage
     {
         InitializeComponent();
         this.MyServiceController = new ServiceController();
-
+        WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage("basket:"));
     }
    
 
