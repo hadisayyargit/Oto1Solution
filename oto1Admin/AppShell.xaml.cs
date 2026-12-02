@@ -35,10 +35,17 @@ public partial class AppShell : Shell
 
     }
 
-
     private void OnNavigating(object sender, ShellNavigatingEventArgs e)
     {
         base.OnNavigating(e);
+
+        if ((e.Target.Location.OriginalString.ToLower().Contains("request")) && (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null))
+        {
+            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
+            e.Cancel();
+            tabbarShell.CurrentItem = tabHome;
+            return;
+        }
 
         // اگر مقصد، روتر مربوط به منوی کشویی بود
         if (e.Target.Location.OriginalString.Contains("FlyoutHomeRoute"))
@@ -60,10 +67,7 @@ public partial class AppShell : Shell
 
     private void OnNavigated(object sender, ShellNavigatedEventArgs e)
     {
-        // کد برای مدیریت رویداد ناوبری بعد از تغییر تب
-        //var currentTab = this.CurrentItem;
-        //Console.WriteLine("Navigated to: " + currentTab.Title);
-        // انجام عملیات مورد نظر با استفاده از currentTab
+
     }
 
 
@@ -84,13 +88,6 @@ public partial class AppShell : Shell
             
             // toolbaritemUser.IconImageSource = "https://khordadnet.ir/mysites/oto1/assets/person/a2.png";
 
-            /*
-            using (var client = new HttpClient())
-            {
-                var bytes = await client.GetByteArrayAsync(url);
-                toolbaritemUser.IconImageSource = ImageSource.FromStream(() => new MemoryStream(bytes));
-            }
-            */
         }
 
     }

@@ -8,7 +8,7 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem IconImageSource="recurring2_48.png"  Order="Primary"   Priority="5" Clicked="toolbaritemRefresh_Clicked" />
 
-        <ToolbarItem Text="همه ماشینها"                   Order="Secondary" Priority="6" Clicked="mnuAllCars_Clicked" ></ToolbarItem>
+        <!--<ToolbarItem Text="همه ماشینها"                   Order="Secondary" Priority="6" Clicked="mnuAllCars_Clicked" ></ToolbarItem>-->
     </ContentPage.ToolbarItems>
 
     <ScrollView>

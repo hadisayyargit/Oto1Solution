@@ -47,11 +47,15 @@ public partial class AppShell : Shell
 
     private void OnNavigating(object sender, ShellNavigatingEventArgs e)
     {
-        string s;
-        s = "";
+        base.OnNavigating(e);
 
-        // کد برای مدیریت رویداد ناوبری قبل از تغییر تب
-        //Console.WriteLine("Navigating from: " + e.Source.ToString());
+        if ((e.Target.Location.OriginalString.ToLower().Contains("request")) && (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null))
+        {
+            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
+            e.Cancel();
+            tabbarShell.CurrentItem = tabHome;
+            return;
+        }
     }
 
     private void OnNavigated(object sender, ShellNavigatedEventArgs e)

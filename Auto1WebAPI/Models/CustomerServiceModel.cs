@@ -26,7 +26,7 @@ namespace Auto1API.Models
         public int? ExtraAmount { get; set; }
         public int? ShippingAmount { get; set; }
         public int? TotalAmount { get; set; }
-        public int? DeliveryCode { get;set; }
+        public string? DeliveryCode { get;set; }
         public string? ServicesDesc { get; set; }
         public string? User_Name { get; set; }
         public string? Host_Name { get; set; }
@@ -84,7 +84,7 @@ namespace Auto1API.Models
         public int? ExtraAmount { get; set; }
         public int? ShippingAmount { get; set; }
         public int? TotalAmount { get; set; }
-        public int? DeliveryCode { get; set; }
+        public string? DeliveryCode { get; set; }
         public string? ServicesDesc { get; set; }
         public string? User_Name { get; set; }
         public string? Host_Name { get; set; }

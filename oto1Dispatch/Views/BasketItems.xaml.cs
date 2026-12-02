@@ -106,7 +106,7 @@ public partial class BasketItems : ContentPage
             myOrders = await myCustomerServiceController.GetCustomerService(this.ServiceId);
             CustomerServiceViewModel newcustomerServiceView = myOrders.FirstOrDefault();
 
-            CustomerServiceModel newcustomerServiceModel = new CustomerServiceModel() { ServiceId = this.ServiceId, DeliveryCode=(string.IsNullOrEmpty(txtDeliveryCode.Text) ? 0: int.Parse(txtDeliveryCode.Text)), ServicesDesc=txtServicesDesc.Text, DiscountCode = newcustomerServiceView.DiscountCode, DiscountAmount = newcustomerServiceView.DiscountAmount, ServiceDateTime = DateTime.Now, ExtraAmount = newcustomerServiceView.ExtraAmount, ShippingAmount = newcustomerServiceView.ShippingAmount, TotalAmount = newcustomerServiceView.TotalAmount, ServiceStatus = (byte)GlobalClass.enumServiceStatus.servicestatus_Done, PostmanId=newcustomerServiceView.PostmanId ,};
+            CustomerServiceModel newcustomerServiceModel = new CustomerServiceModel() { ServiceId = this.ServiceId, DeliveryCode=(string.IsNullOrEmpty(txtDeliveryCode.Text) ? null: txtDeliveryCode.Text), ServicesDesc=txtServicesDesc.Text, DiscountCode = newcustomerServiceView.DiscountCode, DiscountAmount = newcustomerServiceView.DiscountAmount, ServiceDateTime = DateTime.Now, ExtraAmount = newcustomerServiceView.ExtraAmount, ShippingAmount = newcustomerServiceView.ShippingAmount, TotalAmount = newcustomerServiceView.TotalAmount, ServiceStatus = (byte)GlobalClass.enumServiceStatus.servicestatus_Done, PostmanId=newcustomerServiceView.PostmanId ,};
 
             bool res = await myCustomerServiceController.UpdateCustomerService(newcustomerServiceModel);
 

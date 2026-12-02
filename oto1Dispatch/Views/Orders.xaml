@@ -8,12 +8,11 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem IconImageSource="recurring2_48.png"  Order="Primary"   Priority="5" Clicked="toolbaritemRefresh_Clicked" />
 
-        <ToolbarItem Text="همه ماشینها"                   Order="Secondary" Priority="6" Clicked="mnuAllCars_Clicked" ></ToolbarItem>
+        <!--<ToolbarItem Text="همه ماشینها"                   Order="Secondary" Priority="6" Clicked="mnuAllCars_Clicked" ></ToolbarItem>-->
     </ContentPage.ToolbarItems>
 
     <ScrollView>
     <VerticalStackLayout>
-
 
         <persian:DatePicker PlaceHolder="تاریخ شروع" SelectedPersianDate="{Binding PersianBeginDate}" 
               CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd" 
@@ -24,11 +23,7 @@
               OnChangeDateCommand="{Binding OnChangeDateCommand}"    x:Name="dtPickerEnd" />
 
 
-
         <ActivityIndicator x:Name="activityIndicator"  IsVisible="True"       IsRunning="False"     HeightRequest="20"     Color="Maroon" />
-
-        
-            
             <CollectionView x:Name="collectionviewOrders"  SelectionMode="Single" ItemsSource="{Binding myGroupServices}" IsGrouped="true" BackgroundColor="LightYellow">
                 <CollectionView.ItemsLayout>
                     <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="0" HorizontalItemSpacing="0" />
@@ -39,11 +34,7 @@
                         <SwipeView>
 
                             <FlexLayout>
-                              
-                               
                                     <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="50" HeightRequest="50" ></Image>
-
-                            
                                 </FlexLayout>
                             </SwipeView>
                  

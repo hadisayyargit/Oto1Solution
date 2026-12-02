@@ -31,7 +31,7 @@ namespace oto1.Models
         public int? ExtraAmount { get; set; }
         public int? ShippingAmount { get; set; }
         public int? TotalAmount { get; set; }
-        public int DeliveryCode { get; set; }
+        public string? DeliveryCode { get; set; }
         public string? ServicesDesc { get; set; }
         public byte[] Timestamp1 { get; set; }
 

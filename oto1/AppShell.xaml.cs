@@ -1,20 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.Mvvm.Messaging.Messages;
-
 using oto1.Services;
 
 namespace oto1;
 
 public partial class AppShell : Shell
 {
-  
     public class UserToolbarMessage : ValueChangedMessage<string>
     {
         public UserToolbarMessage(string value) : base(value) { }
     }
-
-
-
 
     public AppShell()
     {
@@ -26,10 +21,6 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(MapPage), typeof(MapPage));
         Routing.RegisterRoute(nameof(Requests), typeof(Requests));
 
-
-        // ثبت‌نام برای دریافت پیام (داخل سازنده)
-        // در فایل AppShell.xaml.cs بخش Register را اینگونه اصلاح کن:
-
         WeakReferenceMessenger.Default.Register<UserToolbarMessage>(this, (r, m) =>
         {
 
@@ -40,7 +31,7 @@ public partial class AppShell : Shell
                 {
                     updateUserToolbarItem(m.Value);
                 }
-                // 2. اگر پیام حاوی عدد یا متن برای سبد خرید بود (مثلاً هر چیزی که "updateBasket:" با آن شروع شود)
+        
                 else if (m.Value.StartsWith("basket:"))
                 {
                     string count = m.Value.Replace("basket:", "");
@@ -68,6 +59,15 @@ public partial class AppShell : Shell
     private void OnNavigating(object sender, ShellNavigatingEventArgs e)
     {
         base.OnNavigating(e);
+        
+        if (( e.Target.Location.OriginalString.ToLower().Contains("request")) && (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null))
+        {
+            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
+            e.Cancel();
+            tabbarShell.CurrentItem = tabHome;
+            return;
+        }
+        
 
         // اگر مقصد، روتر مربوط به منوی کشویی بود
         if (e.Target.Location.OriginalString.Contains("FlyoutHomeRoute"))
@@ -124,8 +124,7 @@ public partial class AppShell : Shell
             }
         }
 
-
-
+        /*
         if (GlobalClass.m_UserId != "" && GlobalClass.m_PersonId != null)
         {
             //string fileUrl = "https://khordadnet.ir/mysites/oto1/assets/person/a" + GlobalClass.m_PersonId.ToString() + ".png";
@@ -135,17 +134,9 @@ public partial class AppShell : Shell
             bool fileExists = await NetClass.CheckNetFileExists(fileUrl);
 
             if (fileExists) toolbaritemUser.IconImageSource = fileUrl;
-            // toolbaritemUser.IconImageSource = "https://khordadnet.ir/mysites/oto1/assets/person/a2.png";
 
-            /*
-            using (var client = new HttpClient())
-            {
-                var bytes = await client.GetByteArrayAsync(url);
-                toolbaritemUser.IconImageSource = ImageSource.FromStream(() => new MemoryStream(bytes));
-            }
-            */
         }
-
+        */
 
 
     }
