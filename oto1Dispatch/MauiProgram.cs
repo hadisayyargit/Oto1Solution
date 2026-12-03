@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Maui;
+using CommunityToolkit.Maui.Core;
 using MauiPersianToolkit;
 
 #if WINDOWS7_0_OR_GREATER
@@ -14,9 +15,14 @@ namespace oto1
         {
             var builder = MauiApp.CreateBuilder();
             builder
-                .UseMauiApp<App>()
+                .UseMauiApp<App>() 
                 .UseMauiCommunityToolkit()
                 .UsePersianUIControls()
+           .UseMauiCommunityToolkitMediaElement(isAndroidForegroundServiceEnabled: true, static options =>
+           {
+               options.SetDefaultAndroidViewType(AndroidViewType.TextureView);
+           })
+
 #if ANDROID || IOS
                 .UseMauiMaps()   ///for android        : google map        
 #endif

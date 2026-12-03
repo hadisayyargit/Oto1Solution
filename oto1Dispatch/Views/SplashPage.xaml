@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+
+             x:Class="oto1.SplashPage"
+             BackgroundColor="#512BD4"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid VerticalOptions="Center" HorizontalOptions="Center">
+        <VerticalStackLayout Spacing="20" HorizontalOptions="Center" VerticalOptions="Center">
+
+            <Image Source="car2.gif" 
+                   WidthRequest="150" 
+                   HeightRequest="150" 
+                   Aspect="AspectFit" />
+
+            <toolkit:MediaElement     Source="car1.gif"     ShouldAutoPlay="True"     Aspect="AspectFit"  />
+
+            <toolkit:MediaElement     Source="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"     ShouldAutoPlay="True"     Aspect="AspectFit"  />
+
+            <toolkit:MediaElement 
+    Source="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxO9zO7Bq0/giphy.gif"
+    ShouldAutoPlay="True"          Aspect="AspectFit"    WidthRequest="200"    HeightRequest="200" />
+            
+            
+
+
+            <Label Text="در حال بارگذاری اطلاعات..." 
+                   TextColor="White" 
+                   FontSize="16" 
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

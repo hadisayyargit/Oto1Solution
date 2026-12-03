@@ -50,11 +50,12 @@
 		<!-- App Icon -->
 		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
 		<MauiIcon Include="Resources\AppIcon\oto1dispatchicon.png" />
-
 		
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+		<!--<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />-->
 		<!--<MauiSplashScreen Include="Resources\Splash\animation1.gif" Color="#512BD4" BaseSize="128,128" />-->
+		<!--<MauiSplashScreen Include="Resources\Splash\animation1.png" Color="#512BD4" BaseSize="128,128" />-->
+
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 
@@ -66,11 +67,14 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <None Remove="Resources\AppIcon\oto1dispatchicon.png" />
+	  <None Remove="Resources\Splash\animation1.gif" />
+	  <None Remove="Resources\Splash\animation1.png" />
 	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.0" />
 		<PackageReference Include="CommunityToolkit.Maui.Maps" Version="4.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui.MediaElement" Version="10.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="MauiPersianToolkit" Version="3.0.1" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.90" />
@@ -82,6 +86,12 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\oto1Lib\oto1Lib.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Views\SplashPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	</ItemGroup>
 
 	<ItemGroup>
