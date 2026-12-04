@@ -10,10 +10,29 @@
 
     <Shell.ToolbarItems>
         <ToolbarItem IconImageSource="user1.png"  Order="Default" Priority="0"  x:Name="toolbaritemUser" Clicked="toolbaritemUser_Clicked" />
+        <ToolbarItem IconImageSource="recurring2_48.png"  Order="Primary" Priority="5"  Clicked="toolbarItemRefresh_Clicked"  />
+        <!--<ToolbarItem  Text="🛒 1"                         Order="Primary" Priority="6"  x:Name="toolbaritemBasket" Clicked="toolbaritemBasket_Clicked" />-->
         <ToolbarItem Text="خروج"     Order="Secondary" Priority="10" x:Name="toolbaritemLogoff" Clicked="toolbaritemLogoff_Clicked"   />
 
     </Shell.ToolbarItems>
+    <!-- در صفحه خود به جای ToolbarItem از این روش در هدر استفاده کنید -->
+  
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*, Auto">
+            <!-- عنوان صفحه یا بقیه اجزا -->
 
+            <!-- دکمه سبد خرید سفارشی شما با عرض دلخواه -->
+            <Button Grid.Column="1"
+                Text="🛒 1"
+                WidthRequest="80" 
+                HeightRequest="40"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                Clicked="toolbaritemBasket_Clicked" />
+        </Grid>
+</Shell.TitleView>
+
+    
     <TabBar x:Name="tabbarShell" >
 
         <ShellContent  Title="خانه"  ContentTemplate="{DataTemplate local:HomePage}"  Icon="home1.png" Route="HomePage" x:Name="tabHome" />

@@ -2,6 +2,8 @@
 using CommunityToolkit.Mvvm.Messaging.Messages;
 
 using oto1.Services;
+using System.Windows.Input;
+using oto1.Models;
 
 namespace oto1;
 
@@ -11,6 +13,12 @@ public partial class AppShell : Shell
     {
         public UserToolbarMessage(string value) : base(value) { }
     }
+
+
+
+
+    public ICommand RefreshCommand { get; }
+
 
     public AppShell()
     {
@@ -32,6 +40,16 @@ public partial class AppShell : Shell
                 }
             });
         });
+
+        /*
+
+        RefreshCommand = new Command(() =>
+        {
+            // ارسال پیام به صفحه فعلی و فعال
+            WeakReferenceMessenger.Default.Send(new PageMessageModel());
+        });
+
+        */
 
     }
 
@@ -69,8 +87,6 @@ public partial class AppShell : Shell
     {
 
     }
-
-
     
     private async void updateUserToolbarItem(string s)
     {
@@ -111,6 +127,13 @@ public partial class AppShell : Shell
         }
     }
 
+    private void toolbarItemRefresh_Clicked(object sender, EventArgs e)
+    {
+        System.Diagnostics.Debug.WriteLine("DEBUG: ToolbarItem Clicked via Event!");
+
+        // ارسال پیام به همه جا
+        WeakReferenceMessenger.Default.Send(new PageMessageModel());
+    }
 
     private void toolbaritemLogoff_Clicked(object sender, EventArgs e)
     {
