@@ -24,10 +24,11 @@
             <!-- دکمه سبد خرید سفارشی شما با عرض دلخواه -->
             <Button Grid.Column="1"
                 Text="🛒 1"
-                WidthRequest="80" 
-                HeightRequest="40"
+                WidthRequest="120" 
+                HeightRequest="80"
                 BackgroundColor="Transparent"
                 TextColor="White"
+                    FontSize="32"
                 Clicked="toolbaritemBasket_Clicked" />
         </Grid>
 </Shell.TitleView>

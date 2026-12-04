@@ -14,12 +14,6 @@ public partial class AppShell : Shell
         public UserToolbarMessage(string value) : base(value) { }
     }
 
-
-
-
-    public ICommand RefreshCommand { get; }
-
-
     public AppShell()
     {
         InitializeComponent();
@@ -177,5 +171,18 @@ public partial class AppShell : Shell
                 break;
         }
     }
+
+    private void toolbaritemBasket_Clicked(object sender, EventArgs e)
+    {
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            tabbarShell.CurrentItem = tabRequest;
+
+
+        });
+
+
+    }
+
 
 }
