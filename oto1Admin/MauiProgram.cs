@@ -18,8 +18,6 @@ namespace oto1
                 .UseMauiCommunityToolkit()
                 .UsePersianUIControls()
 
-
-
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

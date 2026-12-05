@@ -28,7 +28,7 @@
                 HeightRequest="80"
                 BackgroundColor="Transparent"
                 TextColor="White"
-                    FontSize="32"
+                    FontSize="24"
                 Clicked="toolbaritemBasket_Clicked" />
         </Grid>
 </Shell.TitleView>
