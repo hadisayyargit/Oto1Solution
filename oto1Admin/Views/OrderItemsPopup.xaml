@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:persian="clr-namespace:MauiPersianToolkit.Controls;assembly=MauiPersianToolkit"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="oto1.OrderItemsPopup" FlowDirection="RightToLeft">
+
+
+    <ScrollView>
+
+        <VerticalStackLayout >
+            <ActivityIndicator x:Name="activityIndicator" IsVisible="False" IsRunning="False" Color="BlueViolet"/>
+            <Label  Text="" VerticalOptions="Center" HorizontalOptions="Start" />
+            <Label Text="X"   BackgroundColor="Red"   TextColor="White"     HorizontalTextAlignment="Center"   VerticalTextAlignment="Center"   HeightRequest="60"   >
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer x:Name="TapNavigateBack"  Tapped="TapNavigateBack_Tapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <CollectionView x:Name="collectionviewOrder"  SelectionMode="None" ItemsSource="{Binding myGroupServices}" >
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="0" HorizontalItemSpacing="0" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid RowDefinitions="auto,auto,auto,auto" ColumnDefinitions=".3*,.7*" Margin="10" Padding="10"  RowSpacing="5" ColumnSpacing="10">
+                            <Image Source="{Binding ThumbnailPhotoFile}" Grid.Row="0" Grid.Column="0"  Grid.RowSpan="3" BackgroundColor="Transparent" VerticalOptions="Start" ></Image>
+                            <Label Text="{Binding PartName}"             Grid.Row="0" Grid.Column="1" FontSize="Medium" TextColor="Blue"></Label>
+
+                            <Label   Grid.Row="1" Grid.Column="1" FontSize="Micro" >
+
+                                <Label.FormattedText>
+                                    <FormattedString>
+
+                                        <Span Text="ردیف سفارش: "   />
+                                        <Span Text="{Binding ServiceItemId}"  />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+
+                            <Label Text="{Binding NetAmount}"  Grid.Row="2" Grid.Column="1" FontSize="Medium"  TextColor="DarkBlue"  FontAttributes="Bold" FlowDirection="RightToLeft" FontFamily="BYekan"></Label>
+
+
+                            <StackLayout Orientation="Horizontal" Grid.Row="3" Grid.Column="0" >
+                                <Button Text="+" HeightRequest="40" x:Name="btnAdd" Command="{Binding IncreaseCommand}" BackgroundColor="Crimson"  IsEnabled="False"></Button>
+                                <Label  Text="{Binding Quantity}" x:Name="lblQuantity" VerticalOptions="Center" FontSize="Large" FontFamily="BYekan" Margin="4"></Label>
+                                <Button Text="-" HeightRequest="40" x:Name="btnSubtract" Command="{Binding DecreaseCommand}" BackgroundColor="Crimson" IsEnabled="False"></Button>
+                            </StackLayout>
+
+                  
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</toolkit:Popup>

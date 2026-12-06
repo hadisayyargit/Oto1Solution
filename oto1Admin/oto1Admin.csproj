@@ -101,6 +101,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Views\OrderItemsPopup.xaml.cs">
+	    <DependentUpon>OrderItemsPopup.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Views\Requests.xaml.cs">
 	    <DependentUpon>Requests.xaml</DependentUpon>
 	  </Compile>
@@ -110,6 +113,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="Views\OrderItemsPopup.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\NewPage1.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

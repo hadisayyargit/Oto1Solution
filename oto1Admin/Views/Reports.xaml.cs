@@ -1,8 +1,9 @@
-﻿using MauiPersianToolkit;
+﻿using CommunityToolkit.Maui.Extensions;
+using CommunityToolkit.Mvvm.Messaging;
+using MauiPersianToolkit;
 using Microsoft.Maui.Controls;
 using oto1.Models;
 using oto1.Services;
-using CommunityToolkit.Maui.Extensions;
 using System.Globalization;
 
 namespace oto1;
@@ -10,8 +11,10 @@ namespace oto1;
 public partial class Reports : ContentPage
 {
     ServiceController MyServiceController = new ServiceController();
-    public List<PartVendorViewModel> PartVendorList { get; set; } = new();
-    public PartVendorViewModel SelectedPartVendor { get; set; }
+    public CustomerServiceController myCustomerServiceController { get; set; }
+    public List<CustomerServiceViewModel> m_Orders { get; set; } = new();
+    public CustomerServiceViewModel SelectedOrder { get; set; }
+    private List<CustomerServiceViewModel> filteredOrder = new();
 
     public List<BasicPrimeModel> servicestatuslist = new List<BasicPrimeModel>();
 
@@ -19,8 +22,6 @@ public partial class Reports : ContentPage
 
     private const int PageSize = 10;
     private int currentPage = 0;
-
-    private List<PartVendorViewModel> filteredPartVendorList = new();
 
     private bool _isRefreshing;
 
@@ -37,7 +38,6 @@ public partial class Reports : ContentPage
         }
     }
 
-
     public Reports()
     {
         InitializeComponent();
@@ -51,7 +51,6 @@ public partial class Reports : ContentPage
         dtPickerBegin.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
         dtPickerEnd.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
 
-
     }
 
     protected async override void OnAppearing()
@@ -59,11 +58,34 @@ public partial class Reports : ContentPage
         base.OnAppearing();
         ServiceController MyServiceController = new ServiceController();
         servicestatuslist = await MyServiceController.GetBasicPrime("SERVICESTATUS");
+        pickerServiceStatus.ItemsSource = servicestatuslist;
+
+        pickerServiceStatus.SelectedIndex = 5;
+
+
+        WeakReferenceMessenger.Default.Register<PageMessageModel>(this, (r, m) =>
+                                {
+                                    MainThread.BeginInvokeOnMainThread(async () =>
+                                    {
+                                        await RefreshForm();
+                                    });
+                                });
+
+
     }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        // جلوگیری از Memory Leak
+        WeakReferenceMessenger.Default.Unregister<PageMessageModel>(this);
+    }
+
 
     private async void ClearForm()
     {
-        PartVendorList.Clear();
+        m_Orders.Clear();
+       // pickerServiceStatus.SelectedIndex = -1;
     }
 
     private async Task RefreshForm()
@@ -73,7 +95,7 @@ public partial class Reports : ContentPage
         activityIndicator.IsRunning = true;
         activityIndicator.IsVisible = true;
 
-        pickerServiceStatus.ItemsSource = servicestatuslist;
+        
 
         string ticketdatetimeBegin = "2024-01-01";
         string ticketdatetimeEnd = DateTime.Today.ToString("yyyy-MM-dd");
@@ -99,25 +121,33 @@ public partial class Reports : ContentPage
 
         try
         {
-            var data = await MyServiceController.GetVendor_Part(GlobalClass.m_VendorId);
 
-            PartVendorList = data ?? new List<PartVendorViewModel>();
+            this.myCustomerServiceController = new CustomerServiceController();
 
+            long serviceid = -1;
+            long customerid = -1;
+            int postmanid = -1;
+            int vendorid = -1;
 
-            foreach (var item in PartVendorList)
+            ///default
+            string servicestatusserie = ((byte)GlobalClass.enumServiceStatus.servicestatus_Done).ToString();
+
+            if (pickerServiceStatus.SelectedIndex >= 0)
             {
-                item.ThumbnailPhotoFile =
-                    "https://khordadnet.ir/mysites/oto1/assets/part/prt"
-                    + item.PartId
-                    + ".png";
+                servicestatusserie = ((BasicPrimeModel)pickerServiceStatus.ItemsSource[pickerServiceStatus.SelectedIndex]).CodeValue.ToString();
             }
+
+            m_Orders = await myCustomerServiceController.GetCustomerService(serviceid, customerid, vendorid, postmanid, ticketdatetimeBegin, ticketdatetimeEnd, servicestatusserie);
+
+            m_Orders = m_Orders ?? new List<CustomerServiceViewModel>();
+
+            await Task.Delay(1000);
+
 
             ApplyFilter();
         }
         catch (Exception ex)
         {
-            // برای اینکه متوجه شوید خطا چیست، این لاگ را در کنسول ببینید
-            // System.Diagnostics.Debug.WriteLine($"Error in RefreshForm: {ex.Message}");
         }
         finally
         {
@@ -130,8 +160,9 @@ public partial class Reports : ContentPage
 
     private void btnClear_Clicked(object sender, EventArgs e)
     {
-        PartVendorViewModel item1 = this.SelectedPartVendor;
+        CustomerServiceViewModel item1 = this.SelectedOrder;
         ClearForm();
+        ApplyFilter();
     }
 
     protected async override void OnNavigatedTo(NavigatedToEventArgs args)
@@ -140,31 +171,22 @@ public partial class Reports : ContentPage
         await RefreshForm();
     }
 
-    private async void btnEdit_Clicked(object sender, EventArgs e)
+    private async void btnOrderItem_Clicked(object sender, EventArgs e)
     {
-        /*
+        
         if (sender is Button button &&
-            button.BindingContext is PartVendorViewModel part)
+            button.BindingContext is CustomerServiceViewModel item)
         {
+            //  DisplayAlertAsync("order", item.ServiceId.ToString(), "ok");
+          //  var button = (Button)sender;
 
-            var popup = new Vendor_Part_PopupEdit(part);
-            ///  لیست قطعات
-            await popup.LoadPartsAsync();
-            await this.ShowPopupAsync(popup);
+            var popup = new OrderItemsPopup(item.ServiceId);
+            this.ShowPopupAsync(popup);
 
-            // اینجا part قبلاً توسط Popup ویرایش شده است
-
-            //grdOrders.ItemsSource = null;
-            //grdOrders.ItemsSource = PartVendorList;
-            await Task.Delay(2000);
-
-            //BindingContext = PartVendorList;
-            await RefreshForm();
-
+            Task.Delay(2000);
         }
-        */
-    }
 
+    }
 
 
     private void ApplyFilter()
@@ -173,16 +195,16 @@ public partial class Reports : ContentPage
 
         if (string.IsNullOrWhiteSpace(searchText))
         {
-            filteredPartVendorList = PartVendorList.ToList();
+            filteredOrder = m_Orders.ToList();
         }
         else
         {
-            filteredPartVendorList = PartVendorList
-          .Where(x =>
-            (!string.IsNullOrWhiteSpace(x.PName) &&
-             x.PName.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+            filteredOrder = m_Orders
+                .Where(x =>
+            (!string.IsNullOrWhiteSpace(x.CustomerName) &&
+             x.CustomerName.Contains(searchText, StringComparison.OrdinalIgnoreCase))
             ||
-                (x.PartId != null && x.PartId.ToString(CultureInfo.InvariantCulture)
+                (x.ServiceId != null && x.ServiceId.ToString(CultureInfo.InvariantCulture)
                     .Contains(searchText, StringComparison.OrdinalIgnoreCase))).ToList();
         }
 
@@ -193,9 +215,9 @@ public partial class Reports : ContentPage
     private void ShowCurrentPage()
     {
         int pageCount = (int)Math.Ceiling(
-            filteredPartVendorList.Count / (double)PageSize);
+            filteredOrder.Count / (double)PageSize);
 
-        var pageItems = filteredPartVendorList
+        var pageItems = filteredOrder
             .Skip(currentPage * PageSize)
             .Take(PageSize)
             .ToList();
@@ -237,7 +259,7 @@ public partial class Reports : ContentPage
 
 
         int pageCount = (int)Math.Ceiling(
-            filteredPartVendorList.Count / (double)PageSize);
+            filteredOrder.Count / (double)PageSize);
 
         if (currentPage < pageCount - 1)
         {
@@ -249,4 +271,10 @@ public partial class Reports : ContentPage
         activityIndicator.IsRunning = false;
         activityIndicator.IsVisible = false;
     }
+
+    private void pickerServiceStatus_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        RefreshForm();
+    }
+
 }
