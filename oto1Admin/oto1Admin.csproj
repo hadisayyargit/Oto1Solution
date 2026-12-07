@@ -104,11 +104,11 @@
 	  <Compile Update="Views\OrderItemsPopup.xaml.cs">
 	    <DependentUpon>OrderItemsPopup.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Views\Requests.xaml.cs">
-	    <DependentUpon>Requests.xaml</DependentUpon>
-	  </Compile>
 	  <Compile Update="Views\Reports.xaml.cs">
 	    <DependentUpon>Reports.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Orders.xaml.cs">
+	    <DependentUpon>Orders.xaml</DependentUpon>
 	  </Compile>
 	</ItemGroup>
 
@@ -119,7 +119,7 @@
 	  <MauiXaml Update="Views\NewPage1.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
-	  <MauiXaml Update="Views\Requests.xaml">
+	  <MauiXaml Update="Views\Reports.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\Cms.xaml">

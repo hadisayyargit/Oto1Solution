@@ -17,13 +17,13 @@
     </Shell.ToolbarItems>
     <!-- در صفحه خود به جای ToolbarItem از این روش در هدر استفاده کنید -->
   
-    <Shell.TitleView>
+    <Shell.TitleView >
         <Grid ColumnDefinitions="*, Auto">
             <!-- عنوان صفحه یا بقیه اجزا -->
 
             <!-- دکمه سبد خرید سفارشی شما با عرض دلخواه -->
-            <Button Grid.Column="1"
-                Text="🛒 1"
+            <Button Grid.Column="1" x:Name="toolbaritemBasket"
+                Text="🛒 1" 
                 WidthRequest="120" 
                 HeightRequest="80"
                 BackgroundColor="Transparent"
@@ -37,8 +37,6 @@
     <TabBar x:Name="tabbarShell" >
 
         <ShellContent  Title="خانه"  ContentTemplate="{DataTemplate local:HomePage}"  Icon="home1.png" Route="HomePage" x:Name="tabHome" />
-
-        <ShellContent  Title="سفارشات"      Icon="basket1.png"     ContentTemplate="{DataTemplate local:Requests}"  x:Name="tabRequest"  />
         <ShellContent  Title="تولید محتوا"  Icon="management.png"  ContentTemplate="{DataTemplate local:Cms}"  x:Name="tabCms"  />
         <ShellContent  Title="مدیریت"       Icon="user2.png"       ContentTemplate="{DataTemplate local:MyProfile}"  x:Name="tabProfile"  />
         <ShellContent  Title="گزارشات"      Icon="report64.png"    ContentTemplate="{DataTemplate local:Reports}" x:Name="tabReport"  />

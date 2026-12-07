@@ -22,15 +22,25 @@ public partial class AppShell : Shell
         this.Navigated += OnNavigated;
 
 
-        // ثبت‌نام برای دریافت پیام (داخل سازنده)
         WeakReferenceMessenger.Default.Register<UserToolbarMessage>(this, (r, m) =>
         {
-            // از MainThread استفاده می‌کنیم تا UI حتماً به‌روز شود
+
             MainThread.BeginInvokeOnMainThread(() =>
             {
+                // 1. اگر پیام برای آپدیت پروفایل کاربر بود
                 if (m.Value == "updateUserToolbarItem")
                 {
                     updateUserToolbarItem(m.Value);
+                }
+
+                else if (m.Value.StartsWith("basket:"))
+                {
+                    string count = m.Value.Replace("basket:", "");
+                    if (count != "0" && count != "")
+                        toolbaritemBasket.Text = $"🛒 {count}";
+                    else
+                        toolbaritemBasket.Text = $"🛒";
+
                 }
             });
         });
@@ -123,7 +133,7 @@ public partial class AppShell : Shell
 
     private void toolbarItemRefresh_Clicked(object sender, EventArgs e)
     {
-        System.Diagnostics.Debug.WriteLine("DEBUG: ToolbarItem Clicked via Event!");
+       // System.Diagnostics.Debug.WriteLine("DEBUG: ToolbarItem Clicked via Event!");
 
         // ارسال پیام به همه جا
         WeakReferenceMessenger.Default.Send(new PageMessageModel());
@@ -133,6 +143,7 @@ public partial class AppShell : Shell
     {
         GlobalClass.m_UserId = "";
         toolbaritemUser.IconImageSource = "user1.png";
+        toolbaritemBasket.Text = $"🛒";
     }
 
     public void SwitchtoTab(string tabname)
@@ -145,12 +156,7 @@ public partial class AppShell : Shell
                     tabbarShell.CurrentItem = tabHome;
                 });
                 break;
-            case "tabRequest":
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    tabbarShell.CurrentItem = tabRequest;
-                });
-                break;
+
             case "tabCms":
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
@@ -172,16 +178,33 @@ public partial class AppShell : Shell
         }
     }
 
-    private void toolbaritemBasket_Clicked(object sender, EventArgs e)
+    private async void toolbaritemBasket_Clicked(object sender, EventArgs e)
     {
+        if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
+        {
+            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده ای", "ok");
+            return;
+        }
+
+        /*
         MainThread.BeginInvokeOnMainThread(() =>
         {
-            tabbarShell.CurrentItem = tabRequest;
+           // tabbarShell.CurrentItem = tabHome;
 
 
         });
+        */
 
 
+        /*
+        List<CustomerServiceItemViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerServiceItem(customerid: GlobalClass.m_CustomerId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Ticketing);
+        int partCount = myOrdersItems2
+                .Select(x => x.PartId)
+                .Distinct()
+                .Count();
+
+        toolbaritemBasket.Text = $"🛒 {partCount}";
+        **/
     }
 
 
