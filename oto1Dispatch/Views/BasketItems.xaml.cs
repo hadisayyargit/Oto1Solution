@@ -117,6 +117,11 @@ public partial class BasketItems : ContentPage
             await DisplayAlert("خطا", ex.Message, "قبول");
             return;
         }
+
+        await Task.Delay(1000);
+
+        ((AppShell)App.Current.MainPage).UpdateBasket();
+
         await Navigation.PopAsync();
     }
     //private async void btnUpdateServiceItem_Clicked(object sender, EventArgs e)
@@ -169,6 +174,9 @@ public partial class BasketItems : ContentPage
             }
         }
 
+        await Task.Delay(1000);
+
+        ((AppShell)App.Current.MainPage).UpdateBasket();
 
     }
 

@@ -61,15 +61,9 @@ public partial class SignInPage : ContentPage
                 WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage("updateUserToolbarItem"));
 
 
-                CustomerServiceController myCustomerServiceController = new CustomerServiceController();
+                await Task.Delay(1000);
 
-                List<CustomerServiceItemViewModel> myOrdersItems = await myCustomerServiceController.GetCustomerServiceItem(customerid: GlobalClass.m_CustomerId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Ticketing);
-                int partCount = myOrdersItems
-                        .Select(x => x.PartId)
-                        .Distinct()
-                        .Count();
-
-                WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage($"basket:{partCount.ToString()}"));
+                ((AppShell)App.Current.MainPage).UpdateBasket();
 
 
                 myactivityIndicator.IsRunning = false;

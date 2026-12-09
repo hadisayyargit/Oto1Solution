@@ -6,7 +6,7 @@
              x:Class="oto1.Orders" Title="سفارشات" FlowDirection="RightToLeft">
 
 
-
+    <ScrollView>
 
     <Grid RowDefinitions="Auto, Auto, Auto,auto, auto, Auto" ColumnDefinitions="*,*" RowSpacing="6" Padding="8" Margin="5">
 
@@ -70,4 +70,6 @@
         </HorizontalStackLayout>
 
     </Grid>
+
+    </ScrollView>
 </ContentPage>

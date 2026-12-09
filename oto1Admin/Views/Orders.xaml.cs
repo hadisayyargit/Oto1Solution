@@ -41,6 +41,7 @@ public partial class Orders : ContentPage
     public Orders()
     {
         InitializeComponent();
+
         RefreshCommand = new Command(async () => await RefreshForm());
         BindingContext = this;
 
@@ -56,6 +57,9 @@ public partial class Orders : ContentPage
     protected async override void OnAppearing()
     {
         base.OnAppearing();
+
+      
+
         ServiceController MyServiceController = new ServiceController();
         servicestatuslist = await MyServiceController.GetBasicPrime("SERVICESTATUS");
         pickerServiceStatus.ItemsSource = servicestatuslist;

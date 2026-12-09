@@ -21,6 +21,7 @@ public partial class AppShell : Shell
         this.Navigating += OnNavigating;
         this.Navigated += OnNavigated;
 
+        toolbaritemBasket.Text = $"🛒";
 
         WeakReferenceMessenger.Default.Register<UserToolbarMessage>(this, (r, m) =>
         {
@@ -33,15 +34,7 @@ public partial class AppShell : Shell
                     updateUserToolbarItem(m.Value);
                 }
 
-                else if (m.Value.StartsWith("basket:"))
-                {
-                    string count = m.Value.Replace("basket:", "");
-                    if (count != "0" && count != "")
-                        toolbaritemBasket.Text = $"🛒 {count}";
-                    else
-                        toolbaritemBasket.Text = $"🛒";
-
-                }
+    
             });
         });
 
@@ -61,14 +54,16 @@ public partial class AppShell : Shell
     {
         base.OnNavigating(e);
 
-        if ((e.Target.Location.OriginalString.ToLower().Contains("request")) && (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null))
+        if (e.Target.Location.OriginalString.ToLower().Contains("cms") || e.Target.Location.OriginalString.ToLower().Contains("profile") || e.Target.Location.OriginalString.ToLower().Contains("report"))
         {
-            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
-            e.Cancel();
-            tabbarShell.CurrentItem = tabHome;
-            return;
+            if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
+            {
+                DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
+                e.Cancel();
+                tabbarShell.CurrentItem = tabHome;
+                return;
+            }
         }
-
         // اگر مقصد، روتر مربوط به منوی کشویی بود
         if (e.Target.Location.OriginalString.Contains("FlyoutHomeRoute"))
         {
@@ -148,6 +143,11 @@ public partial class AppShell : Shell
 
     public void SwitchtoTab(string tabname)
     {
+        if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
+        {
+            return;
+        }
+
         switch (tabname)
         {
             case "tabHome":
@@ -186,6 +186,7 @@ public partial class AppShell : Shell
             return;
         }
 
+        UpdateBasket();
         /*
         MainThread.BeginInvokeOnMainThread(() =>
         {
@@ -194,17 +195,21 @@ public partial class AppShell : Shell
 
         });
         */
+    }
+
+    public async void UpdateBasket()
+    {
+        CustomerServiceController myCustomerServiceController=new CustomerServiceController();
 
 
-        /*
-        List<CustomerServiceItemViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerServiceItem(customerid: GlobalClass.m_CustomerId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Ticketing);
-        int partCount = myOrdersItems2
-                .Select(x => x.PartId)
+        List<CustomerServiceViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerService(servicestatusserie: ((byte)GlobalClass.enumServiceStatus.servicestatus_Sending).ToString());
+        int orderscount = myOrdersItems2
+                .Select(x => x.ServiceId)
                 .Distinct()
                 .Count();
 
-        toolbaritemBasket.Text = $"🛒 {partCount}";
-        **/
+        toolbaritemBasket.Text = $"🛒 {orderscount}";
+        
     }
 
 

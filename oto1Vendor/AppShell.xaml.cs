@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.Mvvm.Messaging.Messages;
+using oto1.Models;
 using oto1.Services;
 
 namespace oto1;
@@ -142,6 +143,8 @@ public partial class AppShell : Shell
         toolbaritemUser.IconImageSource = "user1.png";
 
         toolbaritemBasket.Text = $"🛒";
+
+        tabbarShell.CurrentItem = tabHome;
     }
 
     public void SwitchtoTab(string tabname)
@@ -175,6 +178,30 @@ public partial class AppShell : Shell
             // aa.CurrentPage = aa.Children[1];
         });
 
+        UpdateBasket();
+    }
+
+    public async void UpdateBasket()
+    {
+        CustomerServiceController myCustomerServiceController = new CustomerServiceController();
+
+        if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
+        {
+            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
+            tabbarShell.CurrentItem = tabHome;
+            return;
+        }
+
+        string strServiceStatus = ((byte)GlobalClass.enumServiceStatus.servicestatus_Payment).ToString()
+         + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Pending).ToString();
+
+        List<CustomerServiceViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerService(vendorid: GlobalClass.m_VendorId, servicestatusserie: strServiceStatus);
+        int orderscount = myOrdersItems2
+                .Select(x => x.ServiceId)
+                .Distinct()
+                .Count();
+
+        toolbaritemBasket.Text = $"🛒 {orderscount}";
 
     }
 }

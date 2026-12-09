@@ -115,13 +115,9 @@ public partial class Basket : ContentPage
 
         //CustomerServiceController myCustomerServiceController = new CustomerServiceController();
 
-        List<CustomerServiceItemViewModel> myOrdersItemsNew = await myCustomerServiceController.GetCustomerServiceItem(vendorid: GlobalClass.m_VendorId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Payment);
-        int partCount = myOrdersItemsNew
-                .Select(x => x.PartId)
-                .Distinct()
-                .Count();
+        await Task.Delay(1000);
 
-        WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage($"basket:{partCount.ToString()}"));
+        ((AppShell)App.Current.MainPage).UpdateBasket();
 
 
         activityIndicator.IsRunning = false;

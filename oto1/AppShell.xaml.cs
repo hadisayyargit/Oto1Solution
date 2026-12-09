@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
 using CommunityToolkit.Mvvm.Messaging.Messages;
+using oto1.Models;
 using oto1.Services;
 
 namespace oto1;
@@ -180,6 +181,7 @@ public partial class AppShell : Shell
         toolbaritemUser.IconImageSource = "user1.png";
 
         toolbaritemBasket.Text = $"🛒";
+        tabbarShell.CurrentItem = tabHome;
     }
 
     public void SwitchtoTab(string tabname)
@@ -216,6 +218,23 @@ public partial class AppShell : Shell
     private void toolbaritemSmartChat_Clicked(object sender, EventArgs e)
     {
         Navigation.PushAsync(new SmartChat());
+    }
+
+    public async void UpdateBasket()
+    {
+        CustomerServiceController myCustomerServiceController = new CustomerServiceController();
+
+        string strServiceStatus = ((byte)GlobalClass.enumServiceStatus.servicestatus_Ticketing).ToString();
+           // + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_NoSelect).ToString();
+
+        List<CustomerServiceViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerService(customerid:GlobalClass.m_CustomerId, servicestatusserie: strServiceStatus);
+        int orderscount = myOrdersItems2
+                .Select(x => x.ServiceId)
+                .Distinct()
+                .Count();
+
+        toolbaritemBasket.Text = $"🛒 {orderscount}";
+
     }
 
     protected override void OnDisappearing()

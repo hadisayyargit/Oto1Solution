@@ -36,10 +36,10 @@
     
     <TabBar x:Name="tabbarShell" >
 
-        <ShellContent  Title="خانه"  ContentTemplate="{DataTemplate local:HomePage}"  Icon="home1.png" Route="HomePage" x:Name="tabHome" />
-        <ShellContent  Title="تولید محتوا"  Icon="management.png"  ContentTemplate="{DataTemplate local:Cms}"  x:Name="tabCms"  />
-        <ShellContent  Title="مدیریت"       Icon="user2.png"       ContentTemplate="{DataTemplate local:MyProfile}"  x:Name="tabProfile"  />
-        <ShellContent  Title="گزارشات"      Icon="report64.png"    ContentTemplate="{DataTemplate local:Reports}" x:Name="tabReport"  />
+        <ShellContent  Title="خانه"         x:Name="tabHome"    Icon="home1.png"       ContentTemplate="{DataTemplate local:HomePage}"  Route="HomePage" />
+        <ShellContent  Title="تولید محتوا"  x:Name="tabCms"     Icon="management.png"  ContentTemplate="{DataTemplate local:Cms}"   Route="cms"  />
+        <ShellContent  Title="مدیریت"       x:Name="tabProfile" Icon="user2.png"       ContentTemplate="{DataTemplate local:MyProfile}"   Route="profile"/>
+        <ShellContent  Title="گزارشات"      x:Name="tabReport"  Icon="report64.png"    ContentTemplate="{DataTemplate local:Reports}"   Route="reports" />
 
     </TabBar>
 

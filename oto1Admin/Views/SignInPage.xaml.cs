@@ -57,6 +57,10 @@ public partial class SignInPage : ContentPage
 
                 WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage("updateUserToolbarItem"));
 
+                await Task.Delay(1000);
+
+                ((AppShell)App.Current.MainPage).UpdateBasket();
+
                 myactivityIndicator.IsRunning = false; 
                 myactivityIndicator.IsVisible = false;
                 await Navigation.PopAsync();

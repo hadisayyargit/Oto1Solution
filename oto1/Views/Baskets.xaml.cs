@@ -74,7 +74,7 @@ public partial class Baskets : ContentPage
 
         collectionviewBasket.ItemsSource = myGroupServices;
 
-
+        /*
         List<CustomerServiceItemViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerServiceItem(customerid: GlobalClass.m_CustomerId, servicestatus: (byte)GlobalClass.enumServiceStatus.servicestatus_Ticketing);
         int partCount = myOrdersItems2
                 .Select(x => x.PartId)
@@ -82,6 +82,10 @@ public partial class Baskets : ContentPage
                 .Count();
 
         WeakReferenceMessenger.Default.Send(new AppShell.UserToolbarMessage($"basket:{partCount.ToString()}"));
+        */
+        await Task.Delay(1000);
+
+        ((AppShell)App.Current.MainPage).UpdateBasket();
 
 
         activityIndicator.IsRunning = false;
