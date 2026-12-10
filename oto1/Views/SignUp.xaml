@@ -2,18 +2,76 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.SignUp"
-             Title="ثبت نام" >
-    
-    
-    <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" ColumnDefinitions=".60*,.40*" Padding="10" >
-        <Image Source="user5.png" x:Name="imgUser" Grid.RowSpan="5" Grid.Row="0" Grid.Column="1"/>
-        <Entry x:Name="txtFName"    Placeholder="نام"  Grid.Row="0" Grid.Column="0" FlowDirection="RightToLeft" />
-        <Entry x:Name="txtLName"    Placeholder="نام خانوادگی"  Grid.Row="1" Grid.Column="0" FlowDirection="RightToLeft"/>
-        <Entry x:Name="txtUsername" Placeholder="شناسه کاربر(شماره تلفن همراه یا رایانامه یا کد ملی)"   Grid.Row="2" Grid.Column="0" FlowDirection="LeftToRight"/>
-        <Entry x:Name="txtPassword" Placeholder="گذرواژه" IsPassword="True"  Grid.Row="3" Grid.Column="0" FlowDirection="LeftToRight"/>
-        <Button Text="ثبت نام" x:Name="btnSignUp" Clicked="btnSignUp_Clicked" Grid.Row="4" Grid.Column="0"/>
-        <Button Text="انتخاب عکس..." Grid.Row="5" Grid.Column="1"  HorizontalOptions="End" BackgroundColor="DarkSlateGray" Clicked="btnSelectImage_Clicked"/>
-        <ActivityIndicator x:Name="activityIndicator"  IsVisible="True"  IsRunning="False"     Color="Maroon"  Grid.Row="6"/>
-    </Grid>
-    
+             Title="ثبت‌نام"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+              ColumnDefinitions="*,Auto" 
+              Padding="20" 
+              RowSpacing="10" 
+              ColumnSpacing="10">
+
+            <!-- تصویر کاربر -->
+            <Image Source="user5.png" 
+                   x:Name="imgUser" 
+                   Grid.Row="0" Grid.RowSpan="5" Grid.Column="1" 
+                   HeightRequest="120" WidthRequest="120"
+                   VerticalOptions="Start" HorizontalOptions="End" />
+
+            <!-- فیلدها -->
+            <Entry x:Name="txtFName" 
+                   Placeholder="نام" 
+                   Grid.Row="0" Grid.Column="0" 
+                   HeightRequest="45" 
+                   BackgroundColor="#F0F0F0" />
+
+            <Entry x:Name="txtLName" 
+                   Placeholder="نام خانوادگی" 
+                   Grid.Row="1" Grid.Column="0" 
+                   HeightRequest="45" 
+                   BackgroundColor="#F0F0F0" />
+
+            <Entry x:Name="txtUsername" 
+                   Placeholder="شناسه کاربر" 
+                   Grid.Row="2" Grid.Column="0" 
+                   FlowDirection="LeftToRight"
+                   HeightRequest="45" 
+                   BackgroundColor="#F0F0F0" />
+
+            <Entry x:Name="txtPassword" 
+                   Placeholder="گذرواژه" 
+                   IsPassword="True" 
+                   Grid.Row="3" Grid.Column="0" 
+                   FlowDirection="LeftToRight"
+                   HeightRequest="45" 
+                   BackgroundColor="#F0F0F0" />
+
+            <!-- دکمه ثبت نام -->
+            <Button x:Name="btnSignUp" 
+                    Text="ثبت نام" 
+                    Clicked="btnSignUp_Clicked" 
+                    Grid.Row="4" Grid.Column="0" 
+                    Grid.ColumnSpan="2"
+                    BackgroundColor="#1A237E" 
+                    TextColor="White"
+                    HeightRequest="50" />
+
+            <!-- دکمه انتخاب عکس -->
+            <Button x:Name="btnSelectImage" 
+                    Text="انتخاب عکس..." 
+                    Clicked="btnSelectImage_Clicked" 
+                    Grid.Row="5" Grid.Column="1" 
+                    BackgroundColor="DarkSlateGray" 
+                    TextColor="White"
+                    HeightRequest="40" />
+
+            <!-- لودینگ -->
+            <ActivityIndicator x:Name="activityIndicator" 
+                               Grid.Row="6" Grid.ColumnSpan="2"
+                               IsVisible="True" 
+                               IsRunning="False" 
+                               Color="Maroon" />
+        </Grid>
+    </ScrollView>
 </ContentPage>

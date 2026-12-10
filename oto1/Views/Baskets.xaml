@@ -1,80 +1,103 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="oto1.Baskets" Title="سبد خرید" FlowDirection="RightToLeft"
-            >
+             x:Class="oto1.Baskets" 
+             Title="سبد خرید" 
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F7FA">
 
+    <Grid RowDefinitions="Auto, *">
 
-    <ScrollView>
+        <!-- هدر بالای صفحه (جایگزین Label ساده X) -->
+        <Border Grid.Row="0" BackgroundColor="#1A237E" Padding="15,12" StrokeThickness="0">
+            <Grid ColumnDefinitions="Auto, *, Auto" VerticalOptions="Center">
+                <Label Text="🛒 سبد خرید شما" Grid.Column="0" TextColor="White" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
 
-        <VerticalStackLayout >
-            <ActivityIndicator x:Name="activityIndicator" IsVisible="False" IsRunning="False" Color="BlueViolet"/>
-            <Label  Text="سبد خرید" VerticalOptions="Center" HorizontalOptions="Start" />
-            <Label Text="X"   BackgroundColor="Blue"   TextColor="White"     HorizontalTextAlignment="Center"   VerticalTextAlignment="Center"   HeightRequest="60"   >
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer x:Name="TapNavigateBack"  Tapped="TapNavigateBack_Tapped" />
-                </Label.GestureRecognizers>
-            </Label>
-            
-            <CollectionView x:Name="collectionviewBasket"  SelectionMode="Single" ItemsSource="{Binding myGroupServices}" IsGrouped="true">
-                <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="0" HorizontalItemSpacing="0" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid RowDefinitions="auto,auto,auto,auto" ColumnDefinitions=".3*,.7*" Margin="10" Padding="10"  RowSpacing="5" ColumnSpacing="10">
-                            <Image Source="{Binding ThumbnailPhotoFile}" Grid.Row="0" Grid.Column="0"  Grid.RowSpan="3" BackgroundColor="Transparent" VerticalOptions="Start" ></Image>
-                            <Label Text="{Binding PartName}"             Grid.Row="0" Grid.Column="1" FontSize="Medium" TextColor="Blue"></Label>
-                            
-                            <Label   Grid.Row="1" Grid.Column="1" FontSize="Micro" >
+                <!-- دکمه بستن / بازگشت -->
+                <Frame Grid.Column="2" BackgroundColor="#303F9F" CornerRadius="16" Padding="8,4" HasShadow="False" VerticalOptions="Center">
+                    <Label Text="✕ بستن" TextColor="White" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer x:Name="TapNavigateBack" Tapped="TapNavigateBack_Tapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Frame>
+            </Grid>
+        </Border>
 
-                                <Label.FormattedText>
-                                    <FormattedString>
+        <!-- محتوای اصلی -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10" Padding="15">
 
-                                        <Span Text="ردیف سفارش: "   />
-                                        <Span Text="{Binding ServiceItemId}"  />
-                                    </FormattedString>
-                                </Label.FormattedText>
-                            </Label>
+                <ActivityIndicator x:Name="activityIndicator" IsVisible="False" IsRunning="False" Color="#1A237E" HorizontalOptions="Center" />
 
+                <!-- لیست سبد خرید -->
+                <CollectionView x:Name="collectionviewBasket" SelectionMode="Single" ItemsSource="{Binding myGroupServices}" IsGrouped="True">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="10" HorizontalItemSpacing="0" />
+                    </CollectionView.ItemsLayout>
 
-                            <Label Text="{Binding NetAmount}"  Grid.Row="2" Grid.Column="1" FontSize="Medium"  TextColor="DarkBlue"  FontAttributes="Bold" FlowDirection="RightToLeft" FontFamily="BYekan"></Label>
+                    <!-- قالب آیتم محصول -->
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="12" StrokeShape="RoundRectangle 14" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                                <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="80, *" RowSpacing="6" ColumnSpacing="12">
+                                    <Image Source="{Binding ThumbnailPhotoFile}" Grid.Row="0" Grid.Column="0" Grid.RowSpan="3" HeightRequest="70" Aspect="AspectFit" VerticalOptions="Center" />
 
+                                    <Label Text="{Binding PartName}" Grid.Row="0" Grid.Column="1" FontSize="14" FontAttributes="Bold" TextColor="#1A237E" MaxLines="2" LineBreakMode="TailTruncation" />
 
-                            <StackLayout Orientation="Horizontal" Grid.Row="3" Grid.Column="0" >
-                                <Button Text="+" HeightRequest="40" x:Name="btnAdd" Command="{Binding IncreaseCommand}" BackgroundColor="Crimson" ></Button>
-                                <Label  Text="{Binding Quantity}" x:Name="lblQuantity" VerticalOptions="Center" FontSize="Large" FontFamily="BYekan" Margin="4"></Label>
-                                <Button Text="-" HeightRequest="40" x:Name="btnSubtract" Command="{Binding DecreaseCommand}" BackgroundColor="Crimson"></Button>
-                               
-                            </StackLayout>
-                
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-                <CollectionView.GroupHeaderTemplate>
-                    <DataTemplate>
-                        <Grid RowDefinitions="auto,auto" ColumnDefinitions=".5*,.5*"  ColumnSpacing="10" RowSpacing="10" Margin="10" Padding="10" >
-                            <Label Text="{Binding VendorName}"  Grid.Row="0" Grid.Column="0" FontAttributes="Bold" TextColor="Red"></Label>
-                            <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" FontAttributes="Bold" FontFamily="BYekan"/>
-                            <Label Text="{Binding ServiceTypeName}"   Grid.Row="1" Grid.Column="0" ></Label>
-                            <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}"    Grid.Row="1" Grid.Column="1" FontFamily="BYekan"></Label>
-                            
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.GroupHeaderTemplate>
-                <CollectionView.GroupFooterTemplate>
-                    <DataTemplate>
-                        <Grid RowDefinitions="auto,auto,auto" ColumnDefinitions=".5*,.5*" ColumnSpacing="10" RowSpacing="10">
-                            <Button Text="حذف سبد"           Grid.Row="1" Grid.Column="0" x:Name="btnDelete"  WidthRequest="150" Clicked="btnDelete_Clicked"></Button>
-                            <Button Text="نهایی کردن سفارش"  Grid.Row="1" Grid.Column="1"  x:Name="btnNext"  Clicked="btnNext_Clicked"  WidthRequest="150"></Button>
-                            <BoxView Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" HeightRequest="1" Color="Silver"/>
-                        </Grid>
-                    </DataTemplate>
-                
-     
-                </CollectionView.GroupFooterTemplate>
-            </CollectionView>
-          
-        </VerticalStackLayout>
-    </ScrollView>
+                                    <Label Grid.Row="1" Grid.Column="1" FontSize="11" TextColor="Gray">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="ردیف سفارش: " />
+                                                <Span Text="{Binding ServiceItemId}" FontAttributes="Bold" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <Label Text="{Binding NetAmount}" Grid.Row="2" Grid.Column="1" FontSize="14" TextColor="#2E7D32" FontAttributes="Bold" FontFamily="BYekan" />
+
+                                    <!-- کنترل تعداد (+ و -) -->
+                                    <HorizontalStackLayout Grid.Row="3" Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                                        <Button Text="+" HeightRequest="32" WidthRequest="40" x:Name="btnAdd" Command="{Binding IncreaseCommand}" BackgroundColor="#1A237E" TextColor="White" Padding="0" CornerRadius="8" />
+                                        <Label Text="{Binding Quantity}" x:Name="lblQuantity" VerticalOptions="Center" FontSize="15" FontAttributes="Bold" FontFamily="BYekan" />
+                                        <Button Text="-" HeightRequest="32" WidthRequest="40" x:Name="btnSubtract" Command="{Binding DecreaseCommand}" BackgroundColor="#E0E0E0" TextColor="#333" Padding="0" CornerRadius="8" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                    <!-- هدر گروه (تامین‌کننده) -->
+                    <CollectionView.GroupHeaderTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="#E8EAF6" Padding="12" StrokeShape="RoundRectangle 10" Stroke="#C5CAE9" StrokeThickness="1" Margin="0,10,0,5">
+                                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*, *" RowSpacing="6" ColumnSpacing="10">
+                                    <Label Text="{Binding VendorName}" Grid.Row="0" Grid.Column="0" FontAttributes="Bold" TextColor="#1A237E" FontSize="13" />
+                                    <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}" Grid.Row="0" Grid.Column="1" FontAttributes="Bold" FontFamily="BYekan" FontSize="12" HorizontalTextAlignment="End" TextColor="#555" />
+                                    <Label Text="{Binding ServiceTypeName}" Grid.Row="1" Grid.Column="0" FontSize="11" TextColor="#666" />
+                                    <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}" Grid.Row="1" Grid.Column="1" FontFamily="BYekan" FontSize="11" HorizontalTextAlignment="End" TextColor="#666" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.GroupHeaderTemplate>
+
+                    <!-- فوتر گروه (دکمه‌های حذف و نهایی کردن) -->
+                    <CollectionView.GroupFooterTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="8" Margin="0,5,0,15">
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                                    <Button Text="حذف سبد" Grid.Column="0" x:Name="btnDelete" Clicked="btnDelete_Clicked" BackgroundColor="#FFEBEE" TextColor="#D32F2F" CornerRadius="12" HeightRequest="40" FontSize="13" />
+                                    <Button Text="نهایی کردن سفارش" Grid.Column="1" x:Name="btnNext" Clicked="btnNext_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="12" HeightRequest="40" FontSize="13" FontAttributes="Bold" />
+                                </Grid>
+                                <BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,5" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.GroupFooterTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
 </ContentPage>

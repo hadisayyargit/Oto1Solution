@@ -2,163 +2,120 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.HomePage"
-             Title="صفحه نخست" FlowDirection="RightToLeft">
+             Title="صفحه نخست" 
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F6FA">
+    <!-- پس‌زمینه خاکستری بسیار روشن برای جلوه بهتر کارت‌ها -->
 
     <ScrollView>
-    <VerticalStackLayout
-            Spacing="5"
-            Padding="5,5"
-            VerticalOptions="Start">
+        <VerticalStackLayout Spacing="0" VerticalOptions="Start">
 
-        <Image Source="logo28.png" 
-                                       Aspect="AspectFill"
-                                       HeightRequest="100"
-                                       WidthRequest="150"
-                                       HorizontalOptions="Center" />
+            <!-- ۱. هدر جذاب (Header Section) -->
+            <Grid HeightRequest="200" BackgroundColor="#1A237E">
+                <!-- رنگ Navy تیره -->
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1A237E" Offset="0.1" />
+                        <GradientStop Color="#283593" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Grid.Background>
 
-        <Label  Text="OTO1"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="32"
-                HorizontalOptions="Center" />
-        
-        
-        <Grid RowDefinitions="auto" ColumnDefinitions=".3*,*,.3*" >
-            <ImageButton  Grid.Column="0"
-                 Source="fourservices1.png"
-                 Clicked="btnSpecialServices_Clicked"
-                         x:Name="btnSpecialServices"
-                         CommandParameter="goldservices"
-                 Aspect="AspectFit"
-                 HeightRequest="90"
-                 BackgroundColor="Transparent"
-                 SemanticProperties.Description="خدمات ویژه" />
-            <VerticalStackLayout Grid.Column="1" >
-            <Label
-                Text="بازارگاه خدمات یکپارچه خودرویی"      
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to OTO1 App"
-                FontSize="18"
-                HorizontalOptions="Center" />
-            <Label
-      
-                Text="version:۱.۱۶"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="16"
-                HorizontalOptions="Center" />
-                
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="5">
+                    <Image Source="logo28.png" HeightRequest="70" WidthRequest="100" Aspect="AspectFit" />
+                    <Label Text="OTO1" FontSize="28" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" />
+                    <Label Text="بازارگاه خدمات یکپارچه خودرویی" FontSize="14" TextColor="#C5CAE9" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- دکمه خدمات ویژه در هدر -->
+                <ImageButton Source="fourservices1.png" 
+                             Clicked="btnSpecialServices_Clicked"
+                             CommandParameter="goldservices"
+                             VerticalOptions="End" 
+                             HorizontalOptions="End"
+                             Margin="20"
+                             HeightRequest="50"
+                             WidthRequest="50"
+                             BackgroundColor="#3949AB"
+                             CornerRadius="25" />
+            </Grid>
+
+            <!-- ۲. بخش بنرها (Carousel Section) -->
+            <VerticalStackLayout Spacing="10" Padding="15,0">
+                <Label Text="پیشنهادهای ویژه" FontSize="18" FontAttributes="Bold" TextColor="#333" Margin="10,15,0,0" />
+
+                <CarouselView ItemsSource="{Binding SlideList}" 
+                              x:Name="mainCarouselView"
+                              HeightRequest="250">
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame HasShadow="True" 
+                                   BorderColor="Transparent"
+                                   CornerRadius="15"
+                                   Margin="10,5"
+                                   Padding="0"
+                                   HeightRequest="170"
+                                   IsClippedToBounds="True">
+                                <Grid>
+                                    <Image Source="{Binding ThumbnailPhotoFile}" Aspect="AspectFill" />
+                                    <BoxView Color="#40000000" VerticalOptions="End" HeightRequest="50" />
+                                    <Label Text="{Binding PName}" 
+                                           TextColor="White" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold"
+                                           VerticalOptions="End" 
+                                           HorizontalOptions="Center" 
+                                           Margin="0,0,0,10"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
             </VerticalStackLayout>
-        </Grid>
 
-        <CarouselView ItemsSource="{Binding SlideList}" x:Name="mainCarouselView" >
-            <CarouselView.ItemTemplate>
-                <DataTemplate>
-                    <StackLayout>
-                        <Frame HasShadow="True" 
-                          BorderColor="Transparent"
-                          CornerRadius="5"
-                        
-                          Padding="5"
-                          HeightRequest="200"
-                              
-                          HorizontalOptions="Center"
-                          VerticalOptions="CenterAndExpand">
-                            <StackLayout>
+            <!-- ۳. بخش دسترسی سریع (Quick Actions Grid) -->
+            <VerticalStackLayout Spacing="10" Padding="15">
+                <Label Text="دسترسی سریع" FontSize="18" FontAttributes="Bold" TextColor="#333" Margin="5,10,0,5" />
 
-                                <Label Text="{Binding PName}" 
-                                  FontAttributes="Bold"
-                                  FontSize="16"
-                                  HorizontalOptions="Center"
-                                  VerticalOptions="Center" />
-                                <ImageButton Source="{Binding ThumbnailPhotoFile}" 
-                                             Clicked="ImageButton_Clicked"
-                                  Aspect="AspectFit"
-                                  HeightRequest="150"
-                                  WidthRequest="200"
-                                  
-                                  HorizontalOptions="Center" />
+                <Grid ColumnDefinitions="*, *, *, *" ColumnSpacing="10" RowDefinitions="Auto, Auto">
 
-                            </StackLayout>
+                    <!-- آیتم ۱: فروشگاه -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5">
+                        <Frame CornerRadius="15" Padding="0" HeightRequest="70" WidthRequest="75" HorizontalOptions="Center" HasShadow="True" BorderColor="Transparent">
+                            <ImageButton Source="basket1.png" Clicked="btnAutoPartsSales_Clicked" Aspect="AspectFit" BackgroundColor="Transparent" />
                         </Frame>
-                    </StackLayout>
-                </DataTemplate>
-            </CarouselView.ItemTemplate>
-        </CarouselView>
+                        <Label Text="فروشگاه" FontSize="12" HorizontalOptions="Center" TextColor="#555" />
+                    </VerticalStackLayout>
 
-        <Grid ColumnDefinitions="*,200,*" RowDefinitions="*,*" ColumnSpacing="5" RowSpacing="5" >
+                    <!-- آیتم ۲: خدمات در محل -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="5">
+                        <Frame CornerRadius="15" Padding="0" HeightRequest="70" WidthRequest="75" HorizontalOptions="Center" HasShadow="True" BorderColor="Transparent">
+                            <ImageButton Source="mechanic1.png" Clicked="btnLocationServices_Clicked" Aspect="AspectFit" BackgroundColor="Transparent" />
+                        </Frame>
+                        <Label Text="در محل" FontSize="12" HorizontalOptions="Center" TextColor="#555" />
+                    </VerticalStackLayout>
 
-            <VerticalStackLayout  Grid.Row="0" Grid.Column="0" HorizontalOptions="Center"  >
-                <ImageButton
-                 Source="basket1.png"
-                 Clicked="btnAutoPartsSales_Clicked"
-                 Aspect="AspectFit"
-                 HeightRequest="90"
-                 BackgroundColor="Transparent"
-                 SemanticProperties.Description="فروشگاه" />
-                <Label       
-            Text="فروشگاه"
-            FontSize="10"
-            HorizontalOptions="Center" />
+                    <!-- آیتم ۳: خدمات در سایت -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="2" Spacing="5">
+                        <Frame CornerRadius="15" Padding="0" HeightRequest="70" WidthRequest="75" HorizontalOptions="Center" HasShadow="True" BorderColor="Transparent">
+                            <ImageButton Source="fourservices3.png" Clicked="btnSiteServices_Clicked" Aspect="AspectFit" BackgroundColor="Transparent" />
+                        </Frame>
+                        <Label Text="در سایت" FontSize="12" HorizontalOptions="Center" TextColor="#555" />
+                    </VerticalStackLayout>
+
+                    <!-- آیتم ۴: حمل خودرو -->
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="3" Spacing="5">
+                        <Frame CornerRadius="15" Padding="0" HeightRequest="70" WidthRequest="75" HorizontalOptions="Center" HasShadow="True" BorderColor="Transparent">
+                            <ImageButton Source="tow1.png" Clicked="btnTowing_Clicked" Aspect="AspectFit" BackgroundColor="Transparent" />
+                        </Frame>
+                        <Label Text="حمل خودرو" FontSize="12" HorizontalOptions="Center" TextColor="#555" />
+                    </VerticalStackLayout>
+
+                </Grid>
             </VerticalStackLayout>
 
-            <VerticalStackLayout  Grid.Row="0" Grid.Column="2" >
-                <!--<ImageButton Grid.Row="0" Grid.Column="1"
-                 Source="car_xxl.png"
-                 Clicked="btnMyRequests_Clicked"
-                         CommandParameter="locationservices"
-                 Aspect="AspectFit"
-                 HeightRequest="90"
-                 BackgroundColor="Transparent"
-                 
-                 SemanticProperties.Description="خدمات در محل مشتری" />-->
-                <ImageButton
-                 Source="mechanic1.png"
-                         x:Name="btnLocationServices"
-                 Clicked="btnLocationServices_Clicked"
-              
-                 Aspect="AspectFit"
-                 HeightRequest="90"
+            <!-- فضای خالی در پایین برای اسکرول راحت‌تر -->
+            <BoxView HeightRequest="20" Color="Transparent" />
 
-                 BackgroundColor="Transparent"
-                 
-                 SemanticProperties.Description="خدمات در محل مشتری" />
-                <Label       
-            Text="خدمات در محل"
-            FontSize="10"
-            HorizontalOptions="Center" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout  Grid.Row="1" Grid.Column="0">
-                <ImageButton
-                 Source="fourservices3.png"
-                         x:Name="btnSiteServices"
-                 Clicked="btnSiteServices_Clicked"
-                 Aspect="AspectFit"
-                 HeightRequest="90"
-                 BackgroundColor="Transparent"
-                 SemanticProperties.Description="خدمات در سایت" />
-                <Label   
-                Text="خدمات در سایت"
-            FontSize="10"
-            HorizontalOptions="Center" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout  Grid.Row="1" Grid.Column="2">
-                <ImageButton x:Name="btnTowing"
-                 Source="tow1.png"
-                 Clicked="btnTowing_Clicked"                         
-                 Aspect="AspectFit"
-                 HeightRequest="90"
-                 BackgroundColor="Transparent"
-                 SemanticProperties.Description="حمل خودرو" />
-                <Label       
-            Text="حمل خودر"
-            FontSize="10"
-            HorizontalOptions="Center" />
-            </VerticalStackLayout>
-        </Grid>
-
-
-    </VerticalStackLayout>
-
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

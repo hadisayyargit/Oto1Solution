@@ -2,37 +2,86 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.AllCars"
-             Title="همه ماشینها">
+             Title="همه ماشین‌ها"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F7FA">
 
-    <ScrollView>
-    <StackLayout Spacing="10">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="12">
+
+        <!-- وضعیت بارگذاری -->
         <ActivityIndicator x:Name="activityIndicator"
-                   IsVisible="True"
-                   IsRunning="False"
-                   Color="Orange"
-                  
- 
-                           />
+                           Grid.Row="0"
+                           IsVisible="True"
+                           IsRunning="False"
+                           Color="#1A237E"
+                           HorizontalOptions="Center"
+                           HeightRequest="30" />
 
-        <Button x:Name="btnAllcars" Text="All Cars" Clicked="btnAllcars_Clicked"></Button>
-        
+        <!-- دکمه نمایش همه خودروها -->
+        <Button x:Name="btnAllcars"
+                Grid.Row="1"
+                Text="همه خودروها"
+                Clicked="btnAllcars_Clicked"
+                BackgroundColor="#1A237E"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="46"
+                HorizontalOptions="Fill" />
 
-        <CollectionView x:Name="collectionviewCars" SelectionChanged="collectionviewCars_SelectionChanged">
+        <!-- فهرست خودروها -->
+        <CollectionView x:Name="collectionviewCars"
+                        Grid.Row="2"
+                        SelectionChanged="collectionviewCars_SelectionChanged"
+                        SelectionMode="Single"
+                        BackgroundColor="Transparent">
 
             <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="3" VerticalItemSpacing="0" HorizontalItemSpacing="0"/>
+                <GridItemsLayout Orientation="Vertical"
+                                 Span="3"
+                                 VerticalItemSpacing="10"
+                                 HorizontalItemSpacing="10" />
             </CollectionView.ItemsLayout>
+
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <StackLayout Margin="20" Padding="20" BackgroundColor="LightGray">
-                        <Image Source="{Binding ThumbnailPhotoFile}" HeightRequest="60" WidthRequest="60" HorizontalOptions="Center"></Image>
-                            <Label Text="{Binding PName}" FontSize="Medium"></Label>
-                    </StackLayout>
+                    <Border Stroke="#E3E7EF"
+                            StrokeThickness="1"
+                            BackgroundColor="White"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="8"
+                            Margin="2">
+
+                        <VerticalStackLayout Spacing="8"
+                                             HorizontalOptions="Fill"
+                                             VerticalOptions="Center">
+
+                            <Border Stroke="Transparent"
+                                    StrokeShape="RoundRectangle 10"
+                                    BackgroundColor="#F5F7FA"
+                                    HeightRequest="68"
+                                    Padding="4">
+                                <Image Source="{Binding ThumbnailPhotoFile}"
+                                       HeightRequest="60"
+                                       WidthRequest="60"
+                                       Aspect="AspectFit"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+
+                            <Label Text="{Binding PName}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#263238"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="2" />
+                        </VerticalStackLayout>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-    </StackLayout>
-
-    </ScrollView>
+    </Grid>
 </ContentPage>

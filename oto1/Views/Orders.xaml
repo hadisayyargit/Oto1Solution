@@ -3,135 +3,93 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:persian="clr-namespace:MauiPersianToolkit.Controls;assembly=MauiPersianToolkit"
              x:Class="oto1.Orders"
-             Title="سفارشها">
+             Title="سفارش‌ها"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F7FA">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem IconImageSource="recurring2_48.png"  Order="Primary"   Priority="5" Clicked="toolbaritemRefresh_Clicked" />
-
-        <ToolbarItem Text="همه ماشینها"                   Order="Secondary" Priority="6" Clicked="mnuAllCars_Clicked" ></ToolbarItem>
+        <ToolbarItem IconImageSource="recurring2_48.png" Order="Primary" Priority="5" Clicked="toolbaritemRefresh_Clicked" />
+        <ToolbarItem Text="همه ماشین‌ها" Order="Secondary" Priority="6" Clicked="mnuAllCars_Clicked" />
     </ContentPage.ToolbarItems>
 
     <ScrollView>
-    <VerticalStackLayout>
+        <VerticalStackLayout Spacing="15" Padding="15">
 
+            <!-- کارت فیلتر تاریخ -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 15" BackgroundColor="White">
+                <Grid RowDefinitions="Auto, Auto" RowSpacing="10" ColumnDefinitions="*, *" ColumnSpacing="10">
+                    <persian:DatePicker Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" PlaceHolder="تاریخ شروع" SelectedPersianDate="{Binding PersianBeginDate}" 
+                                        CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd" 
+                                        OnChangeDateCommand="{Binding OnChangeDateCommand}" x:Name="dtPickerBegin" />
 
-        <persian:DatePicker PlaceHolder="تاریخ شروع" SelectedPersianDate="{Binding PersianBeginDate}" 
-              CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd" 
-              OnChangeDateCommand="{Binding OnChangeDateCommand}"
-                x:Name="dtPickerBegin"          />
-        <persian:DatePicker PlaceHolder="تاریخ پایان" SelectedPersianDate="{Binding PersianDate}" 
-              CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd" 
-              OnChangeDateCommand="{Binding OnChangeDateCommand}"    x:Name="dtPickerEnd" />
+                    <persian:DatePicker Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" PlaceHolder="تاریخ پایان" SelectedPersianDate="{Binding PersianDate}" 
+                                        CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd" 
+                                        OnChangeDateCommand="{Binding OnChangeDateCommand}" x:Name="dtPickerEnd" />
+                </Grid>
+            </Border>
 
+            <!-- لودینگ -->
+            <ActivityIndicator x:Name="activityIndicator" IsVisible="True" IsRunning="False" HeightRequest="30" Color="#1A237E" HorizontalOptions="Center" />
 
-
-        <ActivityIndicator x:Name="activityIndicator"  IsVisible="True"       IsRunning="False"     HeightRequest="20"     Color="Maroon" />
-
-        
-            
-            <CollectionView x:Name="collectionviewOrders"  SelectionMode="Single" ItemsSource="{Binding myGroupServices}" IsGrouped="true" BackgroundColor="Transparent">
+            <!-- لیست سفارش‌ها -->
+            <CollectionView x:Name="collectionviewOrders" SelectionMode="Single" ItemsSource="{Binding myGroupServices}" IsGrouped="true" BackgroundColor="Transparent">
                 <CollectionView.ItemsLayout>
                     <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="0" HorizontalItemSpacing="0" />
                 </CollectionView.ItemsLayout>
+
+                <!-- قالب آیتم (اقلام داخل سفارش) -->
                 <CollectionView.ItemTemplate>
-                    <DataTemplate >
-
+                    <DataTemplate>
                         <SwipeView>
-
-                            <FlexLayout>
-                                    <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="50" HeightRequest="50" ></Image>
-                                </FlexLayout>
-                            </SwipeView>
-                 
-
+                            <Border Stroke="Transparent" BackgroundColor="Transparent" Padding="4">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="40" HeightRequest="40" Aspect="AspectFit" />
+                                </HorizontalStackLayout>
+                            </Border>
+                        </SwipeView>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
+
+                <!-- هدر گروه (اطلاعات کلی سفارش و تامین‌کننده) -->
                 <CollectionView.GroupHeaderTemplate>
                     <DataTemplate>
+                        <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15" StrokeShape="RoundRectangle 14" BackgroundColor="White" Margin="0,8,0,0">
+                            <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*, Auto" RowSpacing="6">
 
-                        <Grid RowDefinitions="auto,auto,auto,auto" ColumnDefinitions=".6*,.4*" Margin="10" Padding="10" BackgroundColor="Transparent">
-                            <Label Text="{Binding VendorName}"            Grid.Row="0" Grid.Column="0"   FontSize="Micro"></Label>
-                            <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" FontAttributes="Bold" FontFamily="BYekan"/>
-                          
-                            <Label Text="{Binding ServiceTypeName}"   Grid.Row="1" Grid.Column="0" ></Label>
-                            <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}"    Grid.Row="1" Grid.Column="1" FontFamily="BYekan"></Label>
+                                <Label Text="{Binding VendorName}" Grid.Row="0" Grid.Column="0" FontSize="13" TextColor="Gray" />
+                                <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}" Grid.Row="0" Grid.Column="1" FontAttributes="Bold" FontFamily="BYekan" FontSize="13" TextColor="#1A237E" />
 
-                            <Label Text="{Binding ServiceStatusName}"     Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Red"></Label>
-                            <Label Text="{Binding ServicesDesc}"     Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Small" TextColor="Blue"></Label>
+                                <Label Text="{Binding ServiceTypeName}" Grid.Row="1" Grid.Column="0" FontAttributes="Bold" FontSize="14" TextColor="#1A237E" />
+                                <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}" Grid.Row="1" Grid.Column="1" FontFamily="BYekan" FontSize="12" TextColor="#555" />
 
-                        </Grid>
+                                <BoxView Grid.Row="2" Grid.ColumnSpan="2" HeightRequest="1" Color="#F0F0F0" Margin="0,4" />
+
+                                <HorizontalStackLayout Grid.Row="3" Grid.Column="0" Spacing="5">
+                                    <Label Text="📌 وضعیت:" FontSize="12" TextColor="Gray" />
+                                    <Label Text="{Binding ServiceStatusName}" FontSize="12" FontAttributes="Bold" TextColor="#D32F2F" />
+                                </HorizontalStackLayout>
+
+                                <Label Text="{Binding ServicesDesc}" Grid.Row="3" Grid.Column="1" FontSize="12" TextColor="#1976D2" MaxLines="1" LineBreakMode="TailTruncation" />
+
+                            </Grid>
+                        </Border>
                     </DataTemplate>
                 </CollectionView.GroupHeaderTemplate>
+
+                <!-- فوتر گروه (مبلغ کل و دکمه جزئیات اقلام) -->
                 <CollectionView.GroupFooterTemplate>
                     <DataTemplate>
-                        <Grid RowDefinitions="auto,auto" ColumnDefinitions=".5*,.5*" ColumnSpacing="10" RowSpacing="10">
-                            <Label Text="{Binding TotalAmount}" Grid.Row="0" Grid.Column="0" Margin="10,10,0,10"  TextColor="Blue" FontAttributes="Bold"  FontSize="Large" FontFamily="BYekan"/>
-                            <Button Text="اقلام..."          Grid.Row="0" Grid.Column="1"   WidthRequest="150" Clicked="btnServiceItems_Clicked"></Button>
-                            <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HeightRequest="1" Color="Silver"/>
-                        </Grid>
+                        <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="12,8" StrokeShape="RoundRectangle 0,0,14,14"  BackgroundColor="#FAFAFA" Margin="0,0,0,12">
+                            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                                <Label Text="{Binding TotalAmount, StringFormat='مبلغ کل: {0}'}" Grid.Column="0" VerticalOptions="Center" TextColor="#2E7D32" FontAttributes="Bold" FontSize="15" FontFamily="BYekan" />
+                                <Button Text="مشاهده اقلام..." Grid.Column="1" WidthRequest="130" HeightRequest="38" CornerRadius="10" BackgroundColor="#1A237E" TextColor="White" FontSize="12" Clicked="btnServiceItems_Clicked" />
+                            </Grid>
+                        </Border>
                     </DataTemplate>
-
-
                 </CollectionView.GroupFooterTemplate>
+
             </CollectionView>
 
-
-
-
-
-
-
-
-
-
-            <!-- TreeView with Multiple Selection -->
-            <!--
-        <persianControls:TreeView x:Name="treeView"
-                                  SelectionMode="Multiple" />
-
-        -->
-            <!-- TabView -->
-            <!--
-        <persianControls:TabView x:Name="tabView">
-            <persianControls:TabViewItem Title="Tab 1">
-                <Label Text="Content for Tab 1" />
-            </persianControls:TabViewItem>
-            <persianControls:TabViewItem Title="Tab 2">
-                <Label Text="Content for Tab 2" />
-            </persianControls:TabViewItem>
-        </persianControls:TabView>
-
-        -->
-            <!-- SlideButton -->
-            <!--
-        <persianControls:SlideButton x:Name="slideButton"
-                                     Text="Slide to Confirm" />
-
-        -->
-            <!-- Picker with Multiple Selection -->
-            <!--
-        <persianControls:Picker x:Name="multiPicker"
-                                SelectionMode="Multiple" />
-
-        -->
-            <!-- Expander -->
-            <!--
-        <persianControls:Expander x:Name="expander"
-                                  IsExpanded="False"
-                                  Header="Click to expand">
-            <Label Text="This is the expandable content" />
-        </persianControls:Expander>
-
-        -->
-            <!-- Entry and Editor -->
-            <!--
-        <persianControls:Entry Placeholder="Enter text here" />
-        <persianControls:Editor Placeholder="Enter more detailed text here" />-->
-
-
-
-        
-
-    </VerticalStackLayout>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -2,102 +2,124 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.PaymentPage"
-             Title="پرداخت"  FlowDirection="RightToLeft">
+             Title="پرداخت"  
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F7FA">
 
     <ScrollView>
-        <Grid RowDefinitions="auto,auto,auto,auto,auto,auto" ColumnDefinitions=".3*,.7*" Margin="10" Padding="10" BackgroundColor="LightGray" RowSpacing="5">
-            <Frame Grid.Row="0" Grid.ColumnSpan="2">
-                <Grid RowDefinitions="auto" ColumnDefinitions=".3*,.7*" >
-                    <Label Text="سرویس دهنده" Grid.Row="0" Grid.Column="0" FontSize="Micro" ></Label>
-                    <Label Text="{Binding VendorPname}" Grid.Column="1" FontSize="Small" Grid.Row="0" TextColor="CadetBlue"></Label>
+        <VerticalStackLayout Padding="15" Spacing="15">
 
-                   </Grid>
-            </Frame>
-            <Frame Grid.Row="1" Grid.ColumnSpan="2">
-                <Grid RowDefinitions="auto,auto,auto" ColumnDefinitions=".3*,.7*" >
-                    <Label Text="نشانی"                  Grid.Row="0" Grid.Column="0" FontSize="Micro" ></Label>
-                    <Label Text="{Binding AddressPname}" Grid.Row="0" Grid.Column="1" FontSize="Small"  TextColor="CadetBlue" x:Name="txtLocationName"></Label>
-                    <Label Text="{Binding TicketDateTimeJalali}"   Grid.Row="1" Grid.Column="1" FontSize="Small" FontFamily="BYekan" FlowDirection="RightToLeft"  TextColor="CadetBlue"></Label>
-                </Grid>
-            </Frame>
-            <Frame Grid.Row="2" Grid.ColumnSpan="2">
+            <!-- بخش اطلاعات تامین‌کننده و آدرس -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15" StrokeShape="RoundRectangle 20" BackgroundColor="White">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Text="🚚" FontSize="18" VerticalOptions="Center" Margin="0,0,10,0"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="تامین‌کننده" FontSize="11" TextColor="Gray" />
+                            <Label Text="{Binding VendorPname}" FontSize="15" FontAttributes="Bold" TextColor="#1A237E" />
+                        </VerticalStackLayout>
+                    </Grid>
 
-                <VerticalStackLayout>
-                    <Label   >
-                        <Label.FormattedText>
-                            <FormattedString>
-                                <Span Text="تعداد اقلام:"  FontSize="Small" />
-                                <Span Text="{Binding ItemCount}"  FontSize="Small" TextColor="ForestGreen"/>
-                            </FormattedString>
-                        </Label.FormattedText>
+                    <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5" />
 
-                    </Label>
+                    <Grid ColumnDefinitions="Auto, *" ColumnSpacing="10">
+                        <Label Text="📍" FontSize="18" VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{Binding AddressPname}" FontSize="13" TextColor="#555" LineBreakMode="WordWrap" />
+                            <Label Text="{Binding TicketDateTimeJalali}" FontSize="11" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
 
+            <!-- بخش کالاها -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15" StrokeShape="RoundRectangle 15" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="اقلام سفارش" FontSize="15" FontAttributes="Bold" TextColor="#1A237E" />
+                        <Label Grid.Column="1" Text="{Binding ItemCount, StringFormat='{0} قلم'}" FontSize="12" TextColor="Gray" VerticalOptions="Center"/>
+                    </Grid>
 
-                    <CollectionView   x:Name="collectionviewParts" >
+                    <CollectionView x:Name="collectionviewParts" HeightRequest="100">
                         <CollectionView.ItemsLayout>
-                            <GridItemsLayout Orientation="Horizontal"   />
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
                         </CollectionView.ItemsLayout>
                         <CollectionView.ItemTemplate>
                             <DataTemplate>
-                                <SwipeView>
-
-                                    <FlexLayout>
-
-                                        <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="40" HeightRequest="40" ></Image>
-                                    </FlexLayout>
-                                </SwipeView>
-
+                                <Border Stroke="#F0F0F0" StrokeThickness="1" Padding="5" StrokeShape="RoundRectangle 10" BackgroundColor="#F9F9F9">
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="45" HeightRequest="45" Aspect="AspectFill" />
+                                        <VerticalStackLayout VerticalOptions="Center">
+                                            <Label Text="{Binding PartName}" FontSize="11" FontAttributes="Bold" MaxLines="1" WidthRequest="70" />
+                                            <Label Text="{Binding Quantity, StringFormat='تعداد: {0}'}" FontSize="10" TextColor="Gray" />
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Border>
                             </DataTemplate>
                         </CollectionView.ItemTemplate>
                     </CollectionView>
-
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
-            <Frame Grid.Row="3" Grid.ColumnSpan="2">
-                <StackLayout Orientation="Horizontal">
-                    <Entry Placeholder="کد تخفیف" x:Name="txtDiscountCode" FontSize="Small"  TextColor="Red" WidthRequest="200"></Entry>
-                    <Button Text="بررسی کد تخفیف"></Button>
-                </StackLayout>
-            </Frame>
-
-            <Frame Grid.Row="4" Grid.ColumnSpan="2" >
-                <VerticalStackLayout>
-                    <Label Text="درگاه پرداخت" Grid.Row="0"  FontSize="Small" ></Label>
-                    <RadioButton Content="بانک..." Value="0" FontSize="Small" IsChecked="True"></RadioButton>
-                    <RadioButton Content="کیف پول" Value="0" FontSize="Small"></RadioButton>
-                    <RadioButton Content="تارا" Value="0" FontSize="Small"></RadioButton>
-                </VerticalStackLayout>
-            </Frame>
-
-
-            <Frame Grid.Row="5" Grid.ColumnSpan="2">
-
-                <Grid RowDefinitions="auto,auto,auto,auto,auto" ColumnDefinitions=".4*,.3*,.3*" ColumnSpacing="8">
-
-                    <Label Text="مجموع:" Grid.Row="0" Grid.Column="0" FontSize="Small" />
-                    <Label Text="{Binding SumNetAmount}"  Grid.Row="0" Grid.Column="1" FontSize="Small" FontFamily="BYekan" TextColor="ForestGreen"/>
-
-                    <Label Text="هزینه خدمات:"  Grid.Row="1" Grid.Column="0" FontSize="Small"/>
-                    <Label Text="{Binding ExtraAmount}"           Grid.Row="1" Grid.Column="1" FontSize="Small" FontFamily="BYekan" TextColor="ForestGreen"/>
-
-                    <Label Text="هزینه ارسال:"  Grid.Row="2" Grid.Column="0" FontSize="Small"/>
-                    <Label Text="{Binding ShippingAmount}"           Grid.Row="2" Grid.Column="1" FontSize="Small" FontFamily="BYekan" TextColor="ForestGreen"/>
-
-                    <Label Text="تخفیف:"        Grid.Row="3" Grid.Column="0" FontSize="Small"/>
-                    <Label Text="{Binding DiscountAmount}"           Grid.Row="3" Grid.Column="1" FontSize="Small" FontFamily="BYekan" TextColor="ForestGreen"/>
-
-                    <Label Text="{Binding TotalAmount} " Grid.Row="4" Grid.Column="0" TextColor="Maroon" FontAttributes="Bold" FontSize="Medium" FontFamily="BYekan"></Label>
-                    <Button Text="پرداخت" Grid.Row="4" Grid.Column="1" Clicked="btnPay_Clicked"></Button>
-                    <Button Text="انصراف" Grid.Row="4" Grid.Column="2" Clicked="btnReturn_Clicked"></Button>
-
-
-
+            <!-- بخش کد تخفیف -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 15" BackgroundColor="White">
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                    <Entry x:Name="txtDiscountCode" Placeholder="کد تخفیف را وارد کنید..." FontSize="14" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="اعمال" BackgroundColor="#1A237E" TextColor="White" CornerRadius="8" HeightRequest="40" Padding="15,0" />
                 </Grid>
-            </Frame>
+            </Border>
 
-        </Grid>
+            <!-- بخش درگاه پرداخت -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15" StrokeShape="RoundRectangle 15" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="انتخاب درگاه پرداخت" FontSize="14" FontAttributes="Bold" TextColor="#1A237E" />
+                    <CollectionView x:Name="cbGateways">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto, *" Padding="5">
+                                    <RadioButton Grid.Column="0" IsChecked="True" Value="0" />
+                                    <Label Grid.Column="1" Text="بانک مرکزی (اعتباری)" FontSize="14" VerticalOptions="Center" Margin="10,0" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <!-- راهنما -->
+                    <HorizontalStackLayout Spacing="5" HorizontalOptions="Center" Margin="0,5">
+                        <Label Text="💳" FontSize="12"/>
+                        <Label Text="پرداخت از طریق درگاه امن بانکی انجام می‌شود" FontSize="10" TextColor="Gray" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
 
+            <!-- خلاصه صورت‌حساب و دکمه‌ها -->
+            <Border Stroke="#1A237E" StrokeThickness="1" Padding="15" StrokeShape="RoundRectangle 15" BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+                        <Label Text="جمع کل اقلام:" Grid.Row="0" Grid.Column="0" FontSize="13" TextColor="#555" />
+                        <Label Text="{Binding SumNetAmount}" Grid.Row="0" Grid.Column="1" FontSize="13" TextColor="#555" FontFamily="BYekan" />
+
+                        <Label Text="هزینه خدمات:" Grid.Row="1" Grid.Column="0" FontSize="13" TextColor="#555" />
+                        <Label Text="{Binding ExtraAmount}" Grid.Row="1" Grid.Column="1" FontSize="13" TextColor="#555" FontFamily="BYekan" />
+
+                        <Label Text="هزینه ارسال:" Grid.Row="2" Grid.Column="0" FontSize="13" TextColor="#555" />
+                        <Label Text="{Binding ShippingAmount}" Grid.Row="2" Grid.Column="1" FontSize="13" TextColor="#555" FontFamily="BYekan" />
+
+                        <Label Text="تخفیف:" Grid.Row="3" Grid.Column="0" FontSize="13" TextColor="#2E7D32" />
+                        <Label Text="{Binding DiscountAmount}" Grid.Row="3" Grid.Column="1" FontSize="13" TextColor="#2E7D32" FontFamily="BYekan" />
+
+                        <Label Text="مبلغ قابل پرداخت:" Grid.Row="4" Grid.Column="0" FontSize="16" FontAttributes="Bold" TextColor="#1A237E" />
+                        <Label Text="{Binding TotalAmount}" Grid.Row="4" Grid.Column="1" FontSize="18" FontAttributes="Bold" TextColor="#D32F2F" FontFamily="BYekan" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="#F0F0F0" Margin="0,5" />
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,10,0,0">
+                        <Button Text="انصراف" Grid.Column="0" Clicked="btnReturn_Clicked" BackgroundColor="#F5F5F5" TextColor="#555" CornerRadius="12" HeightRequest="45" FontAttributes="Bold" />
+                        <Button Text="پرداخت نهایی" Grid.Column="1" Clicked="btnPay_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="12" HeightRequest="45" FontAttributes="Bold" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

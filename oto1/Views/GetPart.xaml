@@ -6,131 +6,148 @@
              xmlns:local="clr-namespace:oto1"
              x:Class="oto1.GetPart"
              x:Name="root"
-             Title="انتخاب قطعه/روانکار/باتری/لاستیک"  
-             FlowDirection="RightToLeft">
+             Title="انتخاب قطعه"  
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F5F7FA">
 
+    <Grid RowDefinitions="*, Auto">
 
-    <Grid RowDefinitions="*, Auto" Padding="5">
-
-        <!-- بخش اول: محتوای اسکرول‌شونده -->
         <ScrollView Grid.Row="0">
-            <Grid RowDefinitions="30,auto,auto,auto,auto,auto,auto,auto,*,auto" 
-                  ColumnDefinitions="0.5*,0.5*" 
-                  Padding="5" 
-                  Margin="5" 
-                  ColumnSpacing="5" 
-                  RowSpacing="5">
+            <VerticalStackLayout Spacing="15" Padding="15">
 
-                <ActivityIndicator x:Name="activityIndicator" Grid.Row="0" IsVisible="True" IsRunning="False" Color="Orange" Grid.ColumnSpan="2" />
+                <!-- لودینگ -->
+                <ActivityIndicator x:Name="activityIndicator" IsVisible="True" IsRunning="False" Color="#1A237E" HorizontalOptions="Center" />
 
-                <VerticalStackLayout Padding="10" Spacing="5" x:Name="stacklayoutPartClass" Grid.Row="1" Grid.ColumnSpan="2">
-                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
-                        <Label Text="{Binding SelectedMenuTitle}" TextColor="Blue" FontSize="14" Margin="0,0,0,10" />
-                        <Button Text="✕" Command="{Binding ClearFilterCommand}" IsVisible="{Binding HasSelectedMenuTitle}" BackgroundColor="Transparent" TextColor="Red" FontSize="14" HeightRequest="30" WidthRequest="30" Padding="0" />
-                    </HorizontalStackLayout>
+                <!-- بخش منوی آبشاری (دسته‌بندی) -->
+                <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="{Binding SelectedMenuTitle}" TextColor="#1A237E" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" />
+                            <Button Text="✕" Command="{Binding ClearFilterCommand}" IsVisible="{Binding HasSelectedMenuTitle}" 
+                                    BackgroundColor="Transparent" TextColor="#D32F2F" FontSize="12" HeightRequest="30" Padding="5,0" />
+                        </HorizontalStackLayout>
 
-                    <VerticalStackLayout 
-    x:Name="myCascadeMenu"
-    Spacing="5" 
-    BindableLayout.ItemsSource="{Binding MenuItems}">
-
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="models:MenuItemModel">
-                                <local:CascadeMenuContentView 
-                BindingContext="{Binding .}"
-                ItemTappedCommand="{Binding Source={x:Reference root}, Path=BindingContext.ItemTappedCommand}" />
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
+                        <VerticalStackLayout x:Name="myCascadeMenu" Spacing="5" BindableLayout.ItemsSource="{Binding MenuItems}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:MenuItemModel">
+                                    <local:CascadeMenuContentView 
+                                        BindingContext="{Binding .}"
+                                        ItemTappedCommand="{Binding Source={x:Reference root}, Path=BindingContext.ItemTappedCommand}" />
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
-                </VerticalStackLayout>
+                </Border>
 
-                <Label Text="انتخاب تامین کننده" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" />
-                <Grid Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
-                    <SearchBar x:Name="searchbarVendor" Placeholder="جستجو در نام تامین کننده..." TextChanged="OnVendorSearchTextChanged" HeightRequest="50"/>
-                    <CollectionView x:Name="cvVendorResults" ItemsSource="{Binding FilteredVendors}" IsVisible="False" MaximumHeightRequest="200" SelectionMode="Single" SelectionChanged="OnVendorSelected" BackgroundColor="White">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate>
-                                <Grid Padding="10">
-                                    <Label Text="{Binding PName}" FontSize="14" />
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
+                <!-- بخش تامین‌کننده -->
+                <Border Padding="15" StrokeShape="RoundRectangle 15" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="جستجوی تامین‌کننده" FontSize="13" TextColor="#555" />
+                        <Grid>
+                            <SearchBar x:Name="searchbarVendor" Placeholder="نام تامین‌کننده..." TextChanged="OnVendorSearchTextChanged" HeightRequest="45" BackgroundColor="#F8F9FA" />
+                            <CollectionView x:Name="cvVendorResults" ItemsSource="{Binding FilteredVendors}" IsVisible="False" 
+                                            MaximumHeightRequest="200" SelectionMode="Single" SelectionChanged="OnVendorSelected" 
+                                            BackgroundColor="White" ZIndex="10">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="10">
+                                            <Label Text="{Binding PName}" FontSize="14" TextColor="#333" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- بخش فیلترهای اصلی (سازنده و کد) -->
+                <Border Padding="15" StrokeShape="RoundRectangle 20" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Picker Grid.Column="0" Title="سازنده" x:Name="pickerManufacturer" ItemsSource="{Binding Manufacturers}" 
+                                    ItemDisplayBinding="{Binding PName}" SelectedIndexChanged="pickerManufacturer_SelectedIndexChanged" FontSize="14" />
+                            <Entry Grid.Column="1" Placeholder="کد محصول" x:Name="txtPartCode" FontSize="14" />
+                        </Grid>
+                        <Entry Placeholder="نام قطعه" x:Name="txtPartName" FontSize="14" />
+                        <Entry Placeholder="ویژگی خاص (Attribute)" x:Name="txtAttribute" FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- بخش اختصاصی PartSale (در کدبک با نام stacklayoutPartClass مدیریت می‌شود) -->
+                <StackLayout x:Name="stacklayoutPartClass" IsVisible="False" Spacing="10">
+                    <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="مشخصات قطعه" FontSize="13" TextColor="#555" />
+                            <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity" FontSize="14" />
+                            <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel" FontSize="14" />
+                        </VerticalStackLayout>
+                    </Border>
+                </StackLayout>
+
+                <!-- فیلترهای تخصصی (باتری، لاستیک، روانکار) -->
+                <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="#F8F9FA" Stroke="#E0E0E0" StrokeThickness="1">
+                    <VerticalStackLayout Spacing="10">
+                        <!-- Lubricant -->
+                        <StackLayout x:Name="frameLubricant" IsVisible="False" Spacing="5">
+                            <Label Text="فیلتر روانکار" FontSize="12" TextColor="#1A237E" FontAttributes="Bold"/>
+                            <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity_Lub" FontSize="14" />
+                            <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel_Lub" FontSize="14" />
+                        </StackLayout>
+                        <!-- Battery -->
+                        <StackLayout x:Name="frameBattery" IsVisible="False" Spacing="5">
+                            <Label Text="فیلتر باتری" FontSize="12" TextColor="#1A237E" FontAttributes="Bold"/>
+                            <Entry Placeholder="ولتاژ" x:Name="txtVoltage" FontSize="14" />
+                            <Entry Placeholder="آمپراژ" x:Name="txtAmperage" FontSize="14" />
+                        </StackLayout>
+                        <!-- Tire -->
+                        <StackLayout x:Name="frameTire" IsVisible="False" Spacing="5">
+                            <Label Text="فیلتر لاستیک" FontSize="12" TextColor="#1A237E" FontAttributes="Bold"/>
+                            <Entry Placeholder="سال ساخت" x:Name="txtTireYear" FontSize="14" />
+                            <Entry Placeholder="رینگ" x:Name="txtTireRingSize" FontSize="14" />
+                            <Entry Placeholder="پهنا" x:Name="txtTireWheels" FontSize="14" />
+                        </StackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- دکمه‌های عملیات -->
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                    <Button Grid.Column="0" Text="جستجو" x:Name="btnSearch" Clicked="btnSearch_Clicked" BackgroundColor="#1A237E" TextColor="White" CornerRadius="12" HeightRequest="45" FontAttributes="Bold" />
+                    <Button Grid.Column="1" Text="پاک کردن" x:Name="btnClear" Clicked="btnClear_Clicked" BackgroundColor="#E0E0E0" TextColor="#333" CornerRadius="12" HeightRequest="45" />
                 </Grid>
 
-                <Picker Title="نام سازنده:" Grid.Row="3" Grid.Column="0" x:Name="pickerManufacturer" ItemsSource="{Binding Manufacturers}" ItemDisplayBinding="{Binding PName}" SelectedIndexChanged="pickerManufacturer_SelectedIndexChanged" />
-                <Entry Placeholder="کد محصول" Grid.Row="3" Grid.Column="1" x:Name="txtPartCode" />
-
-                <Entry Placeholder="نام محصول" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" x:Name="txtPartName" PlaceholderColor="CadetBlue"/>
-                <Entry Placeholder="ویژگی" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" x:Name="txtAttribute" PlaceholderColor="Gray" />
-
-                <!-- Borderها (Battery, Tire, Lubricant) -->
-                <Border Grid.Row="6" Grid.ColumnSpan="2" IsVisible="False" x:Name="frameLubricant">
-                    <HorizontalStackLayout Padding="5" Margin="5" Spacing="5">
-                        <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity" MaxLength="10" PlaceholderColor="DimGrey" />
-                        <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel" PlaceholderColor="DarkGray" />
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Grid.Row="6" Grid.ColumnSpan="2" IsVisible="True" x:Name="frameBattery">
-                    <HorizontalStackLayout Padding="5">
-                        <Entry Placeholder="ولتاژ" x:Name="txtVoltage" WidthRequest="100" />
-                        <Entry Placeholder="آمپراژ" x:Name="txtAmperage" />
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Border Grid.Row="6" Grid.ColumnSpan="2" IsVisible="False" x:Name="frameTire">
-                    <HorizontalStackLayout Padding="5">
-                        <Entry Placeholder="سال ساخت:" x:Name="txtTireYear" WidthRequest="80" />
-                        <Entry Placeholder="رینگ" x:Name="txtTireRingSize" WidthRequest="80" />
-                        <Entry Placeholder="پهنا" x:Name="txtTireWheels" />
-                    </HorizontalStackLayout>
-                </Border>
-
-                <Button Text="فیلترها رو پاک کن" x:Name="btnClear" Grid.Row="7" Grid.Column="1" Clicked="btnClear_Clicked" />
-                <Button Text="پیدا کن" x:Name="btnSearch" Grid.Row="7" Grid.Column="0" Clicked="btnSearch_Clicked" />
-
-                <CollectionView x:Name="collectionviewProducts" Grid.Row="8" Grid.ColumnSpan="2" SelectionMode="None" RemainingItemsThreshold="5" RemainingItemsThresholdReached="collectionviewProducts_RemainingItemsThresholdReached">
+                <!-- لیست محصولات -->
+                <CollectionView x:Name="collectionviewProducts" SelectionMode="None" 
+                                RemainingItemsThreshold="5" RemainingItemsThresholdReached="collectionviewProducts_RemainingItemsThresholdReached">
                     <CollectionView.ItemsLayout>
-                        <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="2" HorizontalItemSpacing="2" />
+                        <GridItemsLayout Orientation="Vertical" Span="2" VerticalItemSpacing="10" HorizontalItemSpacing="10" />
                     </CollectionView.ItemsLayout>
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
-                            <Border Padding="5">
-                                <Grid RowDefinitions="*,30,30,40,30" ColumnDefinitions=".3*,.7*" BackgroundColor="Transparent" ColumnSpacing="5" Padding="5" Margin="5">
-                                    <Image Source="{Binding PhotoFileName}" Grid.Row="0" Grid.Column="0" Grid.RowSpan="4" BackgroundColor="Transparent" VerticalOptions="Start" />
-                                    <Label Text="{Binding PName}" Grid.Row="0" Grid.Column="1" FontSize="Small" TextColor="Blue" />
-                                    <Label Text="{Binding VendorName}" Grid.Row="1" Grid.Column="1" FontSize="Micro" />
-                                    <Label Text="{Binding PriceAmount}" Grid.Row="2" Grid.Column="1" FontSize="Small" TextDecorations="Strikethrough" FontAttributes="Italic" />
-                                    <Label Text="{Binding NetAmount}" Grid.Row="3" Grid.Column="1" FontSize="Medium" TextColor="DarkBlue" FontAttributes="Bold" />
-                                    <StackLayout Orientation="Horizontal" Grid.Row="4" Grid.Column="1">
-                                        <Button Text="+" HeightRequest="40" Command="{Binding IncreaseCommand}" />
-                                        <Label Text="{Binding Quantity}" VerticalOptions="Center" WidthRequest="20" HorizontalTextAlignment="Center" />
-                                        <Button Text="-" HeightRequest="40" Command="{Binding DecreaseCommand}" />
-                                    </StackLayout>
+                            <Border Padding="10" StrokeShape="RoundRectangle 14" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                                <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="4">
+                                    <Image Grid.Row="0" Source="{Binding PhotoFileName}" HeightRequest="80" Aspect="AspectFit" />
+                                    <Label Grid.Row="1" Text="{Binding PName}" FontSize="13" FontAttributes="Bold" TextColor="#1A237E" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Label Grid.Row="2" Text="{Binding VendorName}" FontSize="11" TextColor="Gray" />
+                                    <Label Grid.Row="3" Text="{Binding PriceAmount}" FontSize="11" TextDecorations="Strikethrough" TextColor="#BDBDBD" />
+                                    <Label Grid.Row="4" Text="{Binding NetAmount}" FontSize="14" TextColor="#2E7D32" FontAttributes="Bold" />
+                                    <Grid Grid.Row="5" ColumnDefinitions="*, Auto, *" ColumnSpacing="5" Margin="0,5,0,0">
+                                        <Button Grid.Column="0" Text="+" HeightRequest="30" Command="{Binding IncreaseCommand}" BackgroundColor="#1A237E" TextColor="White" Padding="0" CornerRadius="8" />
+                                        <Label Grid.Column="1" Text="{Binding Quantity}" VerticalOptions="Center" HorizontalOptions="Center" FontSize="13" FontAttributes="Bold" />
+                                        <Button Grid.Column="2" Text="-" HeightRequest="30" Command="{Binding DecreaseCommand}" BackgroundColor="#E0E0E0" TextColor="#333" Padding="0" CornerRadius="8" />
+                                    </Grid>
                                 </Grid>
                             </Border>
                         </DataTemplate>
                     </CollectionView.ItemTemplate>
                 </CollectionView>
-            </Grid>
+
+            </VerticalStackLayout>
         </ScrollView>
 
-        <!-- بخش دوم: دکمه‌های ثابت در پایین صفحه -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,*" Padding="10" ColumnSpacing="10" BackgroundColor="#F8F8F8">
-            <ImageButton Source="basket3.png" 
-                         Grid.Column="0"
-                         WidthRequest="60" 
-                         HeightRequest="50"
-                         x:Name="btnAddToBasket" 
-                         Clicked="btnAddToBasket_Clicked" />
-
-            <ImageButton Source="rightback.png" 
-                         Grid.Column="1"
-                         WidthRequest="60" 
-                         HeightRequest="50"
-                         x:Name="btnBeforeStep" 
-                         Clicked="btnBeforeStep_Clicked" />
+        <!-- نوار پایین (تثبیت‌شده) -->
+        <Grid Grid.Row="1" ColumnDefinitions="*, *" Padding="15,10" ColumnSpacing="15" BackgroundColor="White">
+            <Button Grid.Column="0" Text="افزودن به سبد خرید" x:Name="btnAddToBasket" Clicked="btnAddToBasket_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="22" HeightRequest="45" FontAttributes="Bold" />
+            <Button Grid.Column="1" Text="بازگشت" x:Name="btnBeforeStep" Clicked="btnBeforeStep_Clicked" BackgroundColor="#E0E0E0" TextColor="#333" CornerRadius="22" HeightRequest="45" />
         </Grid>
 
     </Grid>
