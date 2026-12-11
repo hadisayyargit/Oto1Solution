@@ -2,40 +2,68 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.HomePage"
-             Title="" FlowDirection="RightToLeft" BackgroundColor="Bisque">
+             Title="صفحه نخست" 
+             FlowDirection="RightToLeft" 
+             BackgroundColor="#F4F8F5">
 
-    <VerticalStackLayout
-            Spacing="20"
-            Padding="30,10"
-            VerticalOptions="Start">
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,50" VerticalOptions="Start">
 
+        <!-- تصویر لوگو با حاشیه گرد و ظاهر مدرن -->
+        <Border StrokeShape="RoundRectangle 100"
+                HeightRequest="180"
+                WidthRequest="180"
+                HorizontalOptions="Center"
+                StrokeThickness="3"
+                Stroke="#2D6A4F"
+                Padding="5"
+                BackgroundColor="White">
+            <Image Source="oto1vendor.png" 
+                   Aspect="AspectFill"
+                   HeightRequest="180"
+                   WidthRequest="180"
+                   HorizontalOptions="Center" />
+        </Border>
 
-        <Image Source="oto1vendor.png" 
-                                       Aspect="AspectFill"
-                                       HeightRequest="200"
-                                       WidthRequest="200"
-                                       HorizontalOptions="Center" />
-        <Label
-                Text="OTO1"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="32"
-                HorizontalOptions="Center" />
+        <!-- عنوان اصلی با تم سبز تیره -->
+        <Label Text="OTO1"
+               SemanticProperties.HeadingLevel="Level1"
+               FontSize="34"
+               FontAttributes="Bold"
+               TextColor="#1B4332"
+               HorizontalOptions="Center" />
 
-        
-        <Label
-                
-                Text="بازارگاه خدمات یکپارچه خودرویی-نسخه تامین کننده"      
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I"
+            <VerticalStackLayout Spacing="5">
+                <Label Text="بازارگاه خدمات یکپارچه خودرویی - نسخه تامین‌کننده"      
+               SemanticProperties.HeadingLevel="Level2"
+               FontSize="18"
+               TextColor="#40916C"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+                <!-- نسخه اپلیکیشن -->
+                <Label Text="Version: ۱.۱۱"
+               FontSize="14"
+               TextColor="#6C757D"
+               HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+         
+
+            <VerticalStackLayout Spacing="15" Margin="0,20,0,0">
+                <Button x:Name="btnMyRequests" 
+                Text="خدمات" 
+                Clicked="btnMyRequests_Clicked"
+                BackgroundColor="#2D6A4F"
+                TextColor="White"
                 FontSize="18"
-                HorizontalOptions="Center" />
-        <Label
-                Text="version:۱.۱۱"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="16"
-                HorizontalOptions="Center" />
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="55"
+       
+               />
+            </VerticalStackLayout>
 
-
-        <Button x:Name="btnMyRequests" Text="خدمات" Clicked="btnMyRequests_Clicked" />
-    </VerticalStackLayout>
+        </VerticalStackLayout>
+        </ScrollView>
 </ContentPage>

@@ -15,7 +15,6 @@ public partial class SignInPage : ContentPage
     public ServiceController MyServiceController { get; set; }
 
 
-
     public SignInPage()
     {
         InitializeComponent();
@@ -64,7 +63,7 @@ public partial class SignInPage : ContentPage
                 await Task.Delay(1000);
 
                 ((AppShell)App.Current.MainPage).UpdateBasket();
-
+                ((AppShell)App.Current.MainPage).SwitchtoTab("tabHome");
 
                 myactivityIndicator.IsRunning = false;
                 myactivityIndicator.IsVisible = false;

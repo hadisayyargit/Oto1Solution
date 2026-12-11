@@ -8,7 +8,7 @@
         <VerticalStackLayout Spacing="10" Padding="10,0">
             <ActivityIndicator x:Name="myactivityIndicator" IsVisible="True" IsRunning="False" Color="BlueViolet"/>
             <Label Text="خوش آمدید" FontSize="32" HorizontalOptions="Center" />
-            <Entry x:Name="txtUsername" Placeholder="شناسه کاربر(شماره تلفن همراه یا رایانامه یا کد ملی)"  Text="vendor2"/>
+            <Entry x:Name="txtUsername" Placeholder="شناسه کاربر(شماره تلفن همراه یا رایانامه یا کد ملی)"  Text="isaco1"/>
             <Entry x:Name="txtPassword" Placeholder="گذرواژه" IsPassword="True" Text="1234"/>
             <Button Text="ورود" x:Name="btnSignIn" Clicked="btnSignIn_Clicked" />
 

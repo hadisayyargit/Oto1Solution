@@ -1,95 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:dg="clr-namespace:Maui.DataGrid;assembly=Maui.DataGrid"
              x:Class="oto1.Vendor_Part"
-             Title="موجودیها">
+             Title="موجودی انبار"
+             BackgroundColor="#F1F8E9">
+    <!-- پس‌زمینه سبز بسیار ملایم -->
 
     <Grid RowDefinitions="Auto,Auto,*,Auto"
-      RowSpacing="6"
-      Padding="8">
+          RowSpacing="12"
+          Padding="15">
 
-        <ActivityIndicator x:Name="activityIndicator"
-                       Grid.Row="0"
-                       IsVisible="False"
-                       IsRunning="False"
-                       Color="BlueViolet" />
-
-        <Grid Grid.Row="1"
-          ColumnDefinitions="*,Auto"
-          ColumnSpacing="8">
-
-            <SearchBar x:Name="sbSearch"
-                   Grid.Column="0"
-                   Placeholder="جستجو بر اساس نام یا کد قطعه"
-                   TextChanged="sbSearch_TextChanged" />
+        <!-- بخش جستجو و افزودن -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" ColumnSpacing="10">
+            <Frame Grid.Column="0" 
+                   Padding="0" 
+                   HasShadow="False" 
+                   BorderColor="#C8E6C9" 
+                   CornerRadius="12"
+                   HeightRequest="45">
+                <SearchBar x:Name="sbSearch"
+                           Placeholder="جستجو در موجودی..."
+                           BackgroundColor="Transparent"
+                           TextChanged="sbSearch_TextChanged"
+                           FontSize="14" />
+            </Frame>
 
             <Button x:Name="btnAdd"
-                Grid.Column="1"
-                Text="افزودن"
-                Clicked="btnAdd_Clicked" />
+                    Grid.Column="1"
+                    Text="+ افزودن"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    BackgroundColor="#2E7D32" 
+                    TextColor="White"
+                    HeightRequest="45"
+                    Padding="15,0"
+                    Clicked="btnAdd_Clicked" />
         </Grid>
 
-        <dg:DataGrid x:Name="grdVendorPart"                  Grid.Row="2" PullToRefreshCommand="{Binding RefreshCommand}"
-IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}">
+        <!-- وضعیت بارگذاری -->
+        <ActivityIndicator x:Name="activityIndicator"
+                           Grid.Row="1"
+                           IsVisible="False"
+                           IsRunning="False"
+                           Color="#2E7D32"
+                           HorizontalOptions="Center" />
 
-            <dg:DataGrid.Columns>
+        <!-- جدول موجودی -->
+        <Frame Grid.Row="2" 
+               Padding="0" 
+               HasShadow="True" 
+               CornerRadius="15" 
+               BorderColor="#C8E6C9"
+               IsVisible="True">
 
-                <dg:DataGridColumn Title="شناسه"   PropertyName="Id" />
+            <dg:DataGrid x:Name="grdVendorPart" 
+                         PullToRefreshCommand="{Binding RefreshCommand}"
+                         IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+                         BackgroundColor="White">
 
-                <dg:DataGridColumn Title="قطعه"                     PropertyName="PName" />
-                <!--<dg:DataGridColumn Title="از تاریخ" 
-    PropertyName="jalaliBeginDate"
-    Width="70" />
+                <dg:DataGrid.Columns>
+                    <!-- ستون شناسه -->
+                    <dg:DataGridColumn Title="کد" PropertyName="Id" Width="60" />
 
-     <dg:DataGridColumn Title="تا تاریخ"
-    PropertyName="JalaliEndDate"-->
+                    <!-- ستون نام قطعه -->
+                    <dg:DataGridColumn Title="نام قطعه" PropertyName="PName" Width="1.5*" />
 
+                    <!-- ستون موجودی -->
+                    <dg:DataGridColumn Title="موجود" PropertyName="Existance" Width="70" />
 
-                <dg:DataGridColumn Title="تعداد"     PropertyName="Existance" />
+                    <!-- ستون قیمت -->
+                    <dg:DataGridColumn Title="قیمت" PropertyName="PriceAmount" Width="90" />
 
-                <dg:DataGridColumn Title="قیمت"             PropertyName="PriceAmount" />
+                    <!-- ستون عکس -->
+                    <dg:DataGridColumn Title="عکس" PropertyName="ThumbnailPhotoFile" Width="60">
+                        <dg:DataGridColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border StrokeShape="RoundRectangle 8" StrokeThickness="0" Margin="2">
+                                    <Image Source="{Binding}" Aspect="AspectFill" HeightRequest="40" WidthRequest="40" />
+                                </Border>
+                            </DataTemplate>
+                        </dg:DataGridColumn.CellTemplate>
+                    </dg:DataGridColumn>
 
-                <dg:DataGridColumn Title="تخفیف٪"             PropertyName="DiscountPercent"             Width="70"             StringFormat="{}{0:0.00}" />
+                    <!-- ستون ویرایش -->
+                    <dg:DataGridColumn Title="" PropertyName="." Width="60">
+                        <dg:DataGridColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Text="ویرایش" 
+                                        FontSize="10"
+                                        BackgroundColor="#E8F5E9" 
+                                        TextColor="#2E7D32"
+                                        CornerRadius="8"
+                                        Clicked="btnEdit_Clicked" />
+                            </DataTemplate>
+                        </dg:DataGridColumn.CellTemplate>
+                    </dg:DataGridColumn>
+                </dg:DataGrid.Columns>
+            </dg:DataGrid>
+        </Frame>
 
-                <dg:DataGridColumn Title=""         PropertyName="ThumbnailPhotoFile"          SortingEnabled="False">
+        <!-- بخش صفحه‌بندی پایین صفحه -->
+        <Frame Grid.Row="3" 
+               Padding="5" 
+               BackgroundColor="White" 
+               HasShadow="False" 
+               BorderColor="#C8E6C9" 
+               CornerRadius="25"
+               HorizontalOptions="Center"
+               WidthRequest="250">
 
-                    <dg:DataGridColumn.CellTemplate>
-                        <DataTemplate>
-                            <Image Source="{Binding}"   HorizontalOptions="Center"         VerticalOptions="Center"         Aspect="AspectFit"         HeightRequest="60" />
-                        </DataTemplate>
-                    </dg:DataGridColumn.CellTemplate>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                <Button x:Name="btnPrevious"
+                        Grid.Column="0"
+                        Text="←"
+                        FontSize="18"
+                        BackgroundColor="Transparent"
+                        TextColor="#2E7D32"
+                        Clicked="btnPrevious_Clicked" />
 
-                </dg:DataGridColumn>
+                <Label x:Name="lblPage"
+                       Grid.Column="1"
+                       Text="صفحه ۱"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       FontAttributes="Bold"
+                       TextColor="#2E7D32" />
 
+                <Button x:Name="btnNext"
+                        Grid.Column="2"
+                        Text="→"
+                        FontSize="18"
+                        BackgroundColor="Transparent"
+                        TextColor="#2E7D32"
+                        Clicked="btnNext_Clicked" />
+            </Grid>
+        </Frame>
 
-                <dg:DataGridColumn Title="" PropertyName="."         Width="0.75*"         FilteringEnabled="False">  <dg:DataGridColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Text="Edit"          BackgroundColor="LightSkyBlue"          Clicked="btnEdit_Clicked" />
-                        </DataTemplate>
-                    </dg:DataGridColumn.CellTemplate>
-
-                </dg:DataGridColumn>
-
-
-            </dg:DataGrid.Columns>
-
-        </dg:DataGrid>
-
-        <HorizontalStackLayout Grid.Row="3"
-                           HorizontalOptions="Center"
-                           Spacing="12">
-            <Button x:Name="btnPrevious"
-                Text="قبلی"
-                Clicked="btnPrevious_Clicked" />
-
-            <Label x:Name="lblPage"
-               Text="صفحه ۱"
-               VerticalOptions="Center" />
-
-            <Button x:Name="btnNext"
-                Text="بعدی"
-                Clicked="btnNext_Clicked" />
-        </HorizontalStackLayout>
     </Grid>
-
 </ContentPage>

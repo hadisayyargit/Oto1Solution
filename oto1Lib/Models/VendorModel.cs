@@ -16,7 +16,7 @@ namespace oto1.Models
         public string Telephone { get; set; }
         public string Mobilephone { get; set; }
         public byte[] ThumbnailPhoto { get; set; }
-        public byte[] Timestamp1 { get; set; }
+ 
 
     }
 }

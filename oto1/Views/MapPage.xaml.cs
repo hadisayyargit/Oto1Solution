@@ -1,5 +1,4 @@
 ﻿using Microsoft.Maui.Maps;
-//using Map = Microsoft.Maui.Controls.Maps.Map;
 using Microsoft.Maui.Controls.Maps;
 using oto1.Services;
 using Microsoft.Maui.Controls.PlatformConfiguration;
@@ -9,6 +8,7 @@ using System.Threading.Tasks;
 using Microsoft.Maui.ApplicationModel;
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Mvvm.Messaging;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace oto1;
 
@@ -20,8 +20,6 @@ public partial class MapPage : ContentPage
     List<CityModel> filteredcities = new List<CityModel>();
     public long? LocationAddressId { get; set; }
 
-
-
     public MapPage()
     {
         InitializeComponent();
@@ -29,7 +27,6 @@ public partial class MapPage : ContentPage
 
         InitmyMap();
 
-     
     }
 
     protected async override void OnAppearing()
@@ -47,7 +44,6 @@ public partial class MapPage : ContentPage
 
     private void ImageButtonRefreshMap_Clicked(object sender, EventArgs e)
     {
-
         ///Move To Location
         goToMap(35.6891975, 51.3889736);
 
@@ -73,7 +69,7 @@ map.PinDragEnd += (_, e) => labelDragStatus.Text = $"DragEnd - {PrintPin(e.Pin)}
          */
 
 
-       // Content = stack1;
+        // Content = stack1;
     }
 
     void goToMap(double Latitude, double Longitude)
@@ -83,19 +79,12 @@ map.PinDragEnd += (_, e) => labelDragStatus.Text = $"DragEnd - {PrintPin(e.Pin)}
         mymap.MoveToRegion(mapSpan);
     }
 
- 
 
-
-private async void InitmyMap()
+    private async void InitmyMap()
     {
 #if ANDROID || IOS
         await Platform.WaitForActivityAsync();
 #endif
-
-        //if (DeviceInfo.Platform == DevicePlatform.Android)
-        //{
-        //    await Platform.WaitForActivityAsync();
-        //}
 
         mymap.IsShowingUser = true;
         mymap.MapType = MapType.Street;
@@ -124,9 +113,6 @@ private async void InitmyMap()
 
         }
 
-
-
-        /// checking for GPS method2
         try
         {
             GeolocationRequest request = new GeolocationRequest(GeolocationAccuracy.Best, TimeSpan.FromSeconds(2));
@@ -135,8 +121,6 @@ private async void InitmyMap()
         }
         catch (FeatureNotEnabledException)
         {
-            //await DisplayAlert("پیام", "GPS خاموشه", "ok");
-            //  Debug.WriteLine("GPS is not enabled. Please turn on GPS.");
 
             var toast = Toast.Make("GPS خاموشه", CommunityToolkit.Maui.Core.ToastDuration.Long, 12);
             await toast.Show();
@@ -146,11 +130,7 @@ private async void InitmyMap()
         FillLocationCollection();
     }
 
-
-
-
-
-    private void mymap_MapClicked(object sender, MapClickedEventArgs e)
+    private async void MapClicked(object sender, MapClickedEventArgs e)
     {
 
         //if(mymap.IsZoomEnabled=2)
@@ -164,50 +144,43 @@ private async void InitmyMap()
 
         };
 
-        
+
         mymap.Pins.Clear();
         mymap.Pins.Add(pin);
 
 
-        GlobalClass.m_Latitude = Convert.ToDecimal( e.Location.Latitude);
+        GlobalClass.m_Latitude = Convert.ToDecimal(e.Location.Latitude);
         GlobalClass.m_Longitude = Convert.ToDecimal(e.Location.Longitude);
         txtPName.Text = "";
+
+        CityModel result = await GetCityFromLocation(GlobalClass.m_Latitude.Value, GlobalClass.m_Longitude.Value);
+        collectionviewLocations.SelectedItem = null;
     }
-
-
-
 
     private async void btnAddLocation_Clicked(object sender, EventArgs e)
     {
-        if (txtPName.Text == null || txtPName.Text == "")
-        {
-            await DisplayAlert("خطا", "نام نشانی را وارد کنید", "ok");
-            return;
-        }
-
         if (NetClass.CheckNetConnection() == false)
         {
             await DisplayAlert("پیام", "Internet Connection Fail", "ok");
         }
 
+        if (txtPName.Text == null || txtPName.Text == "")
+        {
+            await DisplayAlert("خطا", "عنوان نشانی را وارد کن", "ok");
+            return;
+        }
+
+        if (pickerCity.SelectedItem == null)
+        {
+            await DisplayAlert("خطا", "شهر را انتخاب کن", "ok");
+            return;
+        }
+
+        int cityid = ((CityModel)pickerCity.ItemsSource[pickerCity.SelectedIndex]).CityId;
 
         LocationAddressModel loc1 = new LocationAddressModel();
         LocationAddressModel newLoc = new LocationAddressModel();
 
-
-        /*  update test
-        loc1.Id = 1;
-        loc1.FName = "تست شماره۲";
-
-        try
-        {
-           
-        }
-        catch (Exception ex)
-        {
-            await DisplayAlert("", ex.Message, "ok");
-        }
-        */
         try
         {
 
@@ -216,17 +189,7 @@ private async void InitmyMap()
             loc1.Latitude = GlobalClass.m_Latitude;
             loc1.Longitude = GlobalClass.m_Longitude;
             loc1.Address = txtAddress.Text;
-
-            //if (this.LocationAddressId > 0)
-            //{
-            //    loc1.LocationAddressId = Convert.ToInt64(this.LocationAddressId);
-            //    newLoc = await this.MyServiceController.UpdateLocationAddress(loc1);
-
-            //}
-            //else
-            //{
-            //    newLoc = await this.MyServiceController.AddLocationAddress(loc1);
-            //}
+            loc1.CityId = cityid;
 
             newLoc = await this.MyServiceController.AddLocationAddress(loc1);
 
@@ -263,10 +226,13 @@ private async void InitmyMap()
         if (GlobalClass.m_MapSelected)
         {
 
-           // txtLongitude.Text = GlobalClass.Longitude.ToString();
-          //  txtLatitude.Text = GlobalClass.Latitude.ToString();
+            // txtLongitude.Text = GlobalClass.Longitude.ToString();
+            //  txtLatitude.Text = GlobalClass.Latitude.ToString();
         }
     }
+
+
+
 
     private async void SwipeItem_Clicked(object sender, EventArgs e)
     {
@@ -303,7 +269,7 @@ private async void InitmyMap()
             ProvinceModel myprovince = await MyServiceController.GetProvinceOfCity(loc.CityId.Value);
 
             //pickerProvince.SelectedIndex = 4;
-            
+
             if (myprovince != null)
             {
                 int provinceIndex = GlobalClass.m_AllProvinces.FindIndex(p => p.ProvinceId == myprovince.ProvinceId);
@@ -322,7 +288,7 @@ private async void InitmyMap()
                     }
                 }
             }
-            
+
         }
 
         this.LocationAddressId = loc.LocationAddressId;
@@ -345,6 +311,8 @@ private async void InitmyMap()
         mymap.Pins.Clear();
         mymap.Pins.Add(pin);
         goToMap(latitude1, longitude1);
+
+        GetCityFromLocation(GlobalClass.m_Latitude.Value, GlobalClass.m_Longitude.Value);
     }
 
 
@@ -354,8 +322,6 @@ private async void InitmyMap()
         GlobalClass.m_Address = txtAddress.Text;
 
         //var m2 = Shell.Current.CurrentItem.CurrentItem.CurrentItem.Route;
-
-        //Navigation.PushAsync(new Lubricant());
         //Shell.Current.GoToAsync("//Lubricant");
 
 
@@ -364,16 +330,6 @@ private async void InitmyMap()
             DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
             return;
         }
-
-
-        /*
-        if (GlobalClass.m_LocationAddressId == 0 )
-        {
-            DisplayAlert("هشدار", "جایگاه (موقعیت مکانی) را انتخاب نکردی!", "ok");
-            return;
-
-        }
-        */
 
 
         if (GlobalClass.m_CustomerServiceItemView == null)
@@ -391,17 +347,15 @@ private async void InitmyMap()
 
         switch (GlobalClass.m_CustomerServiceItemView.ServiceType)
         {
-            case (byte)GlobalClass.enumServiceType.servicetype_Part :
-                //if (GlobalClass.m_CustomerServiceItemView.ServiceItemType == serviceitemtype_tiresale)
-                //if (GlobalClass.m_CustomerServiceItemView.tmp_Flag == "lubricant")
+            case (byte)GlobalClass.enumServiceType.servicetype_Part:
                 Navigation.PushAsync(new GetPart());
                 break;
             default:
-                    DisplayAlert("آگاهی", "این خدمت هنوز ارائه نشده است", "ok");
+                DisplayAlert("آگاهی", "این خدمت هنوز ارائه نشده است", "ok");
                 break;
         }
 
-       
+
     }
 
     private async void SearchBar_SearchButtonPressed(object sender, EventArgs e)
@@ -416,6 +370,8 @@ private async void InitmyMap()
         {
             // ۱. تلاش برای پیدا کردن مختصات از روی متن (Geocoding)
             var locations = await Geocoding.GetLocationsAsync(query);
+            // mylocation = await Geolocation.Default.GetLastKnownLocationAsync();
+
             var foundLocation = locations?.FirstOrDefault();
 
             if (foundLocation != null)
@@ -473,14 +429,66 @@ private async void InitmyMap()
         pickerCity.ItemsSource = new List<CityModel>(); // در ابتدا خالی باشد
     }
 
-    
-    private async  void pickerProvince_SelectedIndexChanged(object sender, EventArgs e)
+    private async Task<CityModel> GetCityFromLocation(decimal Latitude, decimal Longitude)
+    {
+        CityModel mycity= new CityModel();
+ 
+
+        try
+        {
+            mycity = await MyServiceController.GetCityFromLocation(Latitude, Longitude);
+
+            int provinceIndex = GlobalClass.m_AllProvinces.FindIndex(p => p.ProvinceId == mycity.ProvinceId);
+            pickerProvince.SelectedIndex = provinceIndex;
+            Task.Delay(300);
+
+
+                pickerCity.SelectedItem = mycity;
+
+        }
+        catch
+        {
+
+        }
+
+        return mycity;
+        /* 
+        try
+        {
+            var placemarks = await Microsoft.Maui.Devices.Sensors.Geocoding
+                .Default.GetPlacemarksAsync(location);
+
+            var placemark = placemarks?.FirstOrDefault();
+
+            if (placemark == null)
+                return "مکان یافت نشد";
+
+            string city = placemark.Locality ?? "";
+            string province = placemark.AdminArea ?? "";
+
+            if (string.IsNullOrWhiteSpace(city) &&
+                string.IsNullOrWhiteSpace(province))
+                return "مکان نامشخص";
+
+            return string.IsNullOrWhiteSpace(city)
+                ? province
+                : string.IsNullOrWhiteSpace(province)
+                    ? city
+                    : $"{city}، {province}";
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"Reverse geocoding error: {ex}");
+            return "خطا در تشخیص مکان";
+        }
+
+        */
+    }
+    private async void pickerProvince_SelectedIndexChanged(object sender, EventArgs e)
     {
         var selectedProvince = pickerProvince.SelectedItem as ProvinceModel;
 
-        
-
-        filteredcities =await MyServiceController.GetCitiesOfProvince( selectedProvince.ProvinceId);
+        filteredcities = await MyServiceController.GetCitiesOfProvince(selectedProvince.ProvinceId);
         pickerCity.ItemsSource = filteredcities;
         pickerCity.SelectedIndex = -1; // ریست کردن شهر
         txtAddress.Text = "";
@@ -489,16 +497,13 @@ private async void InitmyMap()
 
     private void pickerCity_SelectedIndexChanged(object sender, EventArgs e)
     {
+        
         // اینجا می‌توانید بر اساس شهر انتخاب شده، نقشه را به آن نقطه ببرید یا فیلتر کنید
         var selectedCity = pickerCity.SelectedItem as CityModel;
         if (selectedCity != null)
         {
             GlobalClass.m_CityId = selectedCity.CityId;
-            goToMap(decimal.ToDouble( selectedCity.Latitude.Value), decimal.ToDouble( selectedCity.Longitude.Value));
-            // logic for city selection...
 
-            txtAddress.Text = "";
-            txtPName.Text = "";
         }
     }
 }

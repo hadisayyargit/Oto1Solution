@@ -1,38 +1,56 @@
 <?xml version="1.0" encoding="utf-8" ?>
-    
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-
              x:Class="oto1.SplashPage"
-             BackgroundColor="#512BD4"
+             BackgroundColor="#FFE135" 
              NavigationPage.HasNavigationBar="False">
 
-    <Grid VerticalOptions="Center" HorizontalOptions="Center">
-        <VerticalStackLayout Spacing="20" HorizontalOptions="Center" VerticalOptions="Center">
+    <Grid x:Name="SplashContent">
+        <!-- لایه پس‌زمینه با یک گرادینت ملایم برای عمق دادن به صفحه -->
+        <BoxView BackgroundColor="#FDD835" Opacity="0.5" />
 
-            <Image Source="car2.gif" 
-                   WidthRequest="150" 
-                   HeightRequest="150" 
-                   Aspect="AspectFit" />
+        <VerticalStackLayout Spacing="25" 
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Center">
 
-            <toolkit:MediaElement     Source="car1.gif"     ShouldAutoPlay="True"     Aspect="AspectFit"  />
+            <!-- لوگو با انیمیشن بزرگ‌نمایی -->
+            <Frame x:Name="LogoFrame"
+                   Padding="0"
+                   HasShadow="True"
+                   CornerRadius="100"
+                   WidthRequest="160"
+                   HeightRequest="160"
+                   BorderColor="White"
+                   HorizontalOptions="Center">
+                <Image x:Name="LogoImage"
+                       Source="oto1dispatch.png"
+                       Aspect="AspectFill" />
+            </Frame>
 
-            <toolkit:MediaElement     Source="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"     ShouldAutoPlay="True"     Aspect="AspectFit"  />
-
-            <toolkit:MediaElement 
-    Source="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKMGpxxO9zO7Bq0/giphy.gif"
-    ShouldAutoPlay="True"          Aspect="AspectFit"    WidthRequest="200"    HeightRequest="200" />
-            
-            
-
-
-            <Label Text="در حال بارگذاری اطلاعات..." 
-                   TextColor="White" 
-                   FontSize="16" 
+            <!-- متن اصلی با فونت درشت و شیک -->
+            <Label x:Name="TitleLabel"
+                   Text="OTO1"
+                   FontSize="42"
+                   FontAttributes="Bold"
+                   TextColor="#333333"
                    HorizontalOptions="Center" />
+
+            <!-- زیرعنوان -->
+            <Label x:Name="SubTitleLabel"
+                   Text="سیستم هوشمند توزیع پیک"
+                   FontSize="18"
+                   TextColor="#5D4037"
+                   HorizontalOptions="Center" />
+
+            <!-- لودینگ ظریف و مدرن -->
+            <ActivityIndicator x:Name="LoadingIndicator"
+                             IsRunning="True"
+                             Color="#333333"
+                             WidthRequest="40"
+                             HeightRequest="40"
+                             Margin="0,20,0,0" />
 
         </VerticalStackLayout>
     </Grid>
-
 </ContentPage>

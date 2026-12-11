@@ -27,7 +27,7 @@
                         x:Name="collectionviewLocations"
                         HeightRequest="55"
                         SelectionMode="Single"
-                        SelectionChanged="collectionviewLocations_SelectionChanged"
+                        SelectionChanged="collectionviewLocations_SelectionChanged" 
                         BackgroundColor="#F0F2F5">
             <CollectionView.ItemsLayout>
                 <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
@@ -70,7 +70,7 @@
                 <Grid RowDefinitions="*, Auto">
                     <maps:Map x:Name="mymap"
                       Grid.Row="0"
-                      MapClicked="mymap_MapClicked" />
+                      MapClicked="MapClicked" />
 
                     <SearchBar Grid.Row="1"
                        Placeholder="جستجو در نقشه..."

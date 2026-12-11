@@ -3,109 +3,162 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
              x:Class="oto1.MapPage"
-             Title="نقشه" 
+             Title="مکان‌یابی"
              FlowDirection="RightToLeft"
-             BackgroundColor="#F0F2F5">
+             BackgroundColor="#F5F7FA">
 
-    <!-- اضافه کردن ScrollView برای قابلیت اسکرول در تبلت و گوشی‌های کوچک -->
-    <ScrollView>
-        <VerticalStackLayout Padding="5" Spacing="5">
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="0" RowSpacing="0">
 
-            <Label Text="کجا هستی؟" 
-                   HorizontalTextAlignment="Center" 
-                   FontSize="18" 
+        <!-- Header: عنوان و جستجو -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,15,20,10" Spacing="5" BackgroundColor="White">
+            <Label Text="کجا هستی؟"
+                   FontSize="20"
                    FontAttributes="Bold"
-                   TextColor="#333" />
+                   TextColor="#1A237E"
+                   HorizontalTextAlignment="Center" />
+            <Label Text="نقطه دقیق را روی نقشه انتخاب کنید یا از لیست استفاده کنید"
+                   FontSize="12"
+                   TextColor="Gray"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
 
-            <!-- لیست مکان‌های ذخیره شده -->
-            <!-- نکته: در اسکرول، CollectionView بهتر است ارتفاع مشخص داشته باشد یا در یک StackLayout قرار گیرد -->
-            <CollectionView BackgroundColor="Bisque" 
-                            x:Name="collectionviewLocations" 
-                            HeightRequest="50" 
-                            SelectionMode="Single"  
-                            SelectionChanged="collectionviewLocations_SelectionChanged">
-                <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Horizontal" VerticalItemSpacing="5" HorizontalItemSpacing="5" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <SwipeView>
-                            <SwipeView.BottomItems>
-                                <SwipeItems>
-                                    <SwipeItem BackgroundColor="Red" IconImageSource="delete_xxl" Clicked="SwipeItem_Clicked" />
-                                </SwipeItems>
-                            </SwipeView.BottomItems>
-                            <FlexLayout Margin="10">
-                                <Label Text="{Binding PName}" MinimumWidthRequest="150" VerticalOptions="Center"/>
-                                <BoxView WidthRequest="1" Color="DarkRed" Margin="5,0"/>
-                            </FlexLayout>
-                        </SwipeView>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
+        <!-- Quick Access: لیست مکان‌های ذخیره شده (به صورت Horizontal برای اشغال فضای کمتر) -->
+        <CollectionView Grid.Row="1"
+                        x:Name="collectionviewLocations"
+                        HeightRequest="55"
+                        SelectionMode="Single"
+                        SelectionChanged="collectionviewLocations_SelectionChanged" 
+                        BackgroundColor="#F0F2F5">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.BottomItems>
+                            <SwipeItems>
+                                <SwipeItem BackgroundColor="#FF5252"
+                                           Text="حذف"
+                                           Clicked="SwipeItem_Clicked" />
+                            </SwipeItems>
+                        </SwipeView.BottomItems>
 
-            <!-- بخش نقشه و جستجو -->
-            <Frame Padding="0" CornerRadius="15" HasShadow="True" IsClippedToBounds="True">
-                <VerticalStackLayout x:Name="stack1">
-                    <maps:Map x:Name="mymap" 
-                             
-                              HeightRequest="350" 
-                              MapClicked="mymap_MapClicked" />
+                        <Frame Margin="10,5" Padding="12,0" CornerRadius="20" 
+                               HasShadow="False" BorderColor="#E0E0E0" BackgroundColor="White">
+                            <Label Text="{Binding PName}"
+                                   VerticalOptions="Center"
+                                   FontSize="13"
+                                   TextColor="#333" />
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
-                    <SearchBar Placeholder="جستجو در نقشه" 
-                               SearchButtonPressed="SearchBar_SearchButtonPressed" 
-                               Margin="5" />
-                </VerticalStackLayout>
-            </Frame>
+        <!-- Main Content: نقشه و فرم آدرس -->
+        <Grid Grid.Row="2" RowDefinitions="*, Auto">
 
-            <!-- بخش انتخاب استان و شهر (فرم ورودی) -->
-            <Frame Padding="15" CornerRadius="15" HasShadow="True" BackgroundColor="White" BorderColor="#E0E0E0">
-                <Grid RowDefinitions="50,50" ColumnDefinitions=".25*,0.25*,.25*,.25*"  ColumnSpacing="5" RowSpacing="5">
+            <!-- نقشه -->
+            <Frame x:Name="mapFrame"
+           Grid.Row="0"
+           Margin="10"
+           Padding="0"
+           CornerRadius="20"
+           HasShadow="True"
+           IsClippedToBounds="True"
+           BorderColor="Transparent">
+                <Grid RowDefinitions="*, Auto">
+                    <maps:Map x:Name="mymap"
+                      Grid.Row="0"
+                      MapClicked="MapClicked" />
 
-                    <!-- استان -->
-                    <VerticalStackLayout Grid.Row="0" Grid.Column="0">
-                        <Label Text="استان" FontSize="12" TextColor="Gray" Margin="5,0"/>
-                        <Picker x:Name="pickerProvince" Title="انتخاب استان" 
-                                ItemsSource="{Binding allprovinces}" 
-                                ItemDisplayBinding="{Binding ProvinceName}"
-                                FontSize="14" TextColor="Black"
-                                SelectedIndexChanged="pickerProvince_SelectedIndexChanged" />
-                    </VerticalStackLayout>
-
-                    <!-- شهر -->
-                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="3">
-                        <Label Text="شهر" FontSize="12" TextColor="Gray" Margin="5,0"/>
-                        <Picker x:Name="pickerCity" Title="انتخاب شهر" 
-                                ItemsSource="{Binding filteredcities}" 
-                                ItemDisplayBinding="{Binding CityName}"
-                                FontSize="14" TextColor="Black"
-                                SelectedIndexChanged="pickerCity_SelectedIndexChanged" />
-                    </VerticalStackLayout>
-
-                    <!-- عنوان -->
-                    <Entry x:Name="txtPName" Placeholder="عنوان" 
-                           Grid.Row="1" Grid.Column="0" Margin="0,5"/>
-
-                    <!-- نشانی -->
-                    <Entry x:Name="txtAddress" Placeholder="نشانی دقیق" 
-                           Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5"/>
-
-                    <!-- دکمه افزودن -->
-                    <ImageButton x:Name="btnAddLocation" Grid.Row="1" Grid.Column="3" 
-                                 Source="star7_32.png" BackgroundColor="Transparent" 
-                                 VerticalOptions="End" Margin="5,0"
-                                 Clicked="btnAddLocation_Clicked" />
+                    <SearchBar Grid.Row="1"
+                       Placeholder="جستجو در نقشه..."
+                       Margin="10"
+                       BackgroundColor="White"
+                       SearchButtonPressed="SearchBar_SearchButtonPressed" />
                 </Grid>
             </Frame>
 
-            <!-- دکمه‌های کنترلی پایین -->
-            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20" Margin="0,10,0,20">
-                <Button x:Name="btnBeforeStep" Text="بازگشت" WidthRequest="140" CornerRadius="25"
-                        BackgroundColor="#E0E0E0" TextColor="Black" Clicked="btnBeforeStep_Clicked" />
-                <Button x:Name="btnSetDefaultAddress" Text="نشانی فعلی من است" WidthRequest="140" CornerRadius="25"
-                        BackgroundColor="#1A237E" TextColor="White" Clicked="btnSetCurrentAddress_Clicked" />
-            </HorizontalStackLayout>
+            <!-- فرم آدرس - اصلاح شده برای جلوگیری از تداخل -->
+            <Frame x:Name="addressFrame"
+           Grid.Row="1"
+           Margin="15,0,15,0" 
+           Padding="15"
+           CornerRadius="20"
+           HasShadow="True"
+           BackgroundColor="White"
+           VerticalOptions="End">
+                <!-- این باعث می‌شود فرم به انتهای فضای نقشه بچسبد -->
 
-        </VerticalStackLayout>
-    </ScrollView>
+                <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10">
+                    <!-- ردیف اول: استان و شهر -->
+                    <Grid Grid.Row="0" ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="استان" FontSize="11" TextColor="Gray" Margin="5,0" />
+                            <Picker x:Name="pickerProvince" 
+                            Title="انتخاب استان"
+                            ItemsSource="{Binding allprovinces}"
+                            ItemDisplayBinding="{Binding ProvinceName}" SelectedIndexChanged="pickerProvince_SelectedIndexChanged"
+                            FontSize="14"
+                            TextColor="#333" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="شهر" FontSize="11" TextColor="Gray" Margin="5,0" />
+                            <Picker x:Name="pickerCity"
+                            Title="انتخاب شهر"
+                            ItemsSource="{Binding filteredcities}"
+                            ItemDisplayBinding="{Binding CityName}"
+                                    SelectedIndexChanged="pickerCity_SelectedIndexChanged"
+                            FontSize="14"
+                            TextColor="#333" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- ردیف دوم: عنوان و نشانی -->
+                    <Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <Entry x:Name="txtPName"
+                       Placeholder="عنوان"
+                       Grid.Column="0"
+                       FontSize="14" />
+
+                        <Entry x:Name="txtAddress"
+                       Placeholder="نشانی دقیق"
+                       Grid.Column="1"
+                       FontSize="14" />
+                    </Grid>
+
+                    <!-- دکمه ذخیره در فرم -->
+                    <Button Grid.Row="2"
+                    x:Name="btnAddLocation"
+                    Text="ذخیره مکان"
+                    BackgroundColor="#1A237E"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="40"
+                    FontSize="13"
+                    Clicked="btnAddLocation_Clicked" />
+                </Grid>
+            </Frame>
+        </Grid>
+
+
+        <!-- Footer Buttons: دکمه‌های پایین صفحه -->
+        <Grid Grid.Row="3" ColumnDefinitions="*, *" ColumnSpacing="15" Padding="20,10,20,25" BackgroundColor="Transparent">
+            <Button x:Name="btnBeforeStep"
+                    Grid.Column="0"
+                    Text="بازگشت"
+                    BackgroundColor="Transparent"
+                    TextColor="#757575"
+                    BorderColor="#BDBDBD"
+                    BorderWidth="1"
+                    CornerRadius="25"
+                    Clicked="btnBeforeStep_Clicked" />
+
+            <Button x:Name="btnSetDefaultAddress" Text="نشانی فعلی من است" WidthRequest="140" CornerRadius="25"  Grid.Column="1"
+         BackgroundColor="#1A237E" TextColor="White" Clicked="btnSetCurrentAddress_Clicked" />
+        </Grid>
+
+    </Grid>
 </ContentPage>

@@ -2,56 +2,116 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.MyProfile"
-             Title="MyProfile" FlowDirection="RightToLeft">
+             Title="پروفایل من"
+             FlowDirection="RightToLeft">
 
     <ContentPage.ToolbarItems>
+        <ToolbarItem Text="نشانی من"
+                     Order="Secondary"
+                     Priority="3"
+                     Clicked="mnuMyLocation_Clicked" />
 
-        <ToolbarItem Text="نشانی من"               Order="Secondary" Priority="3" Clicked="mnuMyLocation_Clicked"/>
-        <ToolbarItem Text="موجودیهای انبار"               Order="Secondary" Priority="4" Clicked="mnuVendor_Part_Clicked"/>
-        <ToolbarItem Text="آگاهیها"  Order="Secondary" Priority="5" />
-        <ToolbarItem Text="اصلاح مشخصات من"            Order="Secondary" Priority="6" Clicked="mnuProfileEdit_Clicked"/>
-        <ToolbarItem Text="تغییر گذرواژه"             Order="Secondary" Priority="7" Clicked="mnuPassword_Clicked"/>
-        <ToolbarItem Text="کیف پول"                Order="Secondary" Priority="7" Clicked="mnuWallet_Clicked"/>
-        <ToolbarItem Text="تراکنش حسابها"                Order="Secondary" Priority="7" />
+        <ToolbarItem Text="موجودی‌های انبار"
+                     Order="Secondary"
+                     Priority="4"
+                     Clicked="mnuVendor_Part_Clicked" />
+
+        <ToolbarItem Text="آگاهی‌ها"
+                     Order="Secondary"
+                     Priority="5" />
+
+        <ToolbarItem Text="اصلاح مشخصات من"
+                     Order="Secondary"
+                     Priority="6"
+                     Clicked="mnuProfileEdit_Clicked" />
+
+        <ToolbarItem Text="تغییر گذرواژه"
+                     Order="Secondary"
+                     Priority="7"
+                     Clicked="mnuPassword_Clicked" />
+
+        <ToolbarItem Text="کیف پول"
+                     Order="Secondary"
+                     Priority="8"
+                     Clicked="mnuWallet_Clicked" />
+
+        <ToolbarItem Text="تراکنش حساب‌ها"
+                     Order="Secondary"
+                     Priority="9" />
     </ContentPage.ToolbarItems>
 
-    
-    
-    
-    <Grid RowDefinitions="auto,auto,auto" ColumnDefinitions=".40*,.60*"  Margin="10">
-        <Label Text="" Grid.Row="1" Grid.Column="0" x:Name="labelUsername"></Label>
-        <Image Source="user5.png" x:Name="imgUser" Grid.Row="0" Grid.Column="1"/>
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+        <!-- سربرگ پروفایل -->
+            <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="20" StrokeShape="RoundRectangle 20" BackgroundColor="White">
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="20">
+                    <Border Grid.Column="1"
+                    WidthRequest="88"
+                    HeightRequest="88"
+                    StrokeShape="RoundRectangle 44"
+                    Padding="0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center">
 
-        <!--<Picker x:Name="pickerLocales"   Grid.Row="2" Grid.ColumnSpan="2" Title="locales"  ItemsSource="{Binding languageList}" ></Picker>-->
-        
-        <Frame Grid.Row="2" Grid.ColumnSpan="2" IsVisible="False" x:Name="frameProfile" >
-            <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" ColumnDefinitions=".30*,.70*" Padding="10" >
-                <Button Text="انتخاب عکس..."     Grid.Row="0" Grid.Column="1"  HorizontalOptions="End" BackgroundColor="DarkSlateGray" Clicked="btnSelectImage_Clicked"/>
-                <Label Text="نام پارسی"          Grid.Row="1" Grid.Column="0"/>
-                <Entry x:Name="txtFName"         Grid.Row="1" Grid.Column="1"   Text="{Binding FName}" FlowDirection="RightToLeft"  />
-                <Label Text="نام لاتین"           Grid.Row="2" Grid.Column="0"/>
-                <Entry x:Name="txtLName"         Grid.Row="2" Grid.Column="1"  Text="{Binding LName}" FlowDirection="LeftToRight"/>
-                <Label Text="تلفن همراه"         Grid.Row="3" Grid.Column="0"/>
-                <Entry x:Name="txtMobile"        Grid.Row="3" Grid.Column="1" Text="{Binding Mobilephone}" FlowDirection="LeftToRight"/>
-                <Label Text="تلفن"               Grid.Row="4" Grid.Column="0"/>
-                <Entry x:Name="txtTelephone" Grid.Row="4" Grid.Column="1" Text="{Binding Telephone}" FlowDirection="LeftToRight"/>
+                        <Image x:Name="imgUser"
+                       Source="user5.png"
+                       Aspect="AspectFill" />
+                    </Border>
 
-                <Button Text="تایید"             Grid.Row="5" Grid.Column="0" Clicked="btnUpdateVendor_Clicked" />
-                <Button Text="انصراف"            Grid.Row="5" Grid.Column="1" Clicked="btnCancel_Clicked" BackgroundColor="Maroon" WidthRequest="180" />
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                        <Label x:Name="labelUsername" FontSize="20" FontAttributes="Bold" TextColor="#1A237E" Text="نام کاربری" />
+                        <Label Text="مدیریت حساب کاربری" FontSize="12" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+
+        <!-- فرم ویرایش پروفایل -->
+        <Border x:Name="frameProfile" IsVisible="False" Stroke="#1A237E" StrokeThickness="1" Padding="20" StrokeShape="RoundRectangle 20" BackgroundColor="White">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="ویرایش مشخصات" FontSize="16" FontAttributes="Bold" TextColor="#1A237E" HorizontalOptions="Center" Margin="0,0,0,10"/>
+
+                <Button Text="انتخاب عکس پروفایل" FontSize="12" BackgroundColor="#E8EAF6" TextColor="#1A237E" CornerRadius="10" HeightRequest="35" Clicked="btnSelectImage_Clicked" />
+
+                <BoxView HeightRequest="1" Color="#F0F0F0" />
+
+                <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions=".3*,.7*" ColumnSpacing="10" RowSpacing="12">
+                    <Label Text="نام" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
+                    <Entry x:Name="txtFName" Grid.Row="0" Grid.Column="1" Text="{Binding PName}" Placeholder="مثلا: علی" FlowDirection="RightToLeft" />
+
+                    <Label Text="تلفن" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
+                    <Entry x:Name="txtLName" Grid.Row="1" Grid.Column="1" Text="{Binding Telephone}"  FlowDirection="LeftToRight" />
+
+                    <Label Text="تلفن همراه" Grid.Row="2" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
+                    <Entry x:Name="txtMobile" Grid.Row="2" Grid.Column="1" Text="{Binding Mobilephone}" Placeholder="0912..." FlowDirection="LeftToRight" />
+
             </Grid>
-        </Frame>
 
-        <Frame Grid.Row="2" Grid.ColumnSpan="2" IsVisible="False" x:Name="framePassword" >
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,10,0,0">
+                    <Button Text="تایید تغییرات" Grid.Column="0" Clicked="btnUpdateVendor_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="10" HeightRequest="45" FontAttributes="Bold" />
+                    <Button Text="انصراف" Grid.Column="1" Clicked="btnCancel_Clicked" BackgroundColor="#F5F5F5" TextColor="#D32F2F" CornerRadius="10" HeightRequest="45" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
 
-            <Grid RowDefinitions="auto,auto,auto,auto" ColumnDefinitions=".50*,.50*" Padding="10" >
-                <Entry x:Name="txtPassword" Placeholder="گذرواژه قدیم"              IsPassword="True"  Grid.Row="0" FlowDirection="LeftToRight"/>
-                <Entry x:Name="txtNewPassword" Placeholder="گذرواژه جدید"           IsPassword="True"  Grid.Row="1" FlowDirection="LeftToRight"/>
-                <Entry x:Name="txtConfirmPassword" Placeholder="تکرار گذرواژه جدید" IsPassword="True"  Grid.Row="2" FlowDirection="LeftToRight"/>
+        <!-- فرم تغییر رمز عبور -->
+        <Border x:Name="framePassword" IsVisible="False" Stroke="#1A237E" StrokeThickness="1" Padding="20" StrokeShape="RoundRectangle 20" BackgroundColor="White">
+            <VerticalStackLayout Spacing="15">
+                <Label Text="تغییر رمز عبور" FontSize="16" FontAttributes="Bold" TextColor="#1A237E" HorizontalOptions="Center" Margin="0,0,0,10"/>
 
-                <Button Text="تایید"             Grid.Row="3" Grid.Column="0" Clicked="btnSavePassword_Clicked" />
-                <Button Text="انصراف"            Grid.Row="3" Grid.Column="1" Clicked="btnCancel_Clicked" BackgroundColor="Maroon" />
-            </Grid>
-        </Frame>
-    </Grid>
+                <VerticalStackLayout Spacing="12">
+                    <Entry x:Name="txtPassword" Placeholder="گذرواژه فعلی" IsPassword="True" FlowDirection="LeftToRight" />
+                    <Entry x:Name="txtNewPassword" Placeholder="گذرواژه جدید" IsPassword="True" FlowDirection="LeftToRight" />
+                    <Entry x:Name="txtConfirmPassword" Placeholder="تکرار گذرواژه جدید" IsPassword="True" FlowDirection="LeftToRight" />
+                </VerticalStackLayout>
 
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,10,0,0">
+                    <Button Text="ذخیره" Grid.Column="0" Clicked="btnSavePassword_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="10" HeightRequest="45" FontAttributes="Bold" />
+                    <Button Text="انصراف" Grid.Column="1" Clicked="btnCancel_Clicked" BackgroundColor="#F5F5F5" TextColor="#D32F2F" CornerRadius="10" HeightRequest="45" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

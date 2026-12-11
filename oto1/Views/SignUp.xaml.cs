@@ -58,6 +58,8 @@ public partial class SignUp : ContentPage
                     customer1.FName = txtFName.Text;
                     customer1.LName = txtLName.Text;
                     customer1.UserId = txtUsername.Text;
+                    customer1.NationalCode=txtNationnalCode.Text;
+                    customer1.Mobilephone=txtMobile.Text;
                     /*
                     ///روش قدیم: ذخیره تصویر در جدول
                     if (m_imageBytes != null)
@@ -66,38 +68,38 @@ public partial class SignUp : ContentPage
                     }
                     */
 
-
-
-
                     newcustomer = await this.MyServiceController.AddCustomer(customer1);
+
+                    await Task.Delay(1000);
+
 
                     if (newcustomer != null)
                     {
+                        if (m_imageBytes != null && m_imageBytes.Length > 0)
+                        {
+
+                            string filename = $"c{newcustomer.CustomerId.ToString()}.png";
+
+                            string resultUpload = await this.MyServiceController.UploadImageAsync(m_imageBytes, "customer", filename);
+
+                            if (resultUpload.StartsWith("Error") || resultUpload.StartsWith("Exception"))
+                            {
+                                await Shell.Current.DisplayAlert("خطا در آپلود", resultUpload, "OK");
+                            }
+                            else
+                            {
+                                string imagePathForDb = resultUpload;
+                            }
+                        }
 
 
-
-                        ///بارگذاری تصویر به جای ذخیره در جدول
-                        //string resultUpload = "";
-                        //using (var memoryStream = new MemoryStream())
-                        //{
-
-                        //    Stream stream2 = new MemoryStream();
-                        //    stream2.WriteAsync(m_imageBytes, 0, m_imageBytes.Length);
-
-                        //    await m_stream.CopyToAsync(memoryStream);
-
-                        //    memoryStream.Position = 0;
-
-                        //    resultUpload = await this.MyServiceController.UploadImageAsync(memoryStream, "Customer");
-
-
-                        //}
 
                         flagsuccessfull = true;
                         await DisplayAlert("پیام", "تبریک: ثبت نامت انجام شد", "قبول");
                         //await DisplayAlert("", newLoc.Id.ToString(), "ok");
 
-                       // UploadImage();
+                        // UploadImage();
+                        ((AppShell)App.Current.MainPage).SwitchtoTab("tabHome");
 
                         await Navigation.PopAsync();
                     }

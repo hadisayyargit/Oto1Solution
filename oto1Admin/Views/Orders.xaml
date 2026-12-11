@@ -3,73 +3,150 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:dg="clr-namespace:Maui.DataGrid;assembly=Maui.DataGrid"
              xmlns:persian="clr-namespace:MauiPersianToolkit.Controls;assembly=MauiPersianToolkit"
-             x:Class="oto1.Orders" Title="سفارشات" FlowDirection="RightToLeft">
-
+             x:Class="oto1.Orders" 
+             Title="سفارشات" 
+             FlowDirection="RightToLeft"
+             BackgroundColor="#0A192F">
+    <!-- سرمه‌ای اصلی -->
 
     <ScrollView>
+        <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" 
+              ColumnDefinitions="*,*" 
+              RowSpacing="12" 
+              Padding="15" 
+              Margin="5">
 
-    <Grid RowDefinitions="Auto, Auto, Auto,auto, auto, Auto" ColumnDefinitions="*,*" RowSpacing="6" Padding="8" Margin="5">
+            <ActivityIndicator x:Name="activityIndicator" 
+                               Grid.Row="0" 
+                               Grid.ColumnSpan="2" 
+                               IsVisible="False" 
+                               IsRunning="False" 
+                               Color="#64FFDA" />
 
-        <ActivityIndicator x:Name="activityIndicator" Grid.Row="0" Grid.ColumnSpan="2" IsVisible="False" IsRunning="False" Color="BlueViolet" />
+            <!-- بخش فیلتر تاریخ - سرمه‌ای متمایز (روشن‌تر از پس‌زمینه) -->
+            <Frame Grid.Row="1" Grid.ColumnSpan="2" 
+                   BackgroundColor="#172A45" 
+                   Padding="12" 
+                   CornerRadius="12" 
+                   HasShadow="True"
+                   BorderColor="#233554">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <persian:DatePicker Grid.Column="0" 
+                                        PlaceHolder="تاریخ شروع" 
+                                        SelectedPersianDate="{Binding PersianBeginDate}"  
+                                        x:Name="dtPickerBegin" 
+                                        CalendarOption="{Binding CalendarOption}" 
+                                        DisplayFormat="yyyy/MM/dd"                          
+                                        OnChangeDateCommand="{Binding OnChangeDateCommand}"
+                                        TextColor="White"
+                                        BackgroundColor="#1D3557" />
 
-        <!-- بخش فیلتر تاریخ (ردیف ۱) -->
+                    <persian:DatePicker Grid.Column="1" 
+                                        PlaceHolder="تاریخ پایان" 
+                                        SelectedPersianDate="{Binding PersianDate}"  
+                                        x:Name="dtPickerEnd" 
+                                        CalendarOption="{Binding CalendarOption}" 
+                                        DisplayFormat="yyyy/MM/dd"    
+                                        OnChangeDateCommand="{Binding OnChangeDateCommand}"
+                                        TextColor="White"
+                                        BackgroundColor="#1D3557" />
+                </Grid>
+            </Frame>
 
-                <persian:DatePicker PlaceHolder="تاریخ شروع" SelectedPersianDate="{Binding PersianBeginDate}"  x:Name="dtPickerBegin" Grid.Row="1"  Grid.Column="0"
-                        CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd"                          OnChangeDateCommand="{Binding OnChangeDateCommand}"    />
+            <!-- بخش وضعیت و پاک کردن فیلتر -->
+            <Grid Grid.Row="2" ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                <Picker x:Name="pickerServiceStatus" 
+                        Title="وضعیت سفارش..." 
+                        ItemsSource="{Binding servicestatuslist}" 
+                        ItemDisplayBinding="{Binding FName}" 
+                        SelectedIndexChanged="pickerServiceStatus_SelectedIndexChanged"
+                        BackgroundColor="#172A45"
+                        TextColor="White"
+                        HeightRequest="45" />
 
-            <persian:DatePicker PlaceHolder="تاریخ پایان" SelectedPersianDate="{Binding PersianDate}"  x:Name="dtPickerEnd" Grid.Row="1"  Grid.Column="1"
-                        CalendarOption="{Binding CalendarOption}" DisplayFormat="yyyy/MM/dd"    OnChangeDateCommand="{Binding OnChangeDateCommand}"    />
+                <Button Grid.Column="1" 
+                        Text="پاک کردن" 
+                        Clicked="btnClear_Clicked" 
+                        BackgroundColor="#30363D" 
+                        TextColor="#F0F6FC" 
+                        FontSize="12"
+                        HeightRequest="45"
+                        Padding="15,0" />
+            </Grid>
 
-        <Picker x:Name="pickerServiceStatus" Title="وضعیت سفارش:" Grid.Row="2"  Grid.ColumnSpan="2" ItemsSource="{Binding servicestatuslist}" ItemDisplayBinding="{Binding FName}" SelectedIndexChanged="pickerServiceStatus_SelectedIndexChanged" ></Picker>
+            <!-- بخش جستجو -->
+            <SearchBar x:Name="sbSearch"
+                       Grid.Row="3" 
+                       Grid.ColumnSpan="2"
+                       Placeholder="جستجو در سفارشات..."
+                       PlaceholderColor="#8892B0"
+                       TextColor="White"
+                       BackgroundColor="#172A45" />
 
-        <Button Text="پاک کردن فیلترها" Grid.Row="2" Grid.Column="1" Clicked="btnClear_Clicked" HorizontalOptions="End"></Button>
+            <!-- بخش جدول - با پس‌زمینه متمایز -->
+            <Frame Grid.Row="4" Grid.ColumnSpan="2" 
+                   Padding="0" 
+                   CornerRadius="8" 
+                   BackgroundColor="#112240" 
+                   BorderColor="#233554"
+                   HasShadow="True">
+                <ScrollView Orientation="Horizontal" ScaleX="-1">
+                    <dg:DataGrid x:Name="grdOrders"   
+                                 PullToRefreshCommand="{Binding RefreshCommand}"   
+                                 IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" 
+                                 ScaleX="-1">
 
-            <!--<Button Grid.Column="2"                   Text="اعمال"                      Clicked="btnApplyFilter_Clicked"                     VerticalOptions="Center"                     HeightRequest="40"/>-->
+                        <dg:DataGrid.Columns>
+                            <dg:DataGridColumn Title="شماره" PropertyName="ServiceId"  Width="70" />
+                            <dg:DataGridColumn Title="مشتری" PropertyName="CustomerName" Width="80"/>
 
-        
-        <SearchBar x:Name="sbSearch"
-                   Grid.Row="3" Grid.Column="0"
-                   Placeholder="جستجو بر اساس نام مشتری یا شماره سفارش"
-                   TextChanged="sbSearch_TextChanged" />
+                            <dg:DataGridColumn Title="" PropertyName="CustomerThumbnailPhotoFile" Width="50">
+                                <dg:DataGridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding}" HorizontalOptions="Center" VerticalOptions="Center" Aspect="AspectFill" HeightRequest="50" WidthRequest="50" />
+                                    </DataTemplate>
+                                </dg:DataGridColumn.CellTemplate>
+                            </dg:DataGridColumn>
 
-        <ScrollView Grid.Row="4" Grid.ColumnSpan="2"  Orientation="Horizontal" HorizontalScrollBarVisibility="Default" ScaleX="-1">
-            <dg:DataGrid x:Name="grdOrders"   PullToRefreshCommand="{Binding RefreshCommand}"   IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" ScaleX="-1" >
+                            <dg:DataGridColumn Title="نوع" PropertyName="ServiceTypeName" Width="120"/>
+                            <dg:DataGridColumn Title="تاریخ" PropertyName="TicketDateTimeJalali" Width="70"/>
+                            <dg:DataGridColumn Title="وضعیت" PropertyName="ServiceStatusName" Width="120" />
+                            <dg:DataGridColumn Title="تامین‌کننده" PropertyName="VendorName" Width="70"/>
 
-            <dg:DataGrid.Columns>
-                <dg:DataGridColumn Title="شماره سفارش" PropertyName="ServiceId"  Width="80" />
-                <dg:DataGridColumn Title="نام مشتری" PropertyName="CustomerName" Width="80"/>
-                
-                <dg:DataGridColumn Title="" PropertyName="CustomerThumbnailPhotoFile" SortingEnabled="False" Width="50">
-                    <dg:DataGridColumn.CellTemplate>
-                        <DataTemplate>
-                            <Image Source="{Binding}" HorizontalOptions="Center" VerticalOptions="Center" Aspect="AspectFit" HeightRequest="60" />
-                        </DataTemplate>
-                    </dg:DataGridColumn.CellTemplate>
-                </dg:DataGridColumn>
-                
-                <dg:DataGridColumn Title="نوع سفارش" PropertyName="ServiceTypeName" Width="150"/>
-                <dg:DataGridColumn Title="تاریخ" PropertyName="TicketDateTimeJalali" Width="70"/>
-                <dg:DataGridColumn Title="وضعیت" PropertyName="ServiceStatusName" Width="150" StringFormat="{}{0:0.00}" />
-                <dg:DataGridColumn Title="تامین کننده" PropertyName="VendorName" Width="70"/>
+                            <dg:DataGridColumn Title="" PropertyName="." Width="60">
+                                <dg:DataGridColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Text="اقلام" 
+                                                BackgroundColor="#64FFDA" 
+                                                TextColor="#0A192F" 
+                                                FontSize="10"
+                                                Clicked="btnOrderItem_Clicked" />
+                                    </DataTemplate>
+                                </dg:DataGridColumn.CellTemplate>
+                            </dg:DataGridColumn>
+                        </dg:DataGrid.Columns>
+                    </dg:DataGrid>
+                </ScrollView>
+            </Frame>
 
-                    <dg:DataGridColumn Title="" PropertyName="." Width="60" FilteringEnabled="False">
-                    <dg:DataGridColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Text="اقلام" BackgroundColor="LightSkyBlue" Clicked="btnOrderItem_Clicked" />
-                        </DataTemplate>
-                    </dg:DataGridColumn.CellTemplate>
-                </dg:DataGridColumn>
-            </dg:DataGrid.Columns>
-        </dg:DataGrid>
-        </ScrollView>
-     
-        <HorizontalStackLayout Grid.Row="5"            Grid.ColumnSpan="2"                    HorizontalOptions="Center"                                Spacing="12">
-            <Button x:Name="btnPrevious" Text="قبلی" Clicked="btnPrevious_Clicked" />
-            <Label x:Name="lblPage" Text="صفحه ۱" VerticalOptions="Center" />
-            <Button x:Name="btnNext" Text="بعدی" Clicked="btnNext_Clicked" />
-        </HorizontalStackLayout>
+            <!-- بخش ناوبری -->
+            <HorizontalStackLayout Grid.Row="5"            
+                                   Grid.ColumnSpan="2"                    
+                                   HorizontalOptions="Center"                                
+                                   Spacing="20">
+                <Button x:Name="btnPrevious" Text="قبلی" Clicked="btnPrevious_Clicked" 
+                        BackgroundColor="#1D3557" TextColor="White" WidthRequest="80" />
 
-    </Grid>
+                <Label x:Name="lblPage" Text="صفحه ۱" 
+                       VerticalOptions="Center" 
+                       TextColor="#CCD6F6" 
+                       FontSize="16" 
+                       FontAttributes="Bold"/>
 
+                <Button x:Name="btnNext" Text="بعدی" Clicked="btnNext_Clicked" 
+                        BackgroundColor="#1D3557" TextColor="White" WidthRequest="80" />
+            </HorizontalStackLayout>
+
+        </Grid>
     </ScrollView>
 </ContentPage>

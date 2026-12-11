@@ -22,12 +22,13 @@ public partial class Orders : ContentPage
         dtPickerBegin.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
         dtPickerEnd.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
         // dtPickerBegin.SelectedPersianDate = "1405/09/06";
+        RefreshForm();
     }
 
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        RefreshForm();
+        //RefreshForm();
         
     }
 
@@ -105,6 +106,7 @@ public partial class Orders : ContentPage
 
         collectionviewOrders.ItemsSource = myGroupServices;
 
+        await Task.Delay(200);
         activityIndicator.IsRunning = false;
         activityIndicator.IsVisible = false;
     }

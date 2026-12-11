@@ -43,11 +43,11 @@
                     <BoxView HeightRequest="1" Color="#F0F0F0" />
 
                     <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions=".3*,.7*" ColumnSpacing="10" RowSpacing="12">
-                        <Label Text="نام پارسی" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
+                        <Label Text="نام" Grid.Row="0" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
                         <Entry x:Name="txtFName" Grid.Row="0" Grid.Column="1" Text="{Binding FName}" Placeholder="مثلا: علی" FlowDirection="RightToLeft" />
 
-                        <Label Text="نام لاتین" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
-                        <Entry x:Name="txtLName" Grid.Row="1" Grid.Column="1" Text="{Binding LName}" Placeholder="e.g. Ali" FlowDirection="LeftToRight" />
+                        <Label Text="نام خانوادگی" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
+                        <Entry x:Name="txtLName" Grid.Row="1" Grid.Column="1" Text="{Binding LName}"  FlowDirection="LeftToRight" />
 
                         <Label Text="تلفن همراه" Grid.Row="2" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
                         <Entry x:Name="txtMobile" Grid.Row="2" Grid.Column="1" Text="{Binding Mobilephone}" Placeholder="0912..." FlowDirection="LeftToRight" />

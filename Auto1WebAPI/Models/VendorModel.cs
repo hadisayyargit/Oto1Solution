@@ -11,11 +11,6 @@ namespace Auto1API.Models
         public string? UserId { get; set; }
         public string? Telephone { get; set; }
         public string? Mobilephone { get; set; }
-
-        [Column(TypeName = "timestamp")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-        [MaxLength(8)]
-        public byte[]? Timestamp1 { get; set; }
         
     }
 }

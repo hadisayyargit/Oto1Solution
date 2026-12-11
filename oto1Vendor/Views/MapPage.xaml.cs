@@ -17,8 +17,6 @@ public partial class MapPage : ContentPage
     List<CityModel> filteredcities = new List<CityModel>();
     public long? LocationAddressId { get; set; }
 
-
-
     public MapPage()
     {
         InitializeComponent();
@@ -41,7 +39,7 @@ public partial class MapPage : ContentPage
 
         goToMap(35.6891975, 51.3889736);
 
-        Content = stack1;
+      //  Content = stack1;
     }
 
     void goToMap(double Latitude, double Longitude)
@@ -103,7 +101,7 @@ public partial class MapPage : ContentPage
         FillLocationCollection();
     }
 
-    private void mymap_MapClicked(object sender, MapClickedEventArgs e)
+    private async void MapClicked(object sender, MapClickedEventArgs e)
     {
 
         Pin pin = new Pin
@@ -123,29 +121,30 @@ public partial class MapPage : ContentPage
         GlobalClass.m_Latitude = Convert.ToDecimal(e.Location.Latitude);
         GlobalClass.m_Longitude = Convert.ToDecimal(e.Location.Longitude);
         txtPName.Text = "";
+        CityModel result = await GetCityFromLocation(GlobalClass.m_Latitude.Value, GlobalClass.m_Longitude.Value);
+        collectionviewLocations.SelectedItem = null;
     }
 
     private async void btnAddLocation_Clicked(object sender, EventArgs e)
     {
-
-        if (txtPName.Text == null || txtPName.Text == "")
-        {
-            await DisplayAlert("خطا", "عنوان یا نشانی را وارد کن", "ok");
-            return;
-        }
-
-        if (pickerCity.SelectedIndex==-1)
-        {
-            await DisplayAlert("خطا", "شهر را وارد کن", "ok");
-            return;
-        }
-
-        int cityid = ((CityModel)pickerCity.ItemsSource[pickerCity.SelectedIndex]).CityId;
-
         if (NetClass.CheckNetConnection() == false)
         {
             await DisplayAlert("پیام", "Internet Connection Fail", "ok");
         }
+
+        if (txtPName.Text == null || txtPName.Text == "")
+        {
+            await DisplayAlert("خطا", "عنوان نشانی را وارد کن", "ok");
+            return;
+        }
+
+        if (pickerCity.SelectedItem == null)
+        {
+            await DisplayAlert("خطا", "شهر را انتخاب کن", "ok");
+            return;
+        }
+
+        int cityid = ((CityModel)pickerCity.ItemsSource[pickerCity.SelectedIndex]).CityId;
 
         LocationAddressModel loc1 = new LocationAddressModel();
         LocationAddressModel newLoc = new LocationAddressModel();
@@ -190,11 +189,6 @@ public partial class MapPage : ContentPage
             collectionviewLocations.ItemsSource = myLocationList;
         }
 
-
-        if (GlobalClass.m_MapSelected)
-        {
-
-        }
     }
 
     private async void SwipeItem_Clicked(object sender, EventArgs e)
@@ -274,9 +268,9 @@ public partial class MapPage : ContentPage
         mymap.Pins.Clear();
         mymap.Pins.Add(pin);
         goToMap(latitude1, longitude1);
+
+        GetCityFromLocation(GlobalClass.m_Latitude.Value, GlobalClass.m_Longitude.Value);
     }
-
-
 
     private async void SearchBar_SearchButtonPressed(object sender, EventArgs e)
     {
@@ -291,7 +285,6 @@ public partial class MapPage : ContentPage
             // ۱. تلاش برای پیدا کردن مختصات از روی متن (Geocoding)
             var locations = await Geocoding.GetLocationsAsync(query);
             // mylocation = await Geolocation.Default.GetLastKnownLocationAsync();
-
 
             var foundLocation = locations?.FirstOrDefault();
 
@@ -382,12 +375,34 @@ public partial class MapPage : ContentPage
         pickerCity.ItemsSource = new List<CityModel>(); // در ابتدا خالی باشد
     }
 
+    private async Task<CityModel> GetCityFromLocation(decimal Latitude, decimal Longitude)
+    {
+        CityModel mycity = new CityModel();
 
+
+        try
+        {
+            mycity = await MyServiceController.GetCityFromLocation(Latitude, Longitude);
+
+            int provinceIndex = GlobalClass.m_AllProvinces.FindIndex(p => p.ProvinceId == mycity.ProvinceId);
+            pickerProvince.SelectedIndex = provinceIndex;
+            Task.Delay(300);
+
+
+            pickerCity.SelectedItem = mycity;
+
+        }
+        catch
+        {
+
+        }
+
+        return mycity;
+
+    }
     private async void pickerProvince_SelectedIndexChanged(object sender, EventArgs e)
     {
         var selectedProvince = pickerProvince.SelectedItem as ProvinceModel;
-
-
 
         filteredcities = await MyServiceController.GetCitiesOfProvince(selectedProvince.ProvinceId);
         pickerCity.ItemsSource = filteredcities;
@@ -402,10 +417,7 @@ public partial class MapPage : ContentPage
         if (selectedCity != null)
         {
             GlobalClass.m_CityId = selectedCity.CityId;
-            goToMap(decimal.ToDouble(selectedCity.Latitude.Value), decimal.ToDouble(selectedCity.Longitude.Value));
-
-            txtAddress.Text = "";
-            txtPName.Text = "";
+      
         }
     }
 }

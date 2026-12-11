@@ -2,50 +2,79 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.HomePage"
-             Title="صفحه اول" FlowDirection="RightToLeft"  >
-    <!-- BackgroundColor="Bisque"
+             Title="صفحه اصلی" 
+             FlowDirection="RightToLeft"
+             BackgroundColor="#FFFDE7">
+    <!-- پس‌زمینه زرد بسیار ملایم (Creamy Yellow) -->
 
-Khaki
-
-LightGreen
-Salmon
-
-
-    -->
     <VerticalStackLayout
-            Spacing="20"
-            Padding="30,10"
-            VerticalOptions="Start">
+            Spacing="25"
+            Padding="30,40"
+            VerticalOptions="Center">
 
-        <Image Source="oto1dispatch.png" 
-                                       Aspect="AspectFill"
-                                       HeightRequest="200"
-                                       WidthRequest="200"
-                                       HorizontalOptions="Center" />
+        <!-- لوگو با سایه ملایم -->
+        <Frame Padding="0" 
+               HasShadow="True" 
+               CornerRadius="100" 
+               BorderColor="#FDD835"
+               WidthRequest="180" 
+               HeightRequest="180"
+               HorizontalOptions="Center">
+            <Image Source="oto1dispatch.png" 
+                   Aspect="AspectFill"
+                   HeightRequest="180"
+                   WidthRequest="180" />
+        </Frame>
+
+        <!-- عنوان اصلی -->
         <Label
                 Text="OTO1"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="32"
+                FontSize="40"
+                FontAttributes="Bold"
+                TextColor="#FBC02D" 
                 HorizontalOptions="Center" />
 
-        
-        <Label
+        <!-- توضیحات -->
+        <VerticalStackLayout Spacing="5">
+            <Label
+                    Text="بازارگاه خدمات یکپارچه خودرویی"      
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="#795548" 
+                    HorizontalOptions="Center" />
+
+            <Label
+                    Text="نسخه پیک"      
+                    FontSize="16"
+                    TextColor="#FBC02D" 
+                    HorizontalOptions="Center" />
+
+            <Label
+                    Text="ورژن: ۱.۱۰"
+                    FontSize="14"
+                    TextColor="#9E9E9E" 
+                    HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- دکمه اصلی با تم زرد طلایی -->
+
+        <!-- دکمه اصلی با تم زرد موزی -->
+        <Button x:Name="btnMyRequests" 
+        Text="ورود به خدمات" 
+        FontSize="18"
+        FontAttributes="Bold"
+        TextColor="Black"
+        BackgroundColor="#FFE135" 
                 
-                Text="بازارگاه خدمات یکپارچه خودرویی-نسخه پیک"      
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I"
-                FontSize="18"
-                HorizontalOptions="Center" />
-        <Label
-                Text="version:۱.۱۰"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="16"
-                HorizontalOptions="Center" />
+        CornerRadius="12"
+        HeightRequest="55"
+        WidthRequest="250"
+        Margin="0,20,0,0" />
 
 
- 
 
 
-        <Button x:Name="btnMyRequests" Text="خدمات" Clicked="btnMyRequests_Clicked" />
+
+
     </VerticalStackLayout>
 </ContentPage>

@@ -14,10 +14,6 @@ namespace Auto1API.Models
         public string? Mobilephone { get; set; }       
        // public byte[]? ThumbnailPhoto { get; set; }
 
-        [Column(TypeName = "timestamp")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
-        [MaxLength(8)]
-        public byte[]? Timestamp1 { get; set; }
     }
 
     public class Customer_CarModel

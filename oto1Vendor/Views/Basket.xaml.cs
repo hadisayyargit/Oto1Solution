@@ -97,18 +97,35 @@ public partial class Basket : ContentPage
 
             foreach (var req in myOrders)
             {
-                
                 List<CustomerServiceItemViewModel> myOrdersItems = new List<CustomerServiceItemViewModel>();
                 myOrdersItems = await myCustomerServiceController.GetCustomerServiceItem(req.ServiceId);
+
                 foreach (var item in myOrdersItems)
                 {
                     item.ThumbnailPhotoFile = "https://khordadnet.ir/mysites/oto1/assets/part/prt" + item.PartId.ToString() + ".png";
                 }
 
-                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName,req.CustomerName,req.Address, req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount,req.CustomerThumbnailPhotoFile,req.ServicesDesc , myOrdersItems));
+                // --- اصلاح این بخش برای اطمینان از وجود عکس مشتری ---
+                // اگر عکس مشتری از سمت سرور خالی بود، یک عکس پیش‌فرض قرار می‌دهیم
+                string customerPhoto = string.IsNullOrEmpty(req.CustomerThumbnailPhotoFile)
+                                       ? "https://khordadnet.ir/mysites/oto1/assets/images/user_default.png" // آدرس یک عکس پیش‌فرض را اینجا بگذارید
+                                       : req.CustomerThumbnailPhotoFile;
 
-
+                myGroupServices.Add(new CustomerServiceGroupModel(
+                    req.ServiceId,
+                    req.TicketDateTime,
+                    req.VendorName,
+                    req.CustomerName,
+                    req.Address,
+                    req.ServiceTypeName,
+                    req.ServiceStatusName,
+                    req.ItemCount,
+                    req.TotalAmount,
+                    customerPhoto, // مقدار اصلاح شده
+                    req.ServicesDesc,
+                    myOrdersItems));
             }
+
         }
 
         collectionviewOrders.ItemsSource = myGroupServices;
@@ -137,9 +154,6 @@ public partial class Basket : ContentPage
 
         var myCustomerServiceGroup = servicesitems.ToList().FirstOrDefault();
         long id = servicesitems.ServiceId;
-
-
-        //Navigation.PushAsync(new BasketItemsPopup(id));
 
         var popup = new BasketItemsPopup(id);
         //await popup.LoadPartsAsync();

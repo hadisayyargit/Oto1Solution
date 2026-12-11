@@ -2,43 +2,83 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.HomePage"
-             Title="صفحه اول" FlowDirection="RightToLeft" >
+             Title="صفحه اول" 
+             FlowDirection="RightToLeft"
+             BackgroundColor="#0A192F">
 
-    <VerticalStackLayout
-            Spacing="20"
-            Padding="30,10"
-            VerticalOptions="Start">
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,50" VerticalOptions="Start" >
 
-        <Image Source="oto1admin.png" 
-                                       Aspect="AspectFill"
-                                       HeightRequest="200"
-                                       WidthRequest="200"
-                                       HorizontalOptions="Center" />
-        <Label
-                Text="OTO1"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="32"
-                HorizontalOptions="Center" />
+            <!-- بخش لوگو با افکت سایه و حاشیه نرم -->
+            <Frame BackgroundColor="#112240" 
+                   CornerRadius="100" 
+                   Padding="5"
+                   HeightRequest="220" 
+                   WidthRequest="220" 
+                   HorizontalOptions="Center"
+                   HasShadow="True"
+                   BorderColor="#233554">
+                <Image Source="oto1admin.png" 
+                       Aspect="AspectFill"
+                       HeightRequest="200"
+                       WidthRequest="200" />
+            </Frame>
 
-        
-        <Label
-                
-                Text="بازارگاه خدمات یکپارچه خودرویی-نسخه راهبران"      
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I"
-                FontSize="18"
-                HorizontalOptions="Center" />
-        <Label
-                Text="version:۱.۱۰"
-                SemanticProperties.HeadingLevel="Level1"
-                FontSize="16"
-                HorizontalOptions="Center" />
+            <VerticalStackLayout Spacing="5">
+                <Label
+                        Text="OTO1"
+                        FontSize="36"
+                        FontAttributes="Bold"
+                        TextColor="#CCD6F6"
+                        HorizontalOptions="Center" />
 
- 
+                <Label
+                        Text="بازارگاه خدمات یکپارچه خودرویی-نسخه راهبران"      
+                        FontSize="16"
+                        TextColor="#8892B0"
+                        HorizontalOptions="Center"
+                        HorizontalTextAlignment="Center"/>
 
+                <Label
+                        Text="نسخه ۱.۱۰"
+                        FontSize="14"
+                        TextColor="#64FFDA"
+                        HorizontalOptions="Center"
+                        Margin="0,5,0,0"/>
+            </VerticalStackLayout>
 
-        <Button x:Name="btnMyRequests" Text="سفارشات" Clicked="btnMyRequests_Clicked" />
-        <Button x:Name="btnUsers" Text="کاربران"  Clicked="btnManagements_Clicked" />
-        <Button x:Name="btnCms" Text="تولید محتوا" Clicked="btnCms_Clicked"  />
-    </VerticalStackLayout>
+            <!-- بخش دکمه‌ها با استایل کارت‌گونه -->
+            <VerticalStackLayout Spacing="15" Margin="0,20,0,0" >
+
+                <Button x:Name="btnMyRequests" 
+                        Text="سفارشات" 
+                        Clicked="btnMyRequests_Clicked"
+                        BackgroundColor="#1D3557"
+                        TextColor="White"
+                        HeightRequest="55"
+                        CornerRadius="12"
+                        FontSize="18" />
+
+                <Button x:Name="btnUsers" 
+                        Text="کاربران"  
+                        Clicked="btnManagements_Clicked"
+                        BackgroundColor="#1D3557"
+                        TextColor="White"
+                        HeightRequest="55"
+                        CornerRadius="12"
+                        FontSize="18" />
+
+                <Button x:Name="btnCms" 
+                        Text="تولید محتوا" 
+                        Clicked="btnCms_Clicked"
+                        BackgroundColor="#1D3557"
+                        TextColor="White"
+                        HeightRequest="55"
+                        CornerRadius="12"
+                        FontSize="18" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

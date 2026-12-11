@@ -76,11 +76,11 @@
                 <!-- بخش اختصاصی PartSale (در کدبک با نام stacklayoutPartClass مدیریت می‌شود) -->
                 <StackLayout x:Name="stacklayoutPartClass" IsVisible="False" Spacing="10">
                     <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
-                        <VerticalStackLayout Spacing="10">
+                        <HorizontalStackLayout Spacing="10">
                             <Label Text="مشخصات قطعه" FontSize="13" TextColor="#555" />
                             <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity" FontSize="14" />
                             <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel" FontSize="14" />
-                        </VerticalStackLayout>
+                        </HorizontalStackLayout>
                     </Border>
                 </StackLayout>
 

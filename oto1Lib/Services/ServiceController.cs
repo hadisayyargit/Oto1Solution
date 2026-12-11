@@ -697,13 +697,19 @@ namespace oto1.Services
         public async Task<ProvinceModel> GetProvinceOfCity(int cityid)
         {
             ProvinceModel  myprovince = new ProvinceModel();
-            CityModel mycity= new CityModel();
+            try
+            {
+                CityModel mycity = new CityModel();
 
-            mycity = GlobalClass.m_AllCities.Where(p => p.CityId == cityid).FirstOrDefault();
+                mycity = GlobalClass.m_AllCities.Where(p => p.CityId == cityid).FirstOrDefault();
 
-            myprovince.ProvinceId = mycity.ProvinceId; 
-            myprovince.ProvinceName = mycity.ProvinceName;
+                myprovince.ProvinceId = mycity.ProvinceId;
+                myprovince.ProvinceName = mycity.ProvinceName;
+            }
+            catch
+            {
 
+            }
             return myprovince;
         }
 
@@ -716,6 +722,34 @@ namespace oto1.Services
 
             return mycity;
         }
+
+        public async Task<CityModel> GetCityFromLocation(decimal Latitude, decimal Longitude)
+        {
+
+            CityModel nearestCity = new CityModel();
+
+            try
+            {
+                /*
+                 nearestCity = GlobalClass.m_AllCities
+                    .FirstOrDefault(p => Math.Round(p.Latitude.Value, 2) == targetLat
+                                      && Math.Round(p.Longitude.Value, 2) == targetLon);
+                */
+
+                 nearestCity = GlobalClass.m_AllCities
+           .OrderBy(p => Math.Abs((p.Latitude ?? 0) - Latitude) +
+                         Math.Abs((p.Longitude ?? 0) - Longitude))
+           .FirstOrDefault();
+
+            }
+            catch(Exception ex)
+            {
+
+            }
+
+            return nearestCity; 
+        }
+
 
         public async Task<LocationAddressModel> AddLocationAddress(LocationAddressModel mylocation)
         {
@@ -933,10 +967,17 @@ namespace oto1.Services
                 HttpResponseMessage myhttpresponsemessage = await myhttpclient.PostAsync("", myStringContent);
                 if (myhttpresponsemessage.IsSuccessStatusCode)
                 {
+                    string contentResponse = await myhttpresponsemessage.Content.ReadAsStringAsync();
+
+                    myCustomer = JsonConvert.DeserializeObject<CustomerModel>(contentResponse);
+
                     return await Task.FromResult<CustomerModel>(myCustomer);
 
 
                 }
+
+
+         
 
                 return await Task.FromResult(new CustomerModel());
 

@@ -51,8 +51,6 @@ namespace Auto1API.Controllers
             }
         }
 
-
-
         [HttpGet(Name = "GetCustomerByUserId")]
         public CustomerModel GetCustomerByUserId(string userid)
         {
@@ -425,10 +423,12 @@ namespace Auto1API.Controllers
         }
 
         [HttpPost]
-        public void AddCustomer([FromBody] CustomerModel newcustomer)
+        public CustomerModel AddCustomer([FromBody] CustomerModel newcustomer)
         {
             this.Auto1Context.Customer.Add(newcustomer);
             this.Auto1Context.SaveChanges();
+
+            return newcustomer;
         }
 
         [HttpPost]
