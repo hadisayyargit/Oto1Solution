@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="oto1.BasketItemsPopup"
+    FlowDirection="RightToLeft"
+    Color="#FFFDE7">
+
+    <Border
+        BackgroundColor="#FFFDE7"
+        Stroke="#F1D46A"
+        StrokeThickness="1"
+        Padding="0"
+        StrokeShape="RoundRectangle 16">
+
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- سربرگ (هدر پاپ‌آپ با دکمه بستن) -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,Auto"
+                  Padding="16,12"
+                  BackgroundColor="#FFF8D6">
+
+                <Label Text="اقلام سبد سفارش"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#5D4037"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="1"
+                       Text="✕"
+                       WidthRequest="40"
+                       HeightRequest="40"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#332800"
+                       BackgroundColor="#F9A825"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                            x:Name="TapNavigateBack"
+                            Tapped="TapNavigateBack_Tapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <!-- محتوای اصلی داخل اسکرول -->
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout Padding="12" Spacing="12">
+
+                    <ActivityIndicator x:Name="activityIndicator"
+                                       IsVisible="False"
+                                       IsRunning="False"
+                                       Color="#F9A825" />
+
+                    <!-- لیست اقلام -->
+                    <CollectionView x:Name="collectionviewBasket"
+                                    SelectionMode="None"
+                                    ItemsSource="{Binding myGroupServices}">
+
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical"
+                                             Span="1"
+                                             VerticalItemSpacing="10"
+                                             HorizontalItemSpacing="0" />
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,2"
+                                        Padding="12"
+                                        BackgroundColor="White"
+                                        Stroke="#F1D46A"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 12">
+
+                                    <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                                          ColumnDefinitions="90,*"
+                                          RowSpacing="8"
+                                          ColumnSpacing="12">
+
+                                        <Image Source="{Binding ThumbnailPhotoFile}"
+                                               Grid.Row="0"
+                                               Grid.Column="0"
+                                               Grid.RowSpan="3"
+                                               HeightRequest="90"
+                                               WidthRequest="90"
+                                               Aspect="AspectFit"
+                                               VerticalOptions="Start"
+                                               BackgroundColor="Transparent" />
+
+                                        <Label Text="{Binding PartName}"
+                                               Grid.Row="0"
+                                               Grid.Column="1"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#5D4037"
+                                               VerticalOptions="Center" />
+
+                                        <Label Grid.Row="1"
+                                               Grid.Column="1"
+                                               FontSize="12"
+                                               TextColor="#777064">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="ردیف سفارش: " />
+                                                    <Span Text="{Binding ServiceItemId}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label Text="{Binding NetAmount}"
+                                               Grid.Row="2"
+                                               Grid.Column="1"
+                                               FontSize="16"
+                                               TextColor="#8D6E00"
+                                               FontAttributes="Bold"
+                                               FlowDirection="RightToLeft"
+                                               FontFamily="BYekan"
+                                               VerticalOptions="Center" />
+
+                                        <!-- دکمه‌های کنترل تعداد و چک‌باکس در ردیف ۳ -->
+                                        <HorizontalStackLayout Grid.Row="3"
+                                                               Grid.Column="0"
+                                                               Spacing="6"
+                                                               VerticalOptions="Center">
+                                            <Button Text="+"
+                                                    HeightRequest="36"
+                                                    WidthRequest="36"
+                                                    x:Name="btnAdd"
+                                                    Command="{Binding IncreaseCommand}"
+                                                    BackgroundColor="#F9A825"
+                                                    TextColor="#332800"
+                                                    CornerRadius="8"
+                                                    IsEnabled="False" />
+
+                                            <Label Text="{Binding Quantity}"
+                                                   x:Name="lblQuantity"
+                                                   VerticalOptions="Center"
+                                                   HorizontalOptions="Center"
+                                                   FontSize="18"
+                                                   FontFamily="BYekan"
+                                                   TextColor="#5D4037"
+                                                   Margin="2,0" />
+
+                                            <Button Text="-"
+                                                    HeightRequest="36"
+                                                    WidthRequest="36"
+                                                    x:Name="btnSubtract"
+                                                    Command="{Binding DecreaseCommand}"
+                                                    BackgroundColor="#F9A825"
+                                                    TextColor="#332800"
+                                                    CornerRadius="8"
+                                                    IsEnabled="False" />
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Grid.Row="3"
+                                                               Grid.Column="1"
+                                                               Spacing="6"
+                                                               VerticalOptions="Center">
+                                     
+                                        </HorizontalStackLayout>
+
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- بخش پایینی شامل اینپوت‌ها و دکمه‌های نهایی -->
+                    <Border Stroke="#F1D46A"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            BackgroundColor="White"
+                            Padding="12"
+                            Margin="0,6,0,0">
+                        <Grid RowDefinitions="Auto,Auto,Auto"
+                              ColumnDefinitions="0.5*,0.5*"
+                              RowSpacing="10"
+                              ColumnSpacing="8">
+
+                            <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Stroke="#F1D46A" StrokeShape="RoundRectangle 8" Padding="0">
+                                <Entry Placeholder="کد تحویل"
+                                       TextColor="#333333"
+                                       PlaceholderColor="#9E9E9E"
+                                       x:Name="txtDeliveryCode" />
+                            </Border>
+
+                            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Stroke="#F1D46A" StrokeShape="RoundRectangle 8" Padding="0">
+                                <Entry Placeholder="توضیحات"
+                                       TextColor="#333333"
+                                       PlaceholderColor="#9E9E9E"
+                                       x:Name="txtServicesDesc" />
+                            </Border>
+
+                            <Button Text="تحویل سفارش"
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    HeightRequest="45"
+                                    CornerRadius="10"
+                                    BackgroundColor="#FBC02D"
+                                    TextColor="#212121"
+                                    FontAttributes="Bold"
+                                    Clicked="btnDelivery_Clicked" />
+
+                            <Button Text="برگشت سفارش"
+                                    Grid.Row="2"
+                                    Grid.Column="1"
+                                    HeightRequest="45"
+                                    CornerRadius="10"
+                                    BackgroundColor="#E53935"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    Clicked="btnReject_Clicked" />
+
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+    </Border>
+</toolkit:Popup>

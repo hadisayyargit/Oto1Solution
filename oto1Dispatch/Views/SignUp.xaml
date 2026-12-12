@@ -2,15 +2,94 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.SignUp"
-             Title="ثبت نام" >
-    <Grid RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto" ColumnDefinitions=".70*,.30*" Padding="10" >
-        <Image Source="user5.png" x:Name="imgUser" Grid.RowSpan="5" Grid.Row="0" Grid.Column="1"/>
-        <Entry x:Name="txtFName"    Placeholder="نام پارسی"  Grid.Row="0" Grid.Column="0" FlowDirection="RightToLeft" />
-        <Entry x:Name="txtLName"    Placeholder="نام لاتین"  Grid.Row="1" Grid.Column="0" FlowDirection="RightToLeft"/>
-        <Entry x:Name="txtUsername" Placeholder="شناسه کاربر(شماره تلفن همراه یا رایانامه یا کد ملی)"   Grid.Row="2" Grid.Column="0" FlowDirection="LeftToRight"/>
-        <Entry x:Name="txtPassword" Placeholder="گذرواژه" IsPassword="True"  Grid.Row="3" Grid.Column="0" FlowDirection="LeftToRight"/>
-        <Button Text="ثبت نام" x:Name="btnSignUp" Clicked="btnSignUp_Clicked" Grid.Row="4" Grid.Column="0"/>
-        <Button Text="انتخاب عکس..." Grid.Row="5" Grid.Column="1"  HorizontalOptions="End" BackgroundColor="DarkSlateGray" Clicked="btnSelectImage_Clicked"/>
-        <ActivityIndicator x:Name="activityIndicator"  IsVisible="True"  IsRunning="False"     Color="Maroon"  Grid.Row="6"/>
-    </Grid>
+             Title="ثبت‌نام"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#FFFDE7">
+    <!-- پس‌زمینه زرد بسیار روشن -->
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" 
+              ColumnDefinitions="*,Auto" 
+              Padding="25,40" 
+              RowSpacing="12" 
+              ColumnSpacing="12">
+
+            <!-- تصویر کاربر -->
+            <Image Source="user5.png" 
+                   x:Name="imgUser" 
+                   Grid.Row="0" Grid.RowSpan="5" Grid.Column="1" 
+                   HeightRequest="110" WidthRequest="110"
+                   VerticalOptions="Start" HorizontalOptions="End" />
+
+            <!-- فیلدها با Border برای ظاهر مدرن -->
+            <Border Grid.Row="0" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtFName" Placeholder="نام" HeightRequest="45" TextColor="#333333" />
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtLName" Placeholder="نام خانوادگی" HeightRequest="45" TextColor="#333333" />
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtNationnalCode" Placeholder="کد ملی 10 رقمی" FlowDirection="LeftToRight" TextColor="#333333" />
+            </Border>
+
+            <Border Grid.Row="3" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtMobile" Placeholder="تلفن همراه مانند 0912..." FlowDirection="LeftToRight" TextColor="#333333" />
+            </Border>
+
+            <Border Grid.Row="4" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtEmail" Placeholder="رایانامه مانند ali@yahoo.com" FlowDirection="LeftToRight" TextColor="#333333" />
+            </Border>
+
+            <Border Grid.Row="5" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtUsername" 
+                       Placeholder="شناسه کاربر (تلفن، ایمیل یا کد ملی)"
+                       FlowDirection="LeftToRight"
+                       HeightRequest="45" 
+                       TextColor="#333333" />
+            </Border>
+
+            <Border Grid.Row="6" Grid.Column="0" Stroke="#FFF176" StrokeShape="RoundRectangle 8" Padding="0">
+                <Entry x:Name="txtPassword" 
+                       Placeholder="گذرواژه" 
+                       IsPassword="True" 
+                       FlowDirection="LeftToRight"
+                       HeightRequest="45" 
+                       TextColor="#333333" />
+            </Border>
+
+            <!-- دکمه انتخاب عکس -->
+            <Button x:Name="btnSelectImage" 
+                    Text="انتخاب عکس..." 
+                    Clicked="btnSelectImage_Clicked" 
+                    Grid.Row="7" Grid.Column="1" 
+                    BackgroundColor="#FDD835" 
+                    TextColor="#212121"
+                    HeightRequest="40"
+                    FontSize="12"
+                    CornerRadius="8" />
+
+            <!-- دکمه ثبت نام -->
+            <Button x:Name="btnSignUp" 
+                    Text="ثبت نام" 
+                    Clicked="btnSignUp_Clicked" 
+                    Grid.Row="8" Grid.Column="0" 
+                    Grid.ColumnSpan="2"
+                    BackgroundColor="#FBC02D" 
+                    TextColor="#212121"
+                    FontAttributes="Bold"
+                    HeightRequest="55"
+                    CornerRadius="12"
+                    FontSize="18" />
+
+            <!-- لودینگ -->
+            <ActivityIndicator x:Name="activityIndicator" 
+                               Grid.Row="9" Grid.ColumnSpan="2"
+                               IsVisible="True" 
+                               IsRunning="False" 
+                               Color="#F57F17" 
+                               VerticalOptions="Center" />
+        </Grid>
+    </ScrollView>
 </ContentPage>

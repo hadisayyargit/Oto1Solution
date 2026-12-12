@@ -22,7 +22,6 @@ public partial class SignUp : ContentPage
         InitializeComponent();
         this.MyServiceController = new ServiceController();
     }
-
     private async void btnSignUp_Clicked(object sender, EventArgs e)
     {
         VendorModel vendor1 = new VendorModel();
@@ -32,64 +31,20 @@ public partial class SignUp : ContentPage
 
         bool flagsuccessfull = false;
 
-
-
-        string resultUpload = "";
-        if (m_imageBytes != null)
-        {
-            using (var memoryStream = new MemoryStream())
-            {
-
-                memoryStream.WriteAsync(m_imageBytes, 0, m_imageBytes.Length);
-
-                //await m_stream.CopyToAsync(memoryStream);
-
-                memoryStream.Position = 0;
-
-                string imageURL = "https://khordadnet.ir/mysites/oto1/assets/person";
-
-                using (var client = new HttpClient())
-                {
-                    var content = new MultipartFormDataContent();
-                    var streamContent = new StreamContent(memoryStream);
-                    streamContent.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
-                    content.Add(streamContent, "file", "unknown.png");
-
-                    try
-                    {
-                        var response = await client.PostAsync(imageURL, content);
-                        response.EnsureSuccessStatusCode();
-
-                        if (response.IsSuccessStatusCode)
-                        {
-                            resultUpload = "1";
-                        }
-                        else
-                        {
-                            resultUpload = "0";
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        resultUpload = "0";
-                    }
-                }
-
-
-            }
-        }
         activityIndicator.IsRunning = true;
 
         if (CheckValidation())
         {
             try
             {
+                activityIndicator.IsRunning = false;
                 ///ذخیره اطلاعات کاربر
                 user1.UserId = txtUsername.Text;
                 user1.Password = txtPassword.Text;
                 user1.UserRole = (byte)GlobalClass.enumUserRole.userrole_vendor;
                 user1.IsActive = true;
                 newuser = await this.MyServiceController.AddUser(user1);
+
                 if (newuser.UserId == null)
                 {
                     activityIndicator.IsRunning = false;
@@ -98,17 +53,45 @@ public partial class SignUp : ContentPage
 
                 else
                 {
-                    ///ذخیره اطلاعات تامین کننده
                     vendor1.PName = txtFName.Text;
-                    //vendor1.LName = txtLName.Text;
                     vendor1.UserId = txtUsername.Text;
+                    vendor1.Telephone = txtPhone.Text;
+                    vendor1.Mobilephone = txtMobile.Text;
+       
 
                     newvendor = await this.MyServiceController.AddVendor(vendor1);
-                    activityIndicator.IsRunning = false;
+
+                    await Task.Delay(1000);
+
+
                     if (newvendor != null)
                     {
+                        if (m_imageBytes != null && m_imageBytes.Length > 0)
+                        {
+
+                            string filename = $"v{newvendor.VendorId.ToString()}.png";
+
+                            string resultUpload = await this.MyServiceController.UploadImageAsync(m_imageBytes, "person", filename);
+
+                            if (resultUpload.StartsWith("Error") || resultUpload.StartsWith("Exception"))
+                            {
+                                await Shell.Current.DisplayAlert("خطا در آپلود", resultUpload, "OK");
+                            }
+                            else
+                            {
+                                string imagePathForDb = resultUpload;
+                            }
+                        }
+
+
+
                         flagsuccessfull = true;
                         await DisplayAlert("پیام", "تبریک: ثبت نامت انجام شد", "قبول");
+                        //await DisplayAlert("", newLoc.Id.ToString(), "ok");
+
+                        // UploadImage();
+                        ((AppShell)App.Current.MainPage).SwitchtoTab("tabHome");
+
                         await Navigation.PopAsync();
                     }
                 }
@@ -120,16 +103,20 @@ public partial class SignUp : ContentPage
 
             }
 
+
+
         }
-        
+
         activityIndicator.IsRunning = false;
     }
+
+
 
     private bool CheckValidation()
     {
         if (txtFName.Text == "" || txtFName.Text == null)
         {
-            DisplayAlert("هشدار", "نام تامین کننده رو وارد کن", "تایید");
+            DisplayAlert("هشدار", "نام رو وارد کن", "تایید");
             return false;
         }
         if (txtUsername.Text == "" || txtUsername.Text == null)
@@ -149,7 +136,8 @@ public partial class SignUp : ContentPage
     private void ClearForm()
     {
         txtFName.Text = "";
-        txtLName.Text = "";
+        txtPhone.Text = "";
+        txtMobile.Text = "";
         txtUsername.Text = "";
         txtPassword.Text = "";
         imgUser.Source = "user5.png";
@@ -184,17 +172,4 @@ public partial class SignUp : ContentPage
 
     }
 
-
-
-    private void streamtobytes()
-    {
-
-        //// تبدیل عکس به بایت
-        using (var memoryStream = new MemoryStream())
-        {
-            m_stream.CopyToAsync(memoryStream);
-            m_imageBytes = memoryStream.ToArray();
-        }
-
-    }
 }

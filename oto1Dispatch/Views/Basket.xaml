@@ -1,73 +1,181 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:persian="clr-namespace:MauiPersianToolkit.Controls;assembly=MauiPersianToolkit"
              x:Class="oto1.Basket"
-             Title="سبد تحویل" >
+             Title="سفارشات دریافتی"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#FFFDE7">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem IconImageSource="recurring2_48.png"  Order="Primary"   Priority="5" Clicked="toolbaritemRefresh_Clicked" />
-
+        <ToolbarItem IconImageSource="recurring2_48.png"
+                     Order="Primary"
+                     Priority="5"
+                     Clicked="toolbaritemRefresh_Clicked" />
     </ContentPage.ToolbarItems>
 
-    <ScrollView>
-        <VerticalStackLayout>
+    <Grid RowDefinitions="Auto,*">
 
+        <!-- اندیکاتور بارگذاری -->
+        <ActivityIndicator x:Name="activityIndicator"
+                           Grid.Row="0"
+                           IsVisible="True"
+                           IsRunning="False"
+                           HeightRequest="30"
+                           Color="#F9A825" />
 
-            <ActivityIndicator x:Name="activityIndicator"  IsVisible="True"       IsRunning="False"     HeightRequest="20"     Color="Maroon" />
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="10" Padding="10">
 
+                <CollectionView x:Name="collectionviewOrders"
+                                SelectionMode="Single"
+                                ItemsSource="{Binding myGroupServices}"
+                                IsGrouped="true">
 
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical"
+                                           ItemSpacing="5" />
+                    </CollectionView.ItemsLayout>
 
-            <CollectionView x:Name="collectionviewOrders"  SelectionMode="Single" ItemsSource="{Binding myGroupServices}" IsGrouped="true" BackgroundColor="LightYellow">
-                <CollectionView.ItemsLayout>
-                    <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="0" HorizontalItemSpacing="0" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate >
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <SwipeView>
+                                <FlexLayout Direction="Row"
+                                            AlignItems="Center"
+                                            Padding="5">
+                                    <Image Source="{Binding ThumbnailPhotoFile}"
+                                           WidthRequest="50"
+                                           HeightRequest="50"
+                                           Aspect="AspectFill" />
+                                </FlexLayout>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
 
-                        <SwipeView>
+                    <!-- هدر گروه: اطلاعات سفارش -->
+                    <CollectionView.GroupHeaderTemplate>
+                        <DataTemplate>
+                            <Border StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1"
+                                    Stroke="#F1D46A"
+                                    BackgroundColor="White"
+                                    Margin="0,5">
 
-                            <FlexLayout>
-                                <Image Source="{Binding ThumbnailPhotoFile}" WidthRequest="50" HeightRequest="50" ></Image>
-                                <!--<Label Text="aa"></Label>-->
-                            </FlexLayout>
-                        </SwipeView>
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                                      ColumnDefinitions="*,Auto"
+                                      Padding="15"
+                                      RowSpacing="8">
 
+                                    <!-- تصویر و نام مشتری -->
+                                    <HorizontalStackLayout Grid.Row="0"
+                                                           Grid.Column="0"
+                                                           Spacing="10"
+                                                           VerticalOptions="Center">
+                                        <Border StrokeShape="RoundRectangle 22.5"
+                                                Padding="0"
+                                                StrokeThickness="0"
+                                                HeightRequest="45"
+                                                WidthRequest="45">
+                                            <Image Source="{Binding CustomerThumbnailPhotoFile}"
+                                                   Aspect="AspectFill" />
+                                        </Border>
 
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-                <CollectionView.GroupHeaderTemplate>
-                    <DataTemplate>
+                                        <Label Text="{Binding CustomerName}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#5D4037"
+                                               VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
 
+                                    <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}"
+                                           Grid.Row="0"
+                                           Grid.Column="1"
+                                           FontAttributes="Bold"
+                                           FontSize="15"
+                                           TextColor="#8D6E00"
+                                           FontFamily="BYekan"
+                                           VerticalOptions="Center" />
 
-                
-                        <Grid RowDefinitions="auto,auto,auto,auto" ColumnDefinitions=".6*,.4*" Margin="10" Padding="10" BackgroundColor="LightYellow">
-                            <Label Text="{Binding CustomerName}"            Grid.Row="0" Grid.Column="0"   FontSize="Medium" TextColor="Red"></Label>
-                            <Label Text="{Binding CustomerAddress}"         Grid.Row="1" Grid.Column="0"   FontSize="Micro"></Label>
-                            <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" FontAttributes="Bold" FontFamily="BYekan"/>
+                                    <!-- آدرس مشتری -->
+                                    <Label Text="{Binding CustomerAddress}"
+                                           Grid.Row="1"
+                                           Grid.Column="0"
+                                           Grid.ColumnSpan="2"
+                                           FontSize="13"
+                                           TextColor="#5F5A4E" />
 
-                            <Label Text="{Binding ServiceTypeName}"   Grid.Row="2" Grid.Column="0" ></Label>
-                            <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}"    Grid.Row="2" Grid.Column="1" FontFamily="BYekan"></Label>
+                                    <!-- نوع خدمات و تاریخ -->
+                                    <Label Text="{Binding ServiceTypeName}"
+                                           Grid.Row="2"
+                                           Grid.Column="0"
+                                           FontSize="13"
+                                           TextColor="#9A7B00" />
 
-                            <Label Text="{Binding ServiceStatusName}"     Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" FontSize="Micro" TextColor="Blue"></Label>
-          
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.GroupHeaderTemplate>
-                <CollectionView.GroupFooterTemplate>
-                    <DataTemplate>
-                        <Grid RowDefinitions="auto,auto" ColumnDefinitions=".5*,.5*" ColumnSpacing="10" RowSpacing="10">
-                            <Label Text="{Binding TotalAmount}" Grid.Row="0" Grid.Column="0" Margin="10,10,0,10"  TextColor="Blue" FontAttributes="Bold"  FontSize="Large" FontFamily="BYekan"/>
-                            <Button Text="اقلام..."          Grid.Row="0" Grid.Column="1"   WidthRequest="150" Clicked="btnServiceItems_Clicked"></Button>
-                            <BoxView Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HeightRequest="1" Color="Silver"/>
-                        </Grid>
-                    </DataTemplate>
+                                    <Label Text="{Binding TicketDateTimeJalali, StringFormat='{0:D}'}"
+                                           Grid.Row="2"
+                                           Grid.Column="1"
+                                           FontSize="12"
+                                           TextColor="#777064"
+                                           FontFamily="BYekan" />
 
+                                    <!-- وضعیت سفارش -->
+                                    <Border Grid.Row="3"
+                                            Grid.Column="0"
+                                            Grid.ColumnSpan="2"
+                                            StrokeShape="RoundRectangle 6"
+                                            Padding="8,3"
+                                            BackgroundColor="#FFF8D6"
+                                            HorizontalOptions="Start">
+                                        <Label Text="{Binding ServiceStatusName}"
+                                               FontSize="12"
+                                               TextColor="#8D6E00"
+                                               FontAttributes="Bold" />
+                                    </Border>
 
-                </CollectionView.GroupFooterTemplate>
-            </CollectionView>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.GroupHeaderTemplate>
 
+                    <!-- فوتر گروه: مجموع مبلغ و دکمه اقلام -->
+                    <CollectionView.GroupFooterTemplate>
+                        <DataTemplate>
+                            <Grid RowDefinitions="Auto,Auto"
+                                  ColumnDefinitions="*,Auto"
+                                  Padding="10,5,10,15"
+                                  ColumnSpacing="10">
 
-        </VerticalStackLayout>
-    </ScrollView>
+                                <Label Text="{Binding TotalAmount, StringFormat='مجموع: {0:N0} ریال'}"
+                                       Grid.Row="0"
+                                       Grid.Column="0"
+                                       TextColor="#6D5200"
+                                       FontAttributes="Bold"
+                                       FontSize="16"
+                                       FontFamily="BYekan"
+                                       VerticalOptions="Center" />
+
+                                <Button Text="اقلام..."
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        WidthRequest="120"
+                                        HeightRequest="40"
+                                        BackgroundColor="#F9A825"
+                                        TextColor="#332800"
+                                        CornerRadius="8"
+                                        Clicked="btnServiceItems_Clicked" />
+
+                                <BoxView Grid.Row="1"
+                                         Grid.Column="0"
+                                         Grid.ColumnSpan="2"
+                                         HeightRequest="1"
+                                         Color="#F1E5B0"
+                                         Margin="0,10,0,0" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.GroupFooterTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

@@ -92,7 +92,8 @@ public partial class SignInPage : ContentPage
         {
             myperson = await MyServiceController.GetPersonByUserId(username);
             GlobalClass.m_UserId = username;
-            GlobalClass.m_PersonName = myperson.FName + ' ' + myperson.LName;
+            //GlobalClass.m_PersonName = myperson.FName + ' ' + myperson.LName;
+            GlobalClass.m_PersonName = myperson.FullName;
             GlobalClass.m_PersonId = myperson.PersonId;
 
         }

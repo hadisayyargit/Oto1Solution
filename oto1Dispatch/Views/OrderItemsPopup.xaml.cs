@@ -1,18 +1,20 @@
+﻿using CommunityToolkit.Maui.Views;
 using oto1.Models;
 using oto1.Services;
+using CommunityToolkit.Maui.Views;
 
 namespace oto1;
 
-public partial class OrderItems : ContentPage
+public partial class OrderItemsPopup : Popup
 {
     public long ServiceId { get; set; }
     public CustomerServiceController myCustomerServiceController { get; set; }
 
-    public OrderItems()
+    public OrderItemsPopup()
 	{
 		InitializeComponent();
 	}
-    public OrderItems(long serviceid)
+    public OrderItemsPopup(long serviceid)
     {
         InitializeComponent();
         this.ServiceId = serviceid;
@@ -34,4 +36,11 @@ public partial class OrderItems : ContentPage
         collectionviewOrderItems.ItemsSource = myOrdersItems;
     }
 
+
+    private void btnClose_Clicked(object sender, EventArgs e)
+    {
+        this.CloseAsync();
     }
+
+
+}

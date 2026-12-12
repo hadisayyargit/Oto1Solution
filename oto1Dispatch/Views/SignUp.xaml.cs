@@ -32,60 +32,13 @@ public partial class SignUp : ContentPage
 
         bool flagsuccessfull = false;
 
-
-        
-        string resultUpload = "";
-        if (m_imageBytes != null)
-        {
-            using (var memoryStream = new MemoryStream())
-            {
-
-                memoryStream.WriteAsync(m_imageBytes, 0, m_imageBytes.Length);
-
-                //await m_stream.CopyToAsync(memoryStream);
-
-                memoryStream.Position = 0;
-
-                string imageURL = "https://khordadnet.ir/mysites/oto1/assets/person";
-
-                using (var client = new HttpClient())
-                {
-                    var content = new MultipartFormDataContent();
-                    var streamContent = new StreamContent(memoryStream);
-                    streamContent.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
-                    content.Add(streamContent, "file", "p0.jpg");
-
-                    try
-                    {
-                        var response = await client.PostAsync(imageURL, content);
-                        response.EnsureSuccessStatusCode();
-
-                        if (response.IsSuccessStatusCode)
-                        {
-                            resultUpload = "1";
-                        }
-                        else
-                        {
-                            resultUpload = "0";
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        resultUpload = "0";
-                    }
-                }
-
-
-            }
-        }
-
-
         activityIndicator.IsRunning = true;
 
         if (CheckValidation())
         {
             try
             {
+                activityIndicator.IsRunning = false;
                 ///ذخیره اطلاعات کاربر
                 user1.UserId = txtUsername.Text;
                 user1.Password = txtPassword.Text;
@@ -101,17 +54,53 @@ public partial class SignUp : ContentPage
 
                 else
                 {
-                    ///ذخیره اطلاعات پیک
                     person1.FName = txtFName.Text;
                     person1.LName = txtLName.Text;
                     person1.UserId = txtUsername.Text;
+                    person1.NationalCode = txtNationnalCode.Text;
+                    person1.Mobilephone = txtMobile.Text;
+                    person1.Email = txtEmail.Text;
+                    /*
+                    ///روش قدیم: ذخیره تصویر در جدول
+                    if (m_imageBytes != null)
+                    {
+                        customer1.ThumbnailPhoto = m_imageBytes;
+                    }
+                    */
 
                     newperson = await this.MyServiceController.AddPerson(person1);
-                    activityIndicator.IsRunning = false;
+
+                    await Task.Delay(1000);
+
+
                     if (newperson != null)
                     {
+                        if (m_imageBytes != null && m_imageBytes.Length > 0)
+                        {
+
+                            string filename = $"p{newperson.PersonId.ToString()}.png";
+
+                            string resultUpload = await this.MyServiceController.UploadImageAsync(m_imageBytes, "person", filename);
+
+                            if (resultUpload.StartsWith("Error") || resultUpload.StartsWith("Exception"))
+                            {
+                                await Shell.Current.DisplayAlert("خطا در آپلود", resultUpload, "OK");
+                            }
+                            else
+                            {
+                                string imagePathForDb = resultUpload;
+                            }
+                        }
+
+
+
                         flagsuccessfull = true;
                         await DisplayAlert("پیام", "تبریک: ثبت نامت انجام شد", "قبول");
+                        //await DisplayAlert("", newLoc.Id.ToString(), "ok");
+
+                        // UploadImage();
+                        ((AppShell)App.Current.MainPage).SwitchtoTab("tabHome");
+
                         await Navigation.PopAsync();
                     }
                 }
@@ -123,16 +112,23 @@ public partial class SignUp : ContentPage
 
             }
 
+
+
         }
+
+
+
 
         activityIndicator.IsRunning = false;
     }
+
+
 
     private bool CheckValidation()
     {
         if (txtFName.Text == "" || txtFName.Text == null)
         {
-            DisplayAlert("هشدار", "نام پیک رو وارد کن", "تایید");
+            DisplayAlert("هشدار", "نام رو وارد کن", "تایید");
             return false;
         }
         if (txtUsername.Text == "" || txtUsername.Text == null)
@@ -155,46 +151,40 @@ public partial class SignUp : ContentPage
         txtLName.Text = "";
         txtUsername.Text = "";
         txtPassword.Text = "";
+        txtEmail.Text = "";
+        txtMobile.Text = "";
+        txtNationnalCode.Text = "";
         imgUser.Source = "user5.png";
     }
     private async void btnSelectImage_Clicked(object sender, EventArgs e)
     {
-
-        FileResult photo = await MediaPicker.PickPhotoAsync();
-        if (photo != null)
+        try
         {
-            m_stream = await photo.OpenReadAsync();
-
-
-
-            if (m_stream != null)
+            FileResult photo = await MediaPicker.PickPhotoAsync();
+            if (photo != null)
             {
-                streamtobytes();
-                m_stream.Position = 0;
-
+                using (var stream = await photo.OpenReadAsync())
+                {
+                    using (var memoryStream = new MemoryStream())
+                    {
+                        await stream.CopyToAsync(memoryStream);
+                        m_imageBytes = memoryStream.ToArray();
+                    }
+                }
 
                 await Task.Delay(200);
-
-                imgUser.Source = ImageSource.FromStream(() => m_stream);
-
-
+                if (m_imageBytes != null && m_imageBytes.Length > 0)
+                {
+                    imgUser.Source = ImageSource.FromStream(() => new MemoryStream(m_imageBytes));
+                }
             }
-
-
-
         }
-    }
-
-
-    private void streamtobytes()
-    {
-
-        //// تبدیل عکس به بایت
-        using (var memoryStream = new MemoryStream())
+        catch (Exception ex)
         {
-            m_stream.CopyToAsync(memoryStream);
-            m_imageBytes = memoryStream.ToArray();
+            await DisplayAlert("خطا", $"خطا در انتخاب عکس: {ex.Message}", "قبول");
         }
 
     }
+
+
 }

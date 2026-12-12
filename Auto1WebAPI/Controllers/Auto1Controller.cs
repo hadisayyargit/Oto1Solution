@@ -432,16 +432,18 @@ namespace Auto1API.Controllers
         }
 
         [HttpPost]
-        public void AddVendor([FromBody] VendorModel newvendor)
+        public VendorModel AddVendor([FromBody] VendorModel newvendor)
         {
             this.Auto1Context.Vendor.Add(newvendor);
             this.Auto1Context.SaveChanges();
+            return newvendor;
         }
         [HttpPost]
-        public void AddPerson([FromBody] PersonModel newperson)
+        public PersonModel AddPerson([FromBody] PersonModel newperson)
         {
             this.Auto1Context.Person.Add(newperson);
             this.Auto1Context.SaveChanges();
+            return newperson;
         }
 
         [HttpPost]

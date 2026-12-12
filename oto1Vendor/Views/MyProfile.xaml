@@ -6,7 +6,7 @@
              FlowDirection="RightToLeft">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="نشانی من"
+        <ToolbarItem Text="نشانی‌های من"
                      Order="Secondary"
                      Priority="3"
                      Clicked="mnuMyLocation_Clicked" />
@@ -80,12 +80,12 @@
                     <Entry x:Name="txtFName" Grid.Row="0" Grid.Column="1" Text="{Binding PName}" Placeholder="مثلا: علی" FlowDirection="RightToLeft" />
 
                     <Label Text="تلفن" Grid.Row="1" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
-                    <Entry x:Name="txtLName" Grid.Row="1" Grid.Column="1" Text="{Binding Telephone}"  FlowDirection="LeftToRight" />
+                    <Entry x:Name="txtPhone" Grid.Row="1" Grid.Column="1" Text="{Binding Telephone}"  FlowDirection="LeftToRight" />
 
                     <Label Text="تلفن همراه" Grid.Row="2" Grid.Column="0" VerticalOptions="Center" FontSize="14"/>
                     <Entry x:Name="txtMobile" Grid.Row="2" Grid.Column="1" Text="{Binding Mobilephone}" Placeholder="0912..." FlowDirection="LeftToRight" />
 
-            </Grid>
+                 </Grid>
 
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,10,0,0">
                     <Button Text="تایید تغییرات" Grid.Column="0" Clicked="btnUpdateVendor_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="10" HeightRequest="45" FontAttributes="Bold" />

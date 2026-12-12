@@ -2,47 +2,97 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.OrderItems"
-             Title="اقلام سفارش">
+             Title="اقلام سفارش"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F1F8E9">
+    <!-- پس‌زمینه سبز بسیار روشن هماهنگ با صفحه قبل -->
+
     <ScrollView>
-    <VerticalStackLayout>
-        <!--<Label  x:Name="labelServiceId"
-            Text="{Binding ServiceId}" 
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />-->
+        <VerticalStackLayout>
 
-        <CollectionView x:Name="collectionviewOrderItems"  SelectionMode="None" >
-            <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="0" HorizontalItemSpacing="0" />
-            </CollectionView.ItemsLayout>
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame Padding="4">
-                        <Grid RowDefinitions="auto,auto,auto,auto,auto" ColumnDefinitions=".3*,.7*" Margin="10" Padding="10"  RowSpacing="5" ColumnSpacing="10">
-                            <Image Source="{Binding ThumbnailPhotoFile}" Grid.Row="0" Grid.Column="0"  Grid.RowSpan="3" BackgroundColor="Transparent" VerticalOptions="Start" ></Image>
-                            <Label Text="{Binding PartName}"             Grid.Row="0" Grid.Column="1" FontSize="Medium" TextColor="Blue"></Label>
+            <CollectionView x:Name="collectionviewOrderItems" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="8" HorizontalItemSpacing="0" />
+                </CollectionView.ItemsLayout>
 
-                            <Label   Grid.Row="1" Grid.Column="1" FontSize="Micro" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <!-- استفاده از Border به جای Frame برای کنترل بهتر حاشیه و استایل مدرن‌تر -->
+                        <Border Stroke="#C8E6C9" 
+                                StrokeThickness="1" 
+                                Margin="12,4" 
+                                Padding="0" 
+                                StrokeShape="RoundRectangle 12" 
+                                BackgroundColor="White">
 
-                                <Label.FormattedText>
-                                    <FormattedString>
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" 
+                                  ColumnDefinitions="90,*" 
+                                  Margin="10" 
+                                  RowSpacing="5" 
+                                  ColumnSpacing="15">
 
-                                        <Span Text="ردیف سفارش: "   />
-                                        <Span Text="{Binding ServiceItemId}"  />
-                                    </FormattedString>
-                                </Label.FormattedText>
-                            </Label>
+                                <Image Source="{Binding ThumbnailPhotoFile}" 
+                                       Grid.Row="0" 
+                                       Grid.Column="0"  
+                                       Grid.RowSpan="3" 
+                                       BackgroundColor="Transparent" 
+                                       VerticalOptions="Start"
+                                       HeightRequest="80"
+                                       WidthRequest="80"
+                                       Aspect="AspectFit" />
 
-                            <Label Text="{Binding ServiceItemStatusName}"  Grid.Row="2" Grid.Column="1" FontSize="Medium"  TextColor="DarkBlue"  ></Label>
-                            <Label Text="{Binding Quantity,StringFormat=' تعداد: {0:D}'}" Grid.Row="3" Grid.Column="1"  x:Name="lblQuantity" VerticalOptions="Center" FontSize="Small" FontFamily="BYekan" Margin="4"></Label>
-                            <Label Text="{Binding NetAmount}"  Grid.Row="4" Grid.Column="1" FontSize="Medium"  TextColor="DarkBlue"  FontAttributes="Bold" FlowDirection="RightToLeft" FontFamily="BYekan"></Label>
-                            
+                                <Label Text="{Binding PartName}" 
+                                       Grid.Row="0" 
+                                       Grid.Column="1" 
+                                       FontSize="Medium" 
+                                       FontAttributes="Bold"
+                                       TextColor="#1B5E20" />
+                                <!-- سبز تیره جنگلی -->
 
+                                <Label Grid.Row="1" 
+                                       Grid.Column="1" 
+                                       FontSize="Micro" 
+                                       TextColor="#689F38">
+                                    <!-- سبز ملایم -->
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="ردیف سفارش: " />
+                                            <Span Text="{Binding ServiceItemId}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
 
-                        </Grid>
-                    </Frame>
-                </DataTemplate>
+                                <Label Text="{Binding ServiceItemStatusName}"  
+                                       Grid.Row="2" 
+                                       Grid.Column="1" 
+                                       FontSize="Small"  
+                                       TextColor="#2E7D32" />
+                                <!-- سبز متوسط -->
+
+                                <Label Text="{Binding Quantity, StringFormat='تعداد: {0:D}'}" 
+                                       Grid.Row="3" 
+                                       Grid.Column="1"  
+                                       x:Name="lblQuantity" 
+                                       VerticalOptions="Center" 
+                                       FontSize="Small" 
+                                       FontFamily="BYekan" 
+                                       Margin="4,0"
+                                       TextColor="#455A64"/>
+
+                                <Label Text="{Binding NetAmount}"  
+                                       Grid.Row="4" 
+                                       Grid.Column="1" 
+                                       FontSize="Medium"  
+                                       TextColor="#1B5E20" 
+                                       FontAttributes="Bold" 
+                                       FlowDirection="RightToLeft" 
+                                       FontFamily="BYekan" />
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
                 </CollectionView.ItemTemplate>
-        </CollectionView>
-    </VerticalStackLayout>
+            </CollectionView>
+        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

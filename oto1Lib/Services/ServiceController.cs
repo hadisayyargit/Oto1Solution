@@ -976,11 +976,7 @@ namespace oto1.Services
 
                 }
 
-
-         
-
                 return await Task.FromResult(new CustomerModel());
-
 
             }
             catch (Exception ex)
@@ -1004,6 +1000,10 @@ namespace oto1.Services
                 HttpResponseMessage myhttpresponsemessage = await myhttpclient.PostAsync("", myStringContent);
                 if (myhttpresponsemessage.IsSuccessStatusCode)
                 {
+                    //return await Task.FromResult<VendorModel>(newvendor);
+                    string contentResponse = await myhttpresponsemessage.Content.ReadAsStringAsync();
+                    newvendor = JsonConvert.DeserializeObject<VendorModel>(contentResponse);
+
                     return await Task.FromResult<VendorModel>(newvendor);
                 }
 
@@ -1064,6 +1064,10 @@ namespace oto1.Services
                 HttpResponseMessage myhttpresponsemessage = await myhttpclient.PostAsync("", myStringContent);
                 if (myhttpresponsemessage.IsSuccessStatusCode)
                 {
+
+                    string contentResponse = await myhttpresponsemessage.Content.ReadAsStringAsync();
+                    newperson = JsonConvert.DeserializeObject<PersonModel>(contentResponse);
+
                     return await Task.FromResult<PersonModel>(newperson);
                 }
 

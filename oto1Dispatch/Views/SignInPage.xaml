@@ -2,28 +2,74 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="oto1.SignInPage"
-             Title="ورود به برنامه">
+             Title="ورود به برنامه"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#FFFDE7">
+    <!-- زرد بسیار روشن برای پس‌زمینه -->
 
     <ScrollView>
-        <VerticalStackLayout Spacing="10" Padding="10,0">
-            <ActivityIndicator x:Name="myactivityIndicator" IsVisible="True" IsRunning="False" Color="BlueViolet"/>
-            <Label Text="خوش آمدید" FontSize="32" HorizontalOptions="Center" />
-            <Entry x:Name="txtUsername" Placeholder="شناسه کاربر(شماره تلفن همراه یا رایانامه یا کد ملی)"  Text="postman1"/>
-            <Entry x:Name="txtPassword" Placeholder="گذرواژه" IsPassword="True" Text="1234"/>
-            <Button Text="ورود" x:Name="btnSignIn" Clicked="btnSignIn_Clicked" />
-            <Label>
+        <VerticalStackLayout Spacing="20" Padding="30,50">
+
+            <ActivityIndicator x:Name="myactivityIndicator" 
+                               IsVisible="True" 
+                               IsRunning="False" 
+                               Color="#FBC02D"/>
+            <!-- زرد تیره برای لودینگ -->
+
+            <Label Text="خوش آمدید" 
+                   FontSize="32" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" 
+                   TextColor="#333333" />
+
+            <Border Stroke="#FFF176" 
+                    StrokeThickness="1" 
+                    Padding="0" 
+                    StrokeShape="RoundRectangle 12" 
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="15" Padding="15">
+                    <Entry x:Name="txtUsername" 
+                           Placeholder="شناسه کاربر (تلفن، ایمیل یا کد ملی)"  
+                           Text="postman1"
+                           TextColor="#333333"
+                           PlaceholderColor="#9E9E9E"/>
+
+                    <Entry x:Name="txtPassword" 
+                           Placeholder="گذرواژه" 
+                           IsPassword="True" 
+                           Text="1234"
+                           TextColor="#333333"
+                           PlaceholderColor="#9E9E9E"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="ورود" 
+                    x:Name="btnSignIn" 
+                    Clicked="btnSignIn_Clicked" 
+                    BackgroundColor="#FDD835" 
+                    TextColor="#212121"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    CornerRadius="10"
+                    FontSize="18" />
+
+            <Label HorizontalOptions="Center">
                 <Label.FormattedText>
                     <FormattedString>
-                        <Span Text=" حساب کاربری نداری؟" />
-                        <Span Text="ثبت نام" TextColor="Blue" TextDecorations="Underline">
+                        <Span Text=" حساب کاربری نداری؟ " TextColor="#333333" />
+                        <Span Text="ثبت نام" 
+                               TextColor="#F57F17" 
+                               TextDecorations="Underline"
+                               FontAttributes="Bold">
                             <Span.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnSignUpTapped"/>
                             </Span.GestureRecognizers>
                         </Span>
-                        <Span Text=" کن" />
+                        <Span Text=" کن" TextColor="#333333" />
                     </FormattedString>
                 </Label.FormattedText>
             </Label>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

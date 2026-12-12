@@ -62,19 +62,19 @@
 
                 <dg:DataGrid.Columns>
                     <!-- ستون شناسه -->
-                    <dg:DataGridColumn Title="کد" PropertyName="Id" Width="60" />
+                    <dg:DataGridColumn Title="شناسه" PropertyName="Id" Width="60" />
 
                     <!-- ستون نام قطعه -->
                     <dg:DataGridColumn Title="نام قطعه" PropertyName="PName" Width="1.5*" />
 
                     <!-- ستون موجودی -->
-                    <dg:DataGridColumn Title="موجود" PropertyName="Existance" Width="70" />
+                    <dg:DataGridColumn Title="موجودی" PropertyName="Existance" Width="70" />
 
                     <!-- ستون قیمت -->
                     <dg:DataGridColumn Title="قیمت" PropertyName="PriceAmount" Width="90" />
 
                     <!-- ستون عکس -->
-                    <dg:DataGridColumn Title="عکس" PropertyName="ThumbnailPhotoFile" Width="60">
+                    <dg:DataGridColumn Title="" PropertyName="ThumbnailPhotoFile" Width="60">
                         <dg:DataGridColumn.CellTemplate>
                             <DataTemplate>
                                 <Border StrokeShape="RoundRectangle 8" StrokeThickness="0" Margin="2">

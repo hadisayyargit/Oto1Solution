@@ -1,5 +1,6 @@
 ﻿using oto1.Models;
 using oto1.Services;
+using Microsoft.Maui.Media;
 
 namespace oto1;
 
@@ -21,34 +22,51 @@ public partial class MyProfile : ContentPage
         base.OnAppearing();
 
         RefreshForm();
+
     }
     private async void mnuMyLocation_Clicked(object sender, EventArgs e)
     {
+        // await TextToSpeech.SpeakAsync("MyLocation Clicked");
         await Navigation.PushAsync(new MapPage());
+
 
     }
 
     private async void mnuWallet_Clicked(object sender, EventArgs e)
     {
-        await TextToSpeech.SpeakAsync("Oto1");
+        IEnumerable<Locale> locales = await TextToSpeech.Default.GetLocalesAsync();
+
+        //Locale? mylocale = locales.FirstOrDefault(x => x.Language.Equals("fa-IR", StringComparison.OrdinalIgnoreCase));
+        Locale? mylocale = locales.FirstOrDefault(x => x.Language.StartsWith("fa", StringComparison.OrdinalIgnoreCase));
+        // Locale mylocale=locales.
+
+        SpeechOptions options = new SpeechOptions()
+        {
+            Rate = 1.0f,
+            Locale = mylocale,
+            // سعی می‌کنیم زبان فارسی را مشخص کنیم (اگر موتور گوشی پشتیبانی کند)
+            Pitch = 1.0f, // میزان زیر و بمی صدا (بین 0.0 تا 2.0)
+            Volume = 1.0f  // میزان بلندی صدا (بین 0.0 تا 1.0)
+        };
+
+        // اجرای عملیات صحبت کردن
+        await TextToSpeech.Default.SpeakAsync("کیف پول من", options);
+        // await TextToSpeech.Default.SpeakAsync("salam", options);
+        //  await TextToSpeech.SpeakAsync("کیف");
     }
 
-    private void Button_Clicked(object sender, EventArgs e)
-    {
-        ((AppShell)App.Current.MainPage).SwitchtoTab("tabHome");
 
-    }
-
-    private void mnuProfileEdit_Clicked(object sender, EventArgs e)
-    {
-        frameProfile.IsVisible = true;
-        framePassword.IsVisible = false;
-    }
     private void mnuPassword_Clicked(object sender, EventArgs e)
     {
         frameProfile.IsVisible = false;
         framePassword.IsVisible = true;
     }
+    private void mnuProfileEdit_Clicked(object sender, EventArgs e)
+    {
+        frameProfile.IsVisible = true;
+        framePassword.IsVisible = false;
+    }
+
     private async void btnUpdatePerson_Clicked(object sender, EventArgs e)
     {
 
@@ -167,26 +185,42 @@ public partial class MyProfile : ContentPage
         {
             try
             {
-                //imgUser.Source = GlobalClass.m_UserThumbnailPhotoString;
-                // imgUser.Source = "https://khordadnet.ir/mysites/oto1/assets/person/p" + GlobalClass.m_PersonId.ToString() + ".png";
-                string fileUrl = $"https://khordadnet.ir/mysites/oto1/assets/person/p{GlobalClass.m_PersonId.ToString()}.png";
 
-                bool fileExists = await NetClass.CheckNetFileExists(fileUrl);
-                if (fileExists)
+                imgUser.Source = "user5.png";
+
+                if (GlobalClass.m_UserId != "")
                 {
-                    // toolbaritemUser.IconImageSource = fileUrl;
+                    string fileUrl = $"https://khordadnet.ir/mysites/oto1/assets/person/p{GlobalClass.m_PersonId.ToString()}.png";
 
-                    using (var client = new HttpClient())
+                    bool fileExists = await NetClass.CheckNetFileExists(fileUrl);
+                    if (fileExists)
                     {
-                        var bytes = await client.GetByteArrayAsync(fileUrl);
-                        imgUser.Source = ImageSource.FromStream(() => new MemoryStream(bytes));
+                        // toolbaritemUser.IconImageSource = fileUrl;
+
+                        using (var client = new HttpClient())
+                        {
+                            var bytes = await client.GetByteArrayAsync(fileUrl);
+                            imgUser.Source = ImageSource.FromStream(() => new MemoryStream(bytes));
+                        }
                     }
                 }
-
 
                 labelUsername.Text = GlobalClass.m_PersonName;
                 MyServiceController = new ServiceController();
                 m_myperson = await MyServiceController.GetPersonByUserId(GlobalClass.m_UserId);
+
+                /*
+                 ///for displaying supported languages
+                IEnumerable<Locale> locales = await TextToSpeech.Default.GetLocalesAsync();
+
+           
+                var languageList = locales
+            .Select(x => $"{x.Language} - {x.Country}")
+            .ToList();
+
+                pickerLocales.ItemsSource = languageList;
+                */
+
 
                 if (m_myperson != null)
                 {
@@ -209,15 +243,6 @@ public partial class MyProfile : ContentPage
         }
     }
 
-    private void streamtobytes()
-    {
 
-        //// تبدیل عکس به بایت
-        using (var memoryStream = new MemoryStream())
-        {
-            m_stream.CopyToAsync(memoryStream);
-            m_imageBytes = memoryStream.ToArray();
-        }
 
-    }
 }

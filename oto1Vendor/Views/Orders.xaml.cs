@@ -10,30 +10,36 @@ public partial class Orders : ContentPage
     //public ServiceController MyServiceController { get; set; }
 
     public CustomerServiceController myCustomerServiceController { get; set; }
-    public List<BasicPrimeModel> servicestatuslist = new List<BasicPrimeModel>();
 
     public Orders()
     {
-        InitializeComponent();
 
+        InitializeComponent();
         PersianCalendar pc1 = new PersianCalendar();
         int year = pc1.GetYear(DateTime.Today);
         int month = pc1.GetMonth(DateTime.Today);
         int day = pc1.GetDayOfMonth(DateTime.Today);
         dtPickerBegin.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
         dtPickerEnd.SelectedPersianDate = $"{year}/{month:D2}/{day:D2}";
+        // dtPickerBegin.SelectedPersianDate = "1405/09/06";
+        RefreshForm();
     }
 
-    protected async override void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
-        ServiceController MyServiceController = new ServiceController();
-        servicestatuslist =  await MyServiceController.GetBasicPrime("SERVICESTATUS");
-        RefreshForm();
+        //RefreshForm();
+
     }
 
     private async void RefreshForm()
     {
+        if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
+        {
+            DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده ای", "ok");
+            return;
+        }
+
         activityIndicator.IsRunning = true;
         activityIndicator.IsVisible = true;
 
@@ -42,12 +48,9 @@ public partial class Orders : ContentPage
         List<CustomerServiceViewModel> myOrders = new List<CustomerServiceViewModel>();
         List<CustomerServiceGroupModel> myGroupServices = new List<CustomerServiceGroupModel>();
 
-        long serviceid = -1;
-        long customerid = -1;
-        int postmanid = -1;
+        long serviceid = -1, customerid = -1;
         int vendorid = GlobalClass.m_VendorId;
-
-       // pickerServiceStatus.ItemsSource = servicestatuslist;
+        int postmanid = -1;
 
         string ticketdatetimeBegin = "2024-01-01";
         string ticketdatetimeEnd = DateTime.Today.ToString("yyyy-MM-dd");
@@ -59,6 +62,8 @@ public partial class Orders : ContentPage
         if (d1 != null)
         {
             System.Globalization.PersianCalendar pc = new System.Globalization.PersianCalendar();
+
+
 
             string[] ss = d1.ToString().Split("/");
             ticketdatetimeBegin = pc.ToDateTime(int.Parse(ss[0]), int.Parse(ss[1]), int.Parse(ss[2]), 0, 0, 0, 0).ToString("yyyy-MM-dd");
@@ -72,29 +77,20 @@ public partial class Orders : ContentPage
         }
 
         string servicestatusserie = ((byte)GlobalClass.enumServiceStatus.servicestatus_Sending).ToString()
-            +","+ ((byte)GlobalClass.enumServiceStatus.servicestatus_Refusal).ToString()
-            + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Reject).ToString()
-            + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Payment).ToString()
-            + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Pending).ToString()
-            + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Imperfect).ToString()
-            + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Done).ToString()            
-            ;
-       /*
-        if (pickerServiceStatus.SelectedIndex >= 0)
-        {
-             servicestatusserie =( (BasicPrimeModel)pickerServiceStatus.ItemsSource[pickerServiceStatus.SelectedIndex]).CodeValue.ToString();
+     + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Refusal).ToString()
+     + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Reject).ToString()
+     + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Payment).ToString()
+     + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Pending).ToString()
+     + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Imperfect).ToString()
+     + "," + ((byte)GlobalClass.enumServiceStatus.servicestatus_Done).ToString();
 
-        }
-       */
         try
         {
-            myOrders = await myCustomerServiceController.GetCustomerService(serviceid, customerid, vendorid,postmanid, ticketdatetimeBegin, ticketdatetimeEnd, servicestatusserie);
-
+            myOrders = await myCustomerServiceController.GetCustomerService(serviceid, customerid, vendorid, postmanid, ticketdatetimeBegin, ticketdatetimeEnd, servicestatusserie);
         }
         catch (Exception ex)
         {
             await DisplayAlert("پیام", ex.Message, "ok");
-
         }
 
         if (myOrders != null && myOrders.Count > 0)
@@ -108,17 +104,19 @@ public partial class Orders : ContentPage
                     item.ThumbnailPhotoFile = "https://khordadnet.ir/mysites/oto1/assets/part/prt" + item.PartId.ToString() + ".png";
                 }
 
-                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName,req.CustomerName,req.Address, req.ServiceTypeName,req.ServiceStatusName,req.ItemCount,req.TotalAmount,req.CustomerThumbnailPhotoFile,req.ServicesDesc, myOrdersItems));
+                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, "", req.CustomerName, "", req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, "", req.ServicesDesc, myOrdersItems));
+
 
             }
         }
 
         collectionviewOrders.ItemsSource = myGroupServices;
-        await Task.Delay(1000);
 
+        await Task.Delay(200);
         activityIndicator.IsRunning = false;
         activityIndicator.IsVisible = false;
     }
+
     private void toolbaritemRefresh_Clicked(object sender, EventArgs e)
     {
 
@@ -136,15 +134,7 @@ public partial class Orders : ContentPage
 
         Navigation.PushAsync(new OrderItems(id));
     }
-  
-    private void mnuAllCars_Clicked(object sender, EventArgs e)
-    {
-        //Navigation.PushAsync(new AllCars());
 
-    }
 
-    private void pickerServiceStatus_SelectedIndexChanged(object sender, EventArgs e)
-    {
-        RefreshForm();
-    }
+
 }

@@ -1,29 +1,25 @@
-﻿using MauiPersianToolkit;
+﻿using CommunityToolkit.Maui.Views;
+using MauiPersianToolkit;
+using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 using oto1.Models;
 using oto1.Services;
-using System.Numerics;
+using System.Collections.ObjectModel;
 
 namespace oto1;
 
-public partial class BasketItems : ContentPage
+public partial class BasketItemsPopup : Popup
 {
+
     public long ServiceId { get; set; }
     public CustomerServiceController myCustomerServiceController { get; set; }
     List<CustomerServiceGroupModel> myGroupServices = new List<CustomerServiceGroupModel>();
-
-    public BasketItems(long serviceid)
+   
+    public BasketItemsPopup(long serviceid)
     {
         InitializeComponent();
 
         this.ServiceId = serviceid;
-        RefreshForm();
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-
         RefreshForm();
     }
 
@@ -53,18 +49,11 @@ public partial class BasketItems : ContentPage
         activityIndicator.IsVisible = false;
     }
 
-
-    private void TapNavigateBack_Tapped(object sender, TappedEventArgs e)
-    {
-        Navigation.PopAsync();
-    }
-
-
     private async void btnDelivery_Clicked(object sender, EventArgs e)
     {
         if (txtDeliveryCode.Text == null || txtDeliveryCode.Text == "")
         {
-            await DisplayAlert("تایید", "کد تحویل را وارد کن", "قبول");
+            await Shell.Current.DisplayAlert("تایید", "کد تحویل را وارد کن", "قبول");
             return;
         }
 
@@ -78,43 +67,20 @@ public partial class BasketItems : ContentPage
         try
         {
 
-            /*
-            foreach (CustomerServiceItemViewModel serviceitem in servicesitems)
-            {
-
-                try
-                {
-                    if (serviceitem.IsCheckBoxChecked)
-                    {
-                        await myCustomerServiceController.UpdateCustomerServiceItemStatus(serviceitem.ServiceItemId, (byte)GlobalClass.enumServiceItemStatus.serviceitemstatus_Done);
-
-                    }
-                    else
-                    {
-                        await myCustomerServiceController.UpdateCustomerServiceItemStatus(serviceitem.ServiceItemId, (byte)GlobalClass.enumServiceItemStatus.serviceitemstatus_Noexist);
-                    }
-                }
-                catch
-                {
-
-                }
-            }
-            */
-
 
             List<CustomerServiceViewModel> myOrders = new List<CustomerServiceViewModel>();
             myOrders = await myCustomerServiceController.GetCustomerService(this.ServiceId);
             CustomerServiceViewModel newcustomerServiceView = myOrders.FirstOrDefault();
 
-            CustomerServiceModel newcustomerServiceModel = new CustomerServiceModel() { ServiceId = this.ServiceId, DeliveryCode=(string.IsNullOrEmpty(txtDeliveryCode.Text) ? null: txtDeliveryCode.Text), ServicesDesc=txtServicesDesc.Text, DiscountCode = newcustomerServiceView.DiscountCode, DiscountAmount = newcustomerServiceView.DiscountAmount, ServiceDateTime = DateTime.Now, ExtraAmount = newcustomerServiceView.ExtraAmount, ShippingAmount = newcustomerServiceView.ShippingAmount, TotalAmount = newcustomerServiceView.TotalAmount, ServiceStatus = (byte)GlobalClass.enumServiceStatus.servicestatus_Done, PostmanId=newcustomerServiceView.PostmanId ,};
+            CustomerServiceModel newcustomerServiceModel = new CustomerServiceModel() { ServiceId = this.ServiceId, DeliveryCode = (string.IsNullOrEmpty(txtDeliveryCode.Text) ? null : txtDeliveryCode.Text), ServicesDesc = txtServicesDesc.Text, DiscountCode = newcustomerServiceView.DiscountCode, DiscountAmount = newcustomerServiceView.DiscountAmount, ServiceDateTime = DateTime.Now, ExtraAmount = newcustomerServiceView.ExtraAmount, ShippingAmount = newcustomerServiceView.ShippingAmount, TotalAmount = newcustomerServiceView.TotalAmount, ServiceStatus = (byte)GlobalClass.enumServiceStatus.servicestatus_Done, PostmanId = newcustomerServiceView.PostmanId, };
 
             bool res = await myCustomerServiceController.UpdateCustomerService(newcustomerServiceModel);
-
+            await Shell.Current.DisplayAlert("تایید", "سفارش توسط مشتری تحویل و پذیرفته شد", "قبول");
 
         }
         catch (Exception ex)
         {
-            await DisplayAlert("خطا", ex.Message, "قبول");
+            await Shell.Current.DisplayAlert("خطا", ex.Message, "قبول");
             return;
         }
 
@@ -122,7 +88,8 @@ public partial class BasketItems : ContentPage
 
         ((AppShell)App.Current.MainPage).UpdateBasket();
 
-        await Navigation.PopAsync();
+        //await Navigation.PopAsync();
+        btnCancel_Clicked(this, null);
     }
     //private async void btnUpdateServiceItem_Clicked(object sender, EventArgs e)
     //{
@@ -144,14 +111,14 @@ public partial class BasketItems : ContentPage
     private async void btnReject_Clicked(object sender, EventArgs e)
     {
 
-        bool answer = await DisplayAlert("هشدار", "سفارش برگشت خورد؟", "بله", "خیر");
+        bool answer = await Shell.Current.DisplayAlert("هشدار", "سفارش برگشت خورد؟", "بله", "خیر");
 
 
         if (answer)
         {
-            if (txtServicesDesc.Text == null || txtServicesDesc.Text=="")
+            if (txtServicesDesc.Text == null || txtServicesDesc.Text == "")
             {
-                await DisplayAlert("تایید", "علت برگشت را وارد کن", "قبول");
+                await Shell.Current.DisplayAlert("تایید", "علت برگشت را وارد کن", "قبول");
                 return;
             }
             try
@@ -160,13 +127,14 @@ public partial class BasketItems : ContentPage
                 myOrders = await myCustomerServiceController.GetCustomerService(this.ServiceId);
                 CustomerServiceViewModel newcustomerServiceView = myOrders.FirstOrDefault();
 
-                CustomerServiceModel newcustomerServiceModel = new CustomerServiceModel() { ServiceId = this.ServiceId,  ServicesDesc = txtServicesDesc.Text, DiscountCode = newcustomerServiceView.DiscountCode, DiscountAmount = newcustomerServiceView.DiscountAmount, ServiceDateTime = DateTime.Now, ExtraAmount = newcustomerServiceView.ExtraAmount, ShippingAmount = newcustomerServiceView.ShippingAmount, TotalAmount = newcustomerServiceView.TotalAmount, ServiceStatus = (byte)GlobalClass.enumServiceStatus.servicestatus_Reject,PostmanId=newcustomerServiceView.PostmanId };
+                CustomerServiceModel newcustomerServiceModel = new CustomerServiceModel() { ServiceId = this.ServiceId, ServicesDesc = txtServicesDesc.Text, DiscountCode = newcustomerServiceView.DiscountCode, DiscountAmount = newcustomerServiceView.DiscountAmount, ServiceDateTime = DateTime.Now, ExtraAmount = newcustomerServiceView.ExtraAmount, ShippingAmount = newcustomerServiceView.ShippingAmount, TotalAmount = newcustomerServiceView.TotalAmount, ServiceStatus = (byte)GlobalClass.enumServiceStatus.servicestatus_Reject, PostmanId = newcustomerServiceView.PostmanId };
 
                 bool res = await myCustomerServiceController.UpdateCustomerService(newcustomerServiceModel);
                 //await myCustomerServiceController.UpdateCustomerServiceStatus(this.ServiceId, (byte)GlobalClass.enumServiceStatus.servicestatus_Refusal);
 
-                await DisplayAlert("تایید", "سفارش توسط مشتری تحویل و پذیرفته نشد", "قبول");
-                await Navigation.PopAsync();
+                await Shell.Current.DisplayAlert("تایید", "سفارش توسط مشتری پذیرفته نشد", "قبول");
+                // await Navigation.PopAsync();
+                btnCancel_Clicked(this, null);
             }
             catch
             {
@@ -185,4 +153,11 @@ public partial class BasketItems : ContentPage
         //string s=e.Value.ToString();
 
     }
+    private void TapNavigateBack_Tapped(object sender, TappedEventArgs e)
+    {
+       // Navigation.PopAsync();
+        btnCancel_Clicked(this, null);
+    }
+    private async void btnCancel_Clicked(object sender, EventArgs e) => await CloseAsync();
+
 }
