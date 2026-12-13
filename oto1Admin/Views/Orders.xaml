@@ -112,6 +112,10 @@
                             <dg:DataGridColumn Title="تاریخ" PropertyName="TicketDateTimeJalali" Width="70"/>
                             <dg:DataGridColumn Title="وضعیت" PropertyName="ServiceStatusName" Width="120" />
                             <dg:DataGridColumn Title="تامین‌کننده" PropertyName="VendorName" Width="70"/>
+                            <dg:DataGridColumn Title="پیک" PropertyName="PostmanName" Width="70"/>
+                            <dg:DataGridColumn Title="کد تحویل" PropertyName="DeliveryCode" Width="70"/>
+                            <dg:DataGridColumn Title="زمان خدمات" PropertyName="ServiceDateTime" Width="70"/>
+                            <dg:DataGridColumn Title="توضیحات" PropertyName="ServicesDesc" Width="100"/>
 
                             <dg:DataGridColumn Title="" PropertyName="." Width="60">
                                 <dg:DataGridColumn.CellTemplate>

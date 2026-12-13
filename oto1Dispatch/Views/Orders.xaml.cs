@@ -108,7 +108,8 @@ public partial class Orders : ContentPage
             req.ServiceId, req.TicketDateTime, req.VendorName, req.CustomerName,
             req.Address, req.ServiceTypeName, req.ServiceStatusName,
             req.ItemCount, req.TotalAmount, req.CustomerThumbnailPhotoFile,
-            req.ServicesDesc, myOrdersItems ?? new List<CustomerServiceItemViewModel>()));
+            req.ServicesDesc, req.PostmanName, req.DeliveryCode, req.ServiceDateTime.Value
+            , myOrdersItems ?? new List<CustomerServiceItemViewModel>()));
             }
         }
 

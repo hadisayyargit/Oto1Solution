@@ -83,6 +83,7 @@ namespace oto1.Models
         public string? ServicesDesc { get; set; }
         public string? User_Name { get; set; }
         public string? Host_Name { get; set; }
+        public string? DeliveryCode { get; set; }
     }
     public class CustomerServiceItemViewModel : INotifyPropertyChanged
     {
@@ -201,8 +202,12 @@ namespace oto1.Models
         public int? TotalAmount { get; set; }
         public string CustomerThumbnailPhotoFile { get; set; }
         public string? ServicesDesc { get; set; }
+        public string? PostmanName { get; set; }
+        public DateTime? ServiceDateTime { get; set; }
+        public string? DeliveryCode { get; set; }
 
-        public CustomerServiceGroupModel(long serviceid, DateTime ticketdatetime, string vendorname,string cutomername, string customeraddress, string servicetypename, string servicestatusname, int itemcount, int? totalamount, string customerthumbnailphotofile,string servicesdesc, List<CustomerServiceItemViewModel> customerserviceitemviewmodel) : base(customerserviceitemviewmodel)
+
+        public CustomerServiceGroupModel(long serviceid, DateTime ticketdatetime, string vendorname,string cutomername, string customeraddress, string servicetypename, string servicestatusname, int itemcount, int? totalamount, string customerthumbnailphotofile,string servicesdesc,string postmanname,string deliverycode,DateTime servicedatetime, List<CustomerServiceItemViewModel> customerserviceitemviewmodel) : base(customerserviceitemviewmodel)
         {
             ServiceId = serviceid;
             TicketDateTime = ticketdatetime;
@@ -216,7 +221,9 @@ namespace oto1.Models
             CustomerAddress= customeraddress;
             CustomerThumbnailPhotoFile = customerthumbnailphotofile;
             ServicesDesc=servicesdesc;
-
+            PostmanName = postmanname;
+            DeliveryCode = deliverycode;
+            ServiceDateTime = servicedatetime;
         }
     }
 }

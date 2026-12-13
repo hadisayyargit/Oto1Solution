@@ -6,7 +6,7 @@
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     x:Class="oto1.BasketItemsPopup"
     FlowDirection="RightToLeft"
-    Color="#F4F8F5">
+    BackgroundColor="#F4F8F5">
 
     <ScrollView>
         <VerticalStackLayout Spacing="8" Padding="12">

@@ -5,7 +5,7 @@
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     x:Class="oto1.BasketItemsPopup"
     FlowDirection="RightToLeft"
-    Color="#FFFDE7">
+    BackgroundColor="#FFFDE7">
 
     <Border
         BackgroundColor="#FFFDE7"

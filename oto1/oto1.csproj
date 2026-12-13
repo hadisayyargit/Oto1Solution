@@ -123,6 +123,9 @@
 	  <Compile Update="Views\GetPart.xaml.cs">
 	    <DependentUpon>GetPart.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="Views\OrderItemsPopup.xaml.cs">
+	    <DependentUpon>OrderItemsPopup.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>

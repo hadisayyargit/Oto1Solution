@@ -104,7 +104,7 @@ public partial class Orders : ContentPage
                     item.ThumbnailPhotoFile = "https://khordadnet.ir/mysites/oto1/assets/part/prt" + item.PartId.ToString() + ".png";
                 }
 
-                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, "", req.CustomerName, "", req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, "", req.ServicesDesc, myOrdersItems));
+                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, "", req.CustomerName, "", req.ServiceTypeName, req.ServiceStatusName, req.ItemCount, req.TotalAmount, "", req.ServicesDesc, req.PostmanName, req.DeliveryCode, req.ServiceDateTime.Value, myOrdersItems));
 
 
             }

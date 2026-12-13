@@ -54,7 +54,7 @@
                 <CollectionView.GroupHeaderTemplate>
                     <DataTemplate>
                         <Border Stroke="#E0E0E0" StrokeThickness="1" Padding="15" StrokeShape="RoundRectangle 14" BackgroundColor="White" Margin="0,8,0,0">
-                            <Grid RowDefinitions="Auto, Auto, Auto, Auto" ColumnDefinitions="*, Auto" RowSpacing="6">
+                            <Grid RowDefinitions="Auto, Auto, Auto, Auto,auto,auto" ColumnDefinitions="*, Auto" RowSpacing="6">
 
                                 <Label Text="{Binding VendorName}" Grid.Row="0" Grid.Column="0" FontSize="13" TextColor="Gray" />
                                 <Label Text="{Binding ServiceId, StringFormat='شماره سفارش: {0:D}'}" Grid.Row="0" Grid.Column="1" FontAttributes="Bold" FontFamily="BYekan" FontSize="13" TextColor="#1A237E" />
@@ -69,7 +69,15 @@
                                     <Label Text="{Binding ServiceStatusName}" FontSize="12" FontAttributes="Bold" TextColor="#D32F2F" />
                                 </HorizontalStackLayout>
 
-                                <Label Text="{Binding ServicesDesc}" Grid.Row="3" Grid.Column="1" FontSize="12" TextColor="#1976D2" MaxLines="1" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding ServiceDateTime, StringFormat='زمان خدمت: {0:yyyy-MM-dd HH:mm}'}" Grid.Row="3"  Grid.Column="1"  FontSize="8"        FontAttributes="Bold"        TextColor="Black" />
+
+                                <Label Text="{Binding PostmanName, StringFormat='پیک: {0}'}"  Grid.Row="4"   Grid.Column="0"   FontSize="12"  FontAttributes="Bold" TextColor="Black" />
+                                <Label Text="{Binding DeliveryCode, StringFormat='کد تحویل: {0}'}" Grid.Row="4" Grid.Column="1" FontSize="12" FontAttributes="Bold" TextColor="Black" />
+
+                                <HorizontalStackLayout Grid.Row="5" Grid.Column="0" Spacing="5" Grid.ColumnSpan="2">
+                                    <Label Text="توضیحات::" FontSize="12" TextColor="Gray"  />
+                                    <Label Text="{Binding ServicesDesc}" FontSize="12" TextColor="#1976D2" MaxLines="1" LineBreakMode="TailTruncation" />
+                                </HorizontalStackLayout>
 
                             </Grid>
                         </Border>

@@ -50,6 +50,7 @@ public partial class SignInPage : ContentPage
 
             await AuthorizeUser(username);
 
+
             if (GlobalClass.m_PersonId != 0 && myUser.UserRole == (byte)GlobalClass.enumUserRole.userrole_admin)
             {
                 toast = Toast.Make("دسترسی شما شناسایی شد", CommunityToolkit.Maui.Core.ToastDuration.Long, 12);
@@ -92,7 +93,6 @@ public partial class SignInPage : ContentPage
         {
             myperson = await MyServiceController.GetPersonByUserId(username);
             GlobalClass.m_UserId = username;
-            //GlobalClass.m_PersonName = myperson.FName + ' ' + myperson.LName;
             GlobalClass.m_PersonName = myperson.FullName;
             GlobalClass.m_PersonId = myperson.PersonId;
 

@@ -1,4 +1,5 @@
-﻿using oto1;
+﻿using CommunityToolkit.Maui.Extensions;
+using oto1;
 using oto1.Models;
 using oto1.Services;
 using System.Globalization;
@@ -98,7 +99,7 @@ public partial class Orders : ContentPage
                     item.ThumbnailPhotoFile = "https://khordadnet.ir/mysites/oto1/assets/part/prt" + item.PartId.ToString() + ".png";
                 }
 
-                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName,"","", req.ServiceTypeName,req.ServiceStatusName,req.ItemCount,req.TotalAmount,"",req.ServicesDesc, myOrdersItems));
+                myGroupServices.Add(new CustomerServiceGroupModel(req.ServiceId, req.TicketDateTime, req.VendorName,req.CustomerName,req.Address, req.ServiceTypeName,req.ServiceStatusName,req.ItemCount,req.TotalAmount,"",req.ServicesDesc,req.PostmanName,req.DeliveryCode,req.ServiceDateTime.Value, myOrdersItems));
 
 
             }
@@ -125,8 +126,8 @@ public partial class Orders : ContentPage
         var myCustomerServiceGroup = servicesitems.ToList().FirstOrDefault();
         long id = servicesitems.ServiceId;
 
-
-        Navigation.PushAsync(new OrderItems(id));
+        var popup = new OrderItemsPopup(id);
+        this.ShowPopupAsync(popup);
     }
 
   

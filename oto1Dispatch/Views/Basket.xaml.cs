@@ -107,7 +107,7 @@ public partial class Basket : ContentPage
                     req.ItemCount,
                     req.TotalAmount,
                     customerPhoto, // مقدار اصلاح شده
-                    req.ServicesDesc,
+                    req.ServicesDesc,req.PostmanName,req.DeliveryCode,req.ServiceDateTime.Value,
                     myOrdersItems));
             }
 

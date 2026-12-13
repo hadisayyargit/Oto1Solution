@@ -29,4 +29,14 @@ public partial class Reports : ContentPage
     {
         Navigation.PushAsync(new Orders());
     }
+
+    private void toolbarItemReportNotSending_Clicked(object sender, EventArgs e)
+    {
+
+    }
+
+    private void toolbarItemReportNotCheck_Clicked(object sender, EventArgs e)
+    {
+
+    }
 }
