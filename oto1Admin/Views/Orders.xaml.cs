@@ -64,7 +64,7 @@ public partial class Orders : ContentPage
         servicestatuslist = await MyServiceController.GetBasicPrime("SERVICESTATUS");
         pickerServiceStatus.ItemsSource = servicestatuslist;
 
-        pickerServiceStatus.SelectedIndex = 5;
+        pickerServiceStatus.SelectedIndex = 1;
 
         // System.Diagnostics.Debug.WriteLine("DEBUG: Requests Page Appearing");
         // گوش دادن به پیام رفرش
@@ -137,7 +137,7 @@ public partial class Orders : ContentPage
             int vendorid = -1;
 
             ///default
-            string servicestatusserie = ((byte)GlobalClass.enumServiceStatus.servicestatus_Done).ToString();
+            string servicestatusserie = ((byte)GlobalClass.enumServiceStatus.servicestatus_Payment).ToString();
 
             if (pickerServiceStatus.SelectedIndex >= 0)
             {

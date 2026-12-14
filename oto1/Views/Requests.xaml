@@ -83,7 +83,7 @@
             <Label Text="جزئیات و اقلام" FontSize="16" FontAttributes="Bold" TextColor="#1A237E" Margin="5,10,0,0" />
 
             <!-- لیست اقلام داخل کارت زیبا -->
-            <Frame CornerRadius="12" Padding="0" HasShadow="True" BorderColor="Transparent" BackgroundColor="White" HeightRequest="230">
+            <Frame CornerRadius="12" Padding="0" HasShadow="True" BorderColor="Transparent" BackgroundColor="White" HeightRequest="220">
                 <ListView x:Name="listviewServiceItemType" 
                           ItemsSource="{Binding CustomerServiceItemViewModel}" 
                           IsVisible="True"  

@@ -11,7 +11,7 @@
 
     <ScrollView>
         <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" 
-              ColumnDefinitions="*,*" 
+              ColumnDefinitions="*,auto" 
               RowSpacing="12" 
               Padding="15" 
               Margin="5">

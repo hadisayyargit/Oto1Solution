@@ -112,7 +112,9 @@ public partial class AppShell : Shell
     }
 
     private async void toolbaritemUser_Clicked(object sender, EventArgs e)
-    {
+    {    if (Shell.Current.CurrentPage is SignInPage) 
+        return;
+
         if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
         {
             Navigation.PushAsync(new SignInPage());

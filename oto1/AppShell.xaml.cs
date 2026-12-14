@@ -61,7 +61,12 @@ public partial class AppShell : Shell
     {
         base.OnNavigating(e);
         
-        if (( e.Target.Location.OriginalString.ToLower().Contains("request")) && (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null))
+        //var selectedItem = Shell.Current.CurrentPage.Parent;
+        string currentttab = Shell.Current.CurrentItem.CurrentItem.Route.ToLower();
+        string targettab = e.Target.Location.OriginalString.ToLower();
+
+        if ((targettab.Contains("request") || targettab.Contains("profile") || targettab.Contains("order"))
+                && (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null))
         {
             DisplayAlert("هشدار", "به عنوان کاربر معتبر وارد برنامه نشده‌ای", "ok");
             e.Cancel();
@@ -70,20 +75,19 @@ public partial class AppShell : Shell
         }
         
 
-        // اگر مقصد، روتر مربوط به منوی کشویی بود
         if (e.Target.Location.OriginalString.Contains("FlyoutHomeRoute"))
         {
-            e.Cancel();
+          //  e.Cancel();
             tabbarShell.CurrentItem = tabHome;
         }
         else if (e.Target.Location.OriginalString.Contains("FlyoutAboutRoute"))
         {
-            e.Cancel();
+          //  e.Cancel();
             tabbarShell.CurrentItem = tabProfile;
         }
         else if (e.Target.Location.OriginalString.Contains("FlyoutSignInRoute"))
         {
-            e.Cancel();
+           // e.Cancel();
             tabbarShell.CurrentItem = tabHome;
             toolbaritemUser_Clicked(this, null);
         }
@@ -157,6 +161,9 @@ public partial class AppShell : Shell
 
     private async void toolbaritemUser_Clicked(object sender, EventArgs e)
     {
+       // if (Shell.Current.CurrentPage is SignInPage)
+        //    return;
+
         if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
         {
             Navigation.PushAsync(new SignInPage());

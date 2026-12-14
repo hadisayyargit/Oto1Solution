@@ -13,13 +13,13 @@
     <Grid RowDefinitions="*, Auto">
 
         <ScrollView Grid.Row="0">
-            <VerticalStackLayout Spacing="15" Padding="15">
+            <VerticalStackLayout Spacing="7" Padding="15">
 
                 <!-- لودینگ -->
-                <ActivityIndicator x:Name="activityIndicator" IsVisible="True" IsRunning="False" Color="#1A237E" HorizontalOptions="Center" />
+                <ActivityIndicator x:Name="activityIndicator" IsVisible="True" IsRunning="False" Color="#1A237E" HorizontalOptions="Center" HeightRequest="20"/>
 
                 <!-- بخش منوی آبشاری (دسته‌بندی) -->
-                <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
+                <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1" x:Name="frameMenuPartLevel">
                     <VerticalStackLayout Spacing="10">
                         <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
                             <Label Text="{Binding SelectedMenuTitle}" TextColor="#1A237E" FontAttributes="Bold" FontSize="14" VerticalOptions="Center" />
@@ -66,10 +66,10 @@
                         <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
                             <Picker Grid.Column="0" Title="سازنده" x:Name="pickerManufacturer" ItemsSource="{Binding Manufacturers}" 
                                     ItemDisplayBinding="{Binding PName}" SelectedIndexChanged="pickerManufacturer_SelectedIndexChanged" FontSize="14" />
-                            <Entry Grid.Column="1" Placeholder="کد محصول" x:Name="txtPartCode" FontSize="14" />
+                            <Entry Grid.Column="1" Placeholder="کد قطعه" x:Name="txtPartCode" FontSize="14" />
                         </Grid>
                         <Entry Placeholder="نام قطعه" x:Name="txtPartName" FontSize="14" />
-                        <Entry Placeholder="ویژگی خاص (Attribute)" x:Name="txtAttribute" FontSize="14" />
+                        <Entry Placeholder="ویژگی" x:Name="txtAttribute" FontSize="14" />
                     </VerticalStackLayout>
                 </Border>
 
@@ -78,20 +78,20 @@
                     <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1">
                         <HorizontalStackLayout Spacing="10">
                             <Label Text="مشخصات قطعه" FontSize="13" TextColor="#555" />
-                            <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity" FontSize="14" />
-                            <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel" FontSize="14" />
+                            <Entry Placeholder="رنگ" x:Name="txtColor" FontSize="14" />
+                    
                         </HorizontalStackLayout>
                     </Border>
                 </StackLayout>
 
                 <!-- فیلترهای تخصصی (باتری، لاستیک، روانکار) -->
-                <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="#F8F9FA" Stroke="#E0E0E0" StrokeThickness="1">
+                <Border Padding="15" StrokeShape="RoundRectangle 16" BackgroundColor="#F8F9FA" Stroke="#E0E0E0" StrokeThickness="1" x:Name="frameFilters" IsVisible="False">
                     <VerticalStackLayout Spacing="10">
                         <!-- Lubricant -->
                         <StackLayout x:Name="frameLubricant" IsVisible="False" Spacing="5">
                             <Label Text="فیلتر روانکار" FontSize="12" TextColor="#1A237E" FontAttributes="Bold"/>
-                            <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity_Lub" FontSize="14" />
-                            <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel_Lub" FontSize="14" />
+                            <Entry Placeholder="درجه گرانروی" x:Name="txtViscosity" FontSize="14" />
+                            <Entry Placeholder="سطح کارایی" x:Name="txtPerformanceLevel" FontSize="14" />
                         </StackLayout>
                         <!-- Battery -->
                         <StackLayout x:Name="frameBattery" IsVisible="False" Spacing="5">
@@ -111,8 +111,8 @@
 
                 <!-- دکمه‌های عملیات -->
                 <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
-                    <Button Grid.Column="0" Text="جستجو" x:Name="btnSearch" Clicked="btnSearch_Clicked" BackgroundColor="#1A237E" TextColor="White" CornerRadius="12" HeightRequest="45" FontAttributes="Bold" />
-                    <Button Grid.Column="1" Text="پاک کردن" x:Name="btnClear" Clicked="btnClear_Clicked" BackgroundColor="#E0E0E0" TextColor="#333" CornerRadius="12" HeightRequest="45" />
+                    <Button Grid.Column="1" Text="جستجو" x:Name="btnSearch" Clicked="btnSearch_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="12" HeightRequest="45" FontAttributes="Bold" />
+                    <Button Grid.Column="0" Text="پاک کردن" x:Name="btnClear" Clicked="btnClear_Clicked" BackgroundColor="#E0E0E0" TextColor="#333" CornerRadius="12" HeightRequest="45" />
                 </Grid>
 
                 <!-- لیست محصولات -->
@@ -146,8 +146,8 @@
 
         <!-- نوار پایین (تثبیت‌شده) -->
         <Grid Grid.Row="1" ColumnDefinitions="*, *" Padding="15,10" ColumnSpacing="15" BackgroundColor="White">
-            <Button Grid.Column="0" Text="افزودن به سبد خرید" x:Name="btnAddToBasket" Clicked="btnAddToBasket_Clicked" BackgroundColor="#2E7D32" TextColor="White" CornerRadius="22" HeightRequest="45" FontAttributes="Bold" />
-            <Button Grid.Column="1" Text="بازگشت" x:Name="btnBeforeStep" Clicked="btnBeforeStep_Clicked" BackgroundColor="#E0E0E0" TextColor="#333" CornerRadius="22" HeightRequest="45" />
+            <Button Grid.Column="1" Text="افزودن به سبد خرید" x:Name="btnAddToBasket" Clicked="btnAddToBasket_Clicked" BackgroundColor="#1A237E" TextColor="White" CornerRadius="22" HeightRequest="45" FontAttributes="Bold" />
+            <Button Grid.Column="0" Text="بازگشت" x:Name="btnBeforeStep" Clicked="btnBeforeStep_Clicked" BackgroundColor="#E0E0E0" TextColor="#333" CornerRadius="22" HeightRequest="45" />
         </Grid>
 
     </Grid>

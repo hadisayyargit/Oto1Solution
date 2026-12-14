@@ -10,6 +10,7 @@ public partial class Reports : ContentPage
     public Reports()
     {
         InitializeComponent();
+        toolbarItemOrders_Clicked(this,null);
     }
 
     protected override void OnAppearing()

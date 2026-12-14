@@ -120,16 +120,13 @@
 	  <Compile Update="Views\FlyoutPage.xaml.cs">
 	    <DependentUpon>FlyoutPage.xaml</DependentUpon>
 	  </Compile>
-	  <Compile Update="Views\GetPart.xaml.cs">
-	    <DependentUpon>GetPart.xaml</DependentUpon>
-	  </Compile>
-	  <Compile Update="Views\OrderItemsPopup.xaml.cs">
-	    <DependentUpon>OrderItemsPopup.xaml</DependentUpon>
-	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="Views\CascadeMenuContentView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\GetPart.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\MapPage.xaml">

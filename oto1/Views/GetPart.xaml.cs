@@ -83,27 +83,34 @@ namespace oto1
 
                 BindingContext = _menuViewModel;
 
+                frameMenuPartLevel.IsVisible=false;
+                stacklayoutPartClass.IsVisible = false;
+                frameFilters.IsVisible = false;
                 frameLubricant.IsVisible = false;
                 frameBattery.IsVisible = false;
                 frameTire.IsVisible = false;
-                stacklayoutPartClass.IsVisible = false;
+                
 
                 switch ((byte)GlobalClass.m_CustomerServiceItemView.ServiceItemType)
                 {
                     case (byte)GlobalClass.enumServiceItemType.serviceitemtype_LubricantSale:
+                        frameFilters.IsVisible = true;
                         frameLubricant.IsVisible = true;
                         break;
 
                     case (byte)GlobalClass.enumServiceItemType.serviceitemtype_PartSale:
+                        frameMenuPartLevel.IsVisible = true;
                         stacklayoutPartClass.IsVisible = true;
                         await LoadMenuAsync(_menuViewModel);
                         break;
 
                     case (byte)GlobalClass.enumServiceItemType.serviceitemtype_BatterySale:
+                        frameFilters.IsVisible = true;
                         frameBattery.IsVisible = true;
                         break;
 
                     case (byte)GlobalClass.enumServiceItemType.serviceitemtype_tiresale:
+                        frameFilters.IsVisible = true;
                         frameTire.IsVisible = true;
                         break;
                 }
@@ -199,8 +206,8 @@ namespace oto1
 
             pickerManufacturer.SelectedIndex = -1;
             txtPartName.Text = string.Empty;
-            txtPerformanceLevel.Text = "";
             txtViscosity.Text = string.Empty;
+            txtPerformanceLevel.Text = string.Empty;
             txtVoltage.Text = string.Empty;
             txtAmperage.Text = string.Empty;
             txtPartCode.Text = string.Empty;

@@ -133,7 +133,7 @@
                     <Button Grid.Row="2"
                     x:Name="btnAddLocation"
                     Text="ذخیره مکان"
-                    BackgroundColor="#1A237E"
+                    BackgroundColor="#2E7D32"
                     TextColor="White"
                     CornerRadius="10"
                     HeightRequest="40"

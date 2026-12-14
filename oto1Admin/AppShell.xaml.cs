@@ -110,6 +110,9 @@ public partial class AppShell : Shell
 
     private async void toolbaritemUser_Clicked(object sender, EventArgs e)
     {
+        if (Shell.Current.CurrentPage is SignInPage)
+            return;
+
         if (GlobalClass.m_UserId == "" || GlobalClass.m_UserId == null)
         {
             Navigation.PushAsync(new SignInPage());
@@ -187,14 +190,14 @@ public partial class AppShell : Shell
         }
 
         UpdateBasket();
-        /*
+        
         MainThread.BeginInvokeOnMainThread(() =>
         {
-           // tabbarShell.CurrentItem = tabHome;
+            tabbarShell.CurrentItem = tabReport;
 
 
         });
-        */
+        
     }
 
     public async void UpdateBasket()
@@ -202,7 +205,7 @@ public partial class AppShell : Shell
         CustomerServiceController myCustomerServiceController=new CustomerServiceController();
 
 
-        List<CustomerServiceViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerService(servicestatusserie: ((byte)GlobalClass.enumServiceStatus.servicestatus_Sending).ToString());
+        List<CustomerServiceViewModel> myOrdersItems2 = await myCustomerServiceController.GetCustomerService(servicestatusserie: ((byte)GlobalClass.enumServiceStatus.servicestatus_Payment).ToString());
         int orderscount = myOrdersItems2
                 .Select(x => x.ServiceId)
                 .Distinct()
